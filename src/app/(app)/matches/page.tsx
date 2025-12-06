@@ -1,14 +1,14 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Lock, Sparkles, Send } from 'lucide-react';
-import { matches, chats, users as allUsers, User } from '@/lib/data';
+import { Lock, Sparkles, Send, Music, Heart, Plus } from 'lucide-react';
+import { matches, chats, users as allUsers, moments as initialMoments, Moment } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
   Carousel,
   CarouselContent,
@@ -19,11 +19,13 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { useFilterStore } from '@/hooks/use-filter-store';
 import { parseDistance } from '@/lib/utils';
-import { Music } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
 
 export default function MatchesPage() {
   const { toast } = useToast();
   const { distance, ageRange } = useFilterStore();
+  const [moments, setMoments] = useState<Moment[]>(initialMoments);
 
   const onlineUsers = useMemo(() => {
     return allUsers
@@ -41,6 +43,18 @@ export default function MatchesPage() {
       title: 'Pedido de conversa enviado!',
       description: `A sua solicitação foi enviada para ${name}.`,
     });
+  };
+
+  const handleLikeMoment = (momentId: string) => {
+    setMoments(currentMoments =>
+      currentMoments.map(moment => {
+        if (moment.id === momentId) {
+            // In a real app, you'd handle un-liking as well
+            return { ...moment, likes: moment.likes + 1 };
+        }
+        return moment;
+      })
+    );
   };
 
   return (
@@ -109,7 +123,8 @@ export default function MatchesPage() {
 
       <h1 className="text-3xl font-bold mb-6 px-4 md:px-0">Matches</h1>
       <Tabs defaultValue="messages" className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid w-full grid-cols-4">
+          <TabsTrigger value="moments">Moments</TabsTrigger>
           <TabsTrigger value="messages">Mensagens</TabsTrigger>
           <TabsTrigger value="matches">Matches</TabsTrigger>
           <TabsTrigger value="likes">
@@ -117,11 +132,61 @@ export default function MatchesPage() {
             Likes
           </TabsTrigger>
         </TabsList>
+        
+        <TabsContent value="moments" className="mt-6 px-2 md:px-0">
+          <div className="space-y-6 max-w-lg mx-auto">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Partilhar um momento</CardTitle>
+                    <CardDescription>Partilhe uma foto do seu dia com os seus matches.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Button className="w-full" variant="outline">
+                        <Plus className="w-4 h-4 mr-2"/>
+                        Adicionar ao seu dia
+                    </Button>
+                </CardContent>
+            </Card>
+            {moments.map((moment) => (
+              <Card key={moment.id} className="overflow-hidden">
+                <CardHeader className="flex flex-row items-center gap-3 p-4">
+                    <Avatar>
+                        <AvatarImage src={moment.userImage} />
+                        <AvatarFallback>{moment.userName.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <p className="font-semibold">{moment.userName}</p>
+                        <p className="text-xs text-muted-foreground">{moment.timestamp}</p>
+                    </div>
+                </CardHeader>
+                <CardContent className="p-0">
+                    <div className="relative w-full aspect-square">
+                        <Image 
+                            src={moment.momentImage}
+                            alt={`Moment from ${moment.userName}`}
+                            fill
+                            className="object-cover"
+                            data-ai-hint={moment.momentImageHint}
+                        />
+                    </div>
+                </CardContent>
+                 <div className="p-2 flex items-center gap-2">
+                    <Button variant="ghost" size="icon" onClick={() => handleLikeMoment(moment.id)}>
+                        <Heart className="w-6 h-6 text-muted-foreground" />
+                    </Button>
+                    <span className="text-sm font-semibold">{moment.likes} likes</span>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </TabsContent>
+
         <TabsContent value="messages" className="mt-6 px-4 md:px-0">
           <div className="space-y-4">
             {Object.entries(chats).map(([matchId, messages]) => {
               const matchInfo =
                 matches.find((m) => `match-${m.id.split('-')[1]}` === matchId) ||
+                matches.find(m => m.id === matchId) ||
                 matches[0];
               const lastMessage = messages[messages.length - 1];
               return (

@@ -95,7 +95,7 @@ export const users: User[] = [
   },
 ];
 
-export const matches = [
+export const matches: (User & { id: string })[] = [
   { ...users[1], id: 'match-1' },
   { ...users[2], id: 'match-2' },
   { ...users[4], id: 'match-3' },
@@ -121,3 +121,47 @@ export const chats: Record<string, Message[]> = {
      { id: 'msg-3-1', senderId: 'match-3', text: 'Hey! Ready to dance?', timestamp: '2 days ago' },
   ],
 };
+
+export type Moment = {
+  id: string;
+  userId: string;
+  userImage: string;
+  userName: string;
+  momentImage: string;
+  momentImageHint: string;
+  timestamp: string;
+  likes: number;
+};
+
+export const moments: Moment[] = [
+    {
+        id: 'moment-1',
+        userId: 'match-1',
+        userName: 'Chloe',
+        userImage: 'https://picsum.photos/seed/user4/800/1200',
+        momentImage: 'https://picsum.photos/seed/moment1/800/1000',
+        momentImageHint: 'concert crowd',
+        timestamp: '2h ago',
+        likes: 15,
+    },
+    {
+        id: 'moment-2',
+        userId: 'match-2',
+        userName: 'Marcus',
+        userImage: 'https://picsum.photos/seed/user5/800/1200',
+        momentImage: 'https://picsum.photos/seed/moment2/800/1000',
+        momentImageHint: 'dj setup',
+        timestamp: '8h ago',
+        likes: 22,
+    },
+     {
+        id: 'moment-3',
+        userId: 'match-3',
+        userName: 'Sofia',
+        userImage: 'https://picsum.photos/seed/user8/800/1200',
+        momentImage: 'https://picsum.photos/seed/moment3/800/1000',
+        momentImageHint: 'sunset beach',
+        timestamp: 'Yesterday',
+        likes: 31,
+    }
+]
