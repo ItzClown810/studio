@@ -246,13 +246,46 @@ export const enUS = {
     editButton: 'Edit Profile',
     settingsButton: 'Settings',
     interests: 'Interests',
+    hobbies: 'Hobbies',
     playlists: 'Public Playlists',
     links: {
       verification: 'Verify Profile',
       notifications: 'Notifications',
     },
+    lifestyle: {
+        title: 'Lifestyle',
+        smoking: {
+            label: 'Smoking',
+            options: {
+                'non-smoker': 'Non-smoker',
+                'smoker': 'Smoker',
+                'trying-to-quit': 'Trying to quit'
+            }
+        },
+        gym: {
+            label: 'Gym',
+            options: {
+                'regularly': 'Regularly',
+                'sometimes': 'Sometimes',
+                'never': 'Never'
+            }
+        },
+        social: {
+            label: 'Social',
+            options: {
+                'homebody': 'Homebody',
+                'outgoing': 'Outgoing',
+                'both': 'A bit of both'
+            }
+        }
+    },
     edit: {
         title: 'Edit Profile',
+        saveButton: 'Save Changes',
+        saveToast: {
+            title: 'Profile Saved',
+            description: 'Your changes have been successfully saved.'
+        },
         photos: {
             title: 'Your Photos',
             description: (max: number) => `You can add up to ${max} photos. Drag to reorder.`,
@@ -262,6 +295,65 @@ export const enUS = {
             },
             addPhoto: 'Add Photo',
             tip: 'Tip: Profiles with at least 3 photos get the best results.'
+        },
+        about: {
+            title: 'About Me',
+            bio: {
+                label: 'Bio',
+                placeholder: 'Tell us a little about yourself...'
+            },
+            job: {
+                label: 'Job',
+                placeholder: 'e.g. Software Engineer'
+            },
+            location: {
+                label: 'Location',
+                placeholder: 'e.g. San Francisco, CA'
+            }
+        },
+        lifestyle: {
+            title: 'Lifestyle',
+            smoking: {
+                label: 'Smoking',
+                options: {
+                    nonSmoker: 'Non-smoker',
+                    smoker: 'Smoker',
+                    tryingToQuit: 'Trying to quit'
+                }
+            },
+            gym: {
+                label: 'Gym',
+                 options: {
+                    regularly: 'Regularly',
+                    sometimes: 'Sometimes',
+                    never: 'Never'
+                }
+            },
+            social: {
+                label: 'Social style',
+                 options: {
+                    homebody: 'Homebody',
+                    outgoing: 'Outgoing',
+                    both: 'A bit of both'
+                }
+            }
+        },
+        passions: {
+            title: 'Passions',
+            addButton: 'Add',
+            interestsPlaceholder: 'Add an interest (e.g. Indie)',
+            hobbiesPlaceholder: 'Add a hobby (e.g. Hiking)',
+        },
+        music: {
+            title: 'Music',
+            playlistName: 'Playlist Name',
+            playlistUrl: 'Playlist URL',
+        },
+        location: {
+            toast: {
+                title: 'Location Detected',
+                description: 'We\'ve updated your location.'
+            }
         }
     },
     verify: {

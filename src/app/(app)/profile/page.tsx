@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Edit, Music, Settings, Bell, ShieldCheck } from 'lucide-react';
+import { Edit, Music, Settings, Bell, ShieldCheck, MapPin, Briefcase, Cigarette, Dumbbell, Users, House, Mountain } from 'lucide-react';
 import { currentUser } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -9,8 +9,32 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
 import { useTranslation } from '@/lib/i18n/context';
 
+const lifestyleIcons = {
+    smoking: Cigarette,
+    gym: Dumbbell,
+    social: Users
+}
+
 export default function ProfilePage() {
     const { t } = useTranslation();
+
+    const lifestyleInfo = [
+        {
+            icon: lifestyleIcons.smoking,
+            label: t.profile.lifestyle.smoking.label,
+            value: t.profile.lifestyle.smoking.options[currentUser.smoking]
+        },
+        {
+            icon: lifestyleIcons.gym,
+            label: t.profile.lifestyle.gym.label,
+            value: t.profile.lifestyle.gym.options[currentUser.gym]
+        },
+        {
+            icon: lifestyleIcons.social,
+            label: t.profile.lifestyle.social.label,
+            value: t.profile.lifestyle.social.options[currentUser.social]
+        }
+    ]
 
   return (
     <div className="container mx-auto max-w-2xl px-4 py-8">
@@ -29,7 +53,17 @@ export default function ProfilePage() {
                 <CardTitle className="text-3xl font-bold">{currentUser.name}, {currentUser.age}</CardTitle>
                  <ShieldCheck className="h-7 w-7 text-blue-500" /> 
             </div>
-          <p className="text-muted-foreground pt-2">{currentUser.bio}</p>
+            <div className='flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground pt-2'>
+                <div className='flex items-center gap-1.5'>
+                    <Briefcase className="w-4 h-4" />
+                    <span>{currentUser.job}</span>
+                </div>
+                 <div className='flex items-center gap-1.5'>
+                    <MapPin className="w-4 h-4" />
+                    <span>{currentUser.location}</span>
+                </div>
+            </div>
+          <p className="text-foreground pt-4">{currentUser.bio}</p>
         </CardHeader>
         <CardContent className="space-y-6">
             <div className="flex justify-center gap-2">
@@ -44,11 +78,33 @@ export default function ProfilePage() {
                     </Link>
                 </Button>
             </div>
+            <div>
+            <h3 className="font-semibold text-lg mb-3">{t.profile.lifestyle.title}</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
+                    {lifestyleInfo.map(item => {
+                        const Icon = item.icon;
+                        return (
+                        <div key={item.label} className="p-3 bg-secondary rounded-lg">
+                            <Icon className="w-6 h-6 mx-auto text-muted-foreground mb-1" />
+                            <p className="text-sm font-semibold">{item.value}</p>
+                        </div>
+                        )
+                    })}
+                </div>
+            </div>
           <div>
             <h3 className="font-semibold text-lg mb-3">{t.profile.interests}</h3>
             <div className="flex flex-wrap gap-2">
               {currentUser.interests.map((interest) => (
                 <Badge key={interest} variant="secondary">{interest}</Badge>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3 className="font-semibold text-lg mb-3">{t.profile.hobbies}</h3>
+            <div className="flex flex-wrap gap-2">
+              {currentUser.hobbies.map((hobby) => (
+                <Badge key={hobby} variant="outline" className="bg-secondary">{hobby}</Badge>
               ))}
             </div>
           </div>

@@ -246,13 +246,46 @@ export const fr = {
     editButton: 'Modifier le profil',
     settingsButton: 'Paramètres',
     interests: 'Intérêts',
+    hobbies: 'Passe-temps',
     playlists: 'Playlists publiques',
     links: {
       verification: 'Vérifier le profil',
       notifications: 'Notifications',
     },
+    lifestyle: {
+        title: 'Style de vie',
+        smoking: {
+            label: 'Tabagisme',
+            options: {
+                'non-smoker': 'Non-fumeur',
+                'smoker': 'Fumeur',
+                'trying-to-quit': 'Essaie d\'arrêter'
+            }
+        },
+        gym: {
+            label: 'Gym',
+            options: {
+                'regularly': 'Régulièrement',
+                'sometimes': 'Parfois',
+                'never': 'Jamais'
+            }
+        },
+        social: {
+            label: 'Social',
+            options: {
+                'homebody': 'Casanier',
+                'outgoing': 'Sociable',
+                'both': 'Un peu des deux'
+            }
+        }
+    },
     edit: {
         title: 'Modifier le profil',
+        saveButton: 'Enregistrer',
+        saveToast: {
+            title: 'Profil enregistré',
+            description: 'Vos modifications ont été enregistrées avec succès.'
+        },
         photos: {
             title: 'Vos photos',
             description: (max: number) => `Vous pouvez ajouter jusqu'à ${max} photos. Faites glisser pour réorganiser.`,
@@ -262,6 +295,65 @@ export const fr = {
             },
             addPhoto: 'Ajouter une photo',
             tip: 'Conseil : les profils avec au moins 3 photos obtiennent les meilleurs résultats.'
+        },
+        about: {
+            title: 'À propos de moi',
+            bio: {
+                label: 'Bio',
+                placeholder: 'Parlez-nous un peu de vous...'
+            },
+            job: {
+                label: 'Emploi',
+                placeholder: 'ex: Ingénieur logiciel'
+            },
+            location: {
+                label: 'Lieu',
+                placeholder: 'ex: San Francisco, CA'
+            }
+        },
+        lifestyle: {
+            title: 'Style de vie',
+            smoking: {
+                label: 'Tabagisme',
+                options: {
+                    nonSmoker: 'Non-fumeur',
+                    smoker: 'Fumeur',
+                    tryingToQuit: 'Essaie d\'arrêter'
+                }
+            },
+            gym: {
+                label: 'Gym',
+                 options: {
+                    regularly: 'Régulièrement',
+                    sometimes: 'Parfois',
+                    never: 'Jamais'
+                }
+            },
+            social: {
+                label: 'Style social',
+                 options: {
+                    homebody: 'Casanier',
+                    outgoing: 'Sociable',
+                    both: 'Un peu des deux'
+                }
+            }
+        },
+        passions: {
+            title: 'Passions',
+            addButton: 'Ajouter',
+            interestsPlaceholder: 'Ajouter un intérêt (ex: Indie)',
+            hobbiesPlaceholder: 'Ajouter un passe-temps (ex: Randonnée)',
+        },
+        music: {
+            title: 'Musique',
+            playlistName: 'Nom de la playlist',
+            playlistUrl: 'URL de la playlist',
+        },
+        location: {
+            toast: {
+                title: 'Lieu détecté',
+                description: 'Nous avons mis à jour votre lieu.'
+            }
         }
     },
     verify: {

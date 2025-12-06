@@ -1,0 +1,77 @@
+diff --git a/node_modules/next-themes/dist/index.js b/node_modules/next-themes/dist/index.js
+index 7311742..654c602 100644
+--- a/node_modules/next-themes/dist/index.js
++++ b/node_modules/next-themes/dist/index.js
+@@ -1,13 +1,14 @@
+ 'use strict';
+ 
+ var React = require('react');
++var ReactDom = require('react-dom');
+ 
+ const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
+ const colorSchemes = ['light', 'dark'];
+ const MEDIA = '(prefers-color-scheme: dark)';
+ const ThemeContext = /*#__PURE__*/React.createContext(undefined);
+ const defaultThemes = ['light', 'dark'];
+-const ThemeProvider = props => {
++const ThemeProvider = React.memo(props => {
+   const {
+     forcedTheme,
+     disableTransitionOnChange = false,
+@@ -107,10 +108,12 @@ const ThemeProvider = props => {
+     // Save state to server
+     if (resolvedTheme) setTheme(resolvedTheme);
+ 
+-    //document.documentElement.classList.add('no-transition')
+     // Execute side effects
+     handleState(resolvedTheme);
+   }, [resolvedTheme]);
++  React.useEffect(() => {
++    ReactDom.flushSync(() => handleState(resolvedTheme));
++  }, []);
+   const providerValue = React.useMemo(() => ({
+     theme: resolvedTheme,
+     setTheme,
+@@ -118,7 +121,7 @@ const ThemeProvider = props => {
+     systemTheme: systemTheme,
+     themes
+   }), [resolvedTheme, setTheme, themes, systemTheme]);
+-  return /*#__PURE__*/React.createElement(ThemeContext.Provider, {
++  return /*#__PURE__*/React.createElement(ThemeContext.Provider, {
+     value: providerValue
+   }, forcedTheme ? /*#__PURE__*/React.createElement("div", {
+     key: forcedTheme,
+@@ -126,7 +129,7 @@ const ThemeProvider = props => {
+       ...getThemeProps(forcedTheme, defaultThemes)
+     }
+   }, props.children) : props.children);
+-};
++});
+ const useTheme = () => {
+   const context = React.useContext(ThemeContext);
+   if (context === undefined) {
+diff --git a/node_modules/next-themes/dist/types.d.ts b/node_modules/next-themes/dist/types.d.ts
+index b825e36..415f33f 100644
+--- a/node_modules/next-themes/dist/types.d.ts
++++ b/node_modules/next-themes/dist/types.d.ts
+@@ -1,5 +1,5 @@
+-import type { ReactNode, Dispatch, SetStateAction } from 'react';
+-export declare const useTheme: () => UseThemeProps | undefined;
++import type { ReactNode, Dispatch, SetStateAction, ReactElement } from 'react';
++export declare const useTheme: () => UseThemeProps;
+ export interface UseThemeProps {
+     /** Current theme name */
+     theme?: string;
+@@ -21,7 +21,7 @@ export interface ThemeProviderProps {
+     disableTransitionOnChange?: boolean;
+     /** Whether to indicate to browsers which color scheme is used (dark or light) for built-in UI like inputs and buttons */
+     enableColorScheme?: boolean;
+-    children: ReactNode;
++    children?: ReactNode;
+ }
+-export declare const ThemeProvider: (props: ThemeProviderProps) => React.ReactElement<ThemeProviderProps, string | React.JSXElementConstructor<any>> | null;
++export declare const ThemeProvider: (props: ThemeProviderProps) => ReactElement;
+ export {};
+-//# sourceMappingURL=types.d.ts.map
+\ No newline at end of file
++//# sourceMappingURL=types.d.ts.map

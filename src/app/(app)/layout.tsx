@@ -5,6 +5,7 @@ import FilterSheet from '@/components/FilterSheet';
 import SideNav from '@/components/SideNav';
 import { TranslationProvider, useTranslation } from '@/lib/i18n/context';
 import { useEffect } from 'react';
+import DiscoverHeader from '@/components/DiscoverHeader';
 
 function AppLayoutContent({ children }: { children: React.ReactNode }) {
   const { language, setLanguage } = useTranslation();
@@ -24,6 +25,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
         </aside>
         <div className="flex flex-col">
           <Header />
+          <DiscoverHeader />
           <main className="pb-16 md:pb-0">{children}</main>
         </div>
       </div>

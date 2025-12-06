@@ -11,6 +11,7 @@ export type User = {
   images: string[];
   imageHints: string[];
   interests: string[];
+  hobbies: string[];
   playlists: Playlist[];
   distance: string;
   gender: 'woman' | 'man' | 'non-binary';
@@ -20,6 +21,11 @@ export type User = {
     title: string;
     artist: string;
   };
+  smoking: 'non-smoker' | 'smoker' | 'trying-to-quit';
+  gym: 'regularly' | 'sometimes' | 'never';
+  social: 'homebody' | 'outgoing' | 'both';
+  job: string;
+  location: string;
 };
 
 export const currentUser = {
@@ -30,11 +36,17 @@ export const currentUser = {
     images: ['https://picsum.photos/seed/user11/800/1200'],
     imageHints: ['man piano'],
     interests: ['Hip-Hop', 'Electronic', 'Coding', 'Coffee', 'Indie'],
-    playlists: [{ name: 'Focus Flow', url: '#' }, { name: 'Indie Jams', url: '#' }],
+    hobbies: ['Playing piano', 'Hiking', 'Trying new recipes'],
+    playlists: [{ name: 'Focus Flow', url: 'https://open.spotify.com/playlist/37i9dQZF1DXc5e2b0mBNI4' }],
     gender: 'man' as const,
     orientation: 'straight' as const,
     relationshipGoals: ['long-term' as const, 'friendship' as const],
     favoriteSong: { title: 'N.Y. State of Mind', artist: 'Nas' },
+    smoking: 'non-smoker' as const,
+    gym: 'sometimes' as const,
+    social: 'both' as const,
+    job: 'Software Engineer',
+    location: 'San Francisco, CA',
 };
 
 export const users: User[] = [
@@ -46,12 +58,18 @@ export const users: User[] = [
     images: ['https://picsum.photos/seed/user2/800/1200'],
     imageHints: ['man guitar'],
     interests: ['Indie', 'Songwriting', 'Live Gigs', 'Vinyl Collecting'],
+    hobbies: ['Photography', 'Brewing beer'],
     playlists: [{ name: 'Indie Jams', url: '#' }],
     distance: '2 miles away',
     gender: 'man',
     orientation: 'bisexual',
     relationshipGoals: ['long-term', 'casual'],
     favoriteSong: { title: 'New Slang', artist: 'The Shins' },
+    smoking: 'non-smoker',
+    gym: 'regularly',
+    social: 'outgoing',
+    job: 'Musician',
+    location: 'Oakland, CA',
   },
   {
     id: 'user-4',
@@ -61,12 +79,18 @@ export const users: User[] = [
     images: ['https://picsum.photos/seed/user4/800/1200'],
     imageHints: ['woman headphones'],
     interests: ['Lo-fi', 'R&B', 'Music Production', 'Art Galleries', 'Hip-Hop'],
+    hobbies: ['Digital art', 'Skateboarding'],
     playlists: [{ name: 'Late Night Beats', url: '#' }, { name: 'Focus Flow', url: '#' }],
     distance: '5 miles away',
     gender: 'woman',
     orientation: 'straight',
     relationshipGoals: ['long-term'],
     favoriteSong: { title: 'Affection', artist: 'Jinsang' },
+    smoking: 'smoker',
+    gym: 'sometimes',
+    social: 'homebody',
+    job: 'Producer',
+    location: 'San Francisco, CA',
   },
   {
     id: 'user-5',
@@ -76,12 +100,18 @@ export const users: User[] = [
     images: ['https://picsum.photos/seed/user5/800/1200'],
     imageHints: ['man dj'],
     interests: ['Techno', 'House', 'DJing', 'Festivals', 'Electronic'],
+    hobbies: ['Graphic Design', 'Traveling'],
     playlists: [{ name: 'Deep House Vibes', url: '#' }],
     distance: '8 miles away',
     gender: 'man',
     orientation: 'gay',
     relationshipGoals: ['casual', 'short-term'],
     favoriteSong: { title: 'Losing It', artist: 'FISHER' },
+    smoking: 'non-smoker',
+    gym: 'regularly',
+    social: 'outgoing',
+    job: 'Graphic Designer',
+    location: 'San Jose, CA',
   },
   {
     id: 'user-1',
@@ -91,12 +121,18 @@ export const users: User[] = [
     images: ['https://picsum.photos/seed/user1/800/1200'],
     imageHints: ['woman smiling'],
     interests: ['Pop', '90s Rock', 'Karaoke', 'Concerts'],
+    hobbies: ['Baking', 'Karaoke'],
     playlists: [{ name: 'Feel-Good Pop', url: '#' }],
     distance: '1 mile away',
     gender: 'woman',
     orientation: 'straight',
     relationshipGoals: ['long-term', 'friendship'],
     favoriteSong: { title: '...Baby One More Time', artist: 'Britney Spears' },
+    smoking: 'trying-to-quit',
+    gym: 'never',
+    social: 'outgoing',
+    job: 'Marketing Manager',
+    location: 'San Francisco, CA',
   },
   {
     id: 'user-8',
@@ -106,12 +142,18 @@ export const users: User[] = [
     images: ['https://picsum.photos/seed/user8/800/1200'],
     imageHints: ['woman dancing'],
     interests: ['Electronic', 'Salsa', 'Dance', 'Travel'],
+    hobbies: ['Dancing', 'Learning languages'],
     playlists: [{ name: 'Dance All Night', url: '#' }],
     distance: '3 miles away',
     gender: 'woman',
     orientation: 'pansexual',
     relationshipGoals: ['short-term', 'friendship'],
     favoriteSong: { title: 'Danza Kuduro', artist: 'Don Omar' },
+    smoking: 'non-smoker',
+    gym: 'regularly',
+    social: 'outgoing',
+    job: 'Dance Instructor',
+    location: 'Berkeley, CA',
   },
   {
     id: 'user-7',
@@ -121,12 +163,18 @@ export const users: User[] = [
     images: ['https://picsum.photos/seed/user7/800/1200'],
     imageHints: ['man smiling'],
     interests: ['Classic Rock', 'Blues', 'Live Music', 'Whiskey Bars'],
+    hobbies: ['Playing guitar', 'Reading history'],
     playlists: [{ name: 'Rock Classics', url: '#' }],
     distance: '6 miles away',
     gender: 'man',
     orientation: 'straight',
     relationshipGoals: ['long-term'],
     favoriteSong: { title: 'Stairway to Heaven', artist: 'Led Zeppelin' },
+    smoking: 'smoker',
+    gym: 'never',
+    social: 'homebody',
+    job: 'Historian',
+    location: 'Oakland, CA',
   },
    {
     id: 'user-9',
@@ -136,12 +184,18 @@ export const users: User[] = [
     images: ['https://picsum.photos/seed/user9/800/1200'],
     imageHints: ['person painting'],
     interests: ['Experimental', 'Art', 'Philosophy', 'Indie'],
+    hobbies: ['Painting', 'Meditation'],
     playlists: [{ name: 'Mind-Benders', url: '#' }],
     distance: '4 miles away',
     gender: 'non-binary',
     orientation: 'pansexual',
     relationshipGoals: ['friendship', 'casual'],
     favoriteSong: { title: 'Pyramid Song', artist: 'Radiohead' },
+    smoking: 'non-smoker',
+    gym: 'sometimes',
+    social: 'both',
+    job: 'Artist',
+    location: 'Berkeley, CA',
   },
 ];
 

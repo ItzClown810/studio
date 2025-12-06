@@ -246,13 +246,46 @@ export const de = {
     editButton: 'Profil bearbeiten',
     settingsButton: 'Einstellungen',
     interests: 'Interessen',
+    hobbies: 'Hobbys',
     playlists: 'Öffentliche Playlists',
     links: {
       verification: 'Profil verifizieren',
       notifications: 'Benachrichtigungen',
     },
+     lifestyle: {
+        title: 'Lebensstil',
+        smoking: {
+            label: 'Rauchen',
+            options: {
+                'non-smoker': 'Nichtraucher',
+                'smoker': 'Raucher',
+                'trying-to-quit': 'Versuche aufzuhören'
+            }
+        },
+        gym: {
+            label: 'Fitnessstudio',
+            options: {
+                'regularly': 'Regelmäßig',
+                'sometimes': 'Manchmal',
+                'never': 'Nie'
+            }
+        },
+        social: {
+            label: 'Sozial',
+            options: {
+                'homebody': 'Häuslich',
+                'outgoing': 'Gesellig',
+                'both': 'Eine Mischung aus beidem'
+            }
+        }
+    },
     edit: {
         title: 'Profil bearbeiten',
+        saveButton: 'Änderungen speichern',
+        saveToast: {
+            title: 'Profil gespeichert',
+            description: 'Ihre Änderungen wurden erfolgreich gespeichert.'
+        },
         photos: {
             title: 'Ihre Fotos',
             description: (max: number) => `Sie können bis zu ${max} Fotos hinzufügen. Ziehen Sie sie, um sie neu anzuordnen.`,
@@ -262,6 +295,65 @@ export const de = {
             },
             addPhoto: 'Foto hinzufügen',
             tip: 'Tipp: Profile mit mindestens 3 Fotos erzielen die besten Ergebnisse.'
+        },
+        about: {
+            title: 'Über mich',
+            bio: {
+                label: 'Bio',
+                placeholder: 'Erzählen Sie uns ein wenig über sich...'
+            },
+            job: {
+                label: 'Beruf',
+                placeholder: 'z.B. Softwareentwickler'
+            },
+            location: {
+                label: 'Standort',
+                placeholder: 'z.B. San Francisco, CA'
+            }
+        },
+        lifestyle: {
+            title: 'Lebensstil',
+            smoking: {
+                label: 'Rauchen',
+                options: {
+                    nonSmoker: 'Nichtraucher',
+                    smoker: 'Raucher',
+                    tryingToQuit: 'Versuche aufzuhören'
+                }
+            },
+            gym: {
+                label: 'Fitnessstudio',
+                 options: {
+                    regularly: 'Regelmäßig',
+                    sometimes: 'Manchmal',
+                    never: 'Nie'
+                }
+            },
+            social: {
+                label: 'Sozialverhalten',
+                 options: {
+                    homebody: 'Häuslich',
+                    outgoing: 'Gesellig',
+                    both: 'Eine Mischung aus beidem'
+                }
+            }
+        },
+        passions: {
+            title: 'Leidenschaften',
+            addButton: 'Hinzufügen',
+            interestsPlaceholder: 'Interesse hinzufügen (z.B. Indie)',
+            hobbiesPlaceholder: 'Hobby hinzufügen (z.B. Wandern)',
+        },
+        music: {
+            title: 'Musik',
+            playlistName: 'Playlist-Name',
+            playlistUrl: 'Playlist-URL',
+        },
+        location: {
+            toast: {
+                title: 'Standort erkannt',
+                description: 'Wir haben Ihren Standort aktualisiert.'
+            }
         }
     },
     verify: {

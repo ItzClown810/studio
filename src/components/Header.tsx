@@ -1,10 +1,9 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { SlidersHorizontal, Crown, Heart } from 'lucide-react';
+import { SlidersHorizontal, Crown } from 'lucide-react';
 import { Button } from './ui/button';
 import { useFilterStore } from '@/hooks/use-filter-store';
-import Logo from './Logo';
 import { useTranslation } from '@/lib/i18n/context';
 
 export default function Header() {
