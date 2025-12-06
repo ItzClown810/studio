@@ -40,8 +40,9 @@ import { CalendarIcon, Languages } from 'lucide-react';
 import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import Logo from '@/components/Logo';
-import { useTranslation } from '@/lib/i18n/context';
+import { TranslationProvider, useTranslation } from '@/lib/i18n/context';
 import { Locale } from '@/lib/i18n';
+import { Label } from '@/components/ui/label';
 
 const formSchema = z.object({
     name: z.string().min(2, {
@@ -81,7 +82,7 @@ const formSchema = z.object({
     }),
 });
 
-export default function SignupPage() {
+function SignupPageContent() {
     const { toast } = useToast();
     const { t, language, setLanguage } = useTranslation();
 
@@ -156,10 +157,10 @@ export default function SignupPage() {
             <div className="w-full">
                 <div className="text-center md:text-left mb-8">
                     <Link href="/" className='inline-block'>
-                        <div className="flex items-center gap-1">
-                            <Logo className="h-12 w-12" />
-                            <span className="text-3xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Ritmaz</span>
-                        </div>
+                       <div className="flex items-center gap-2">
+                           <Logo className="h-10 w-10" />
+                           <span className="text-3xl font-bold tracking-tighter">Ritmaz</span>
+                       </div>
                     </Link>
                     <h1 className="text-4xl font-bold tracking-tight mt-4">{t.signup.title}</h1>
                     <p className="text-muted-foreground mt-2">
@@ -327,7 +328,7 @@ export default function SignupPage() {
                                                 checked={field.value?.includes(item.id)}
                                                 onCheckedChange={(checked) => {
                                                 return checked
-                                                    ? field.onChange([...field.value, item.id])
+                                                    ? field.onChange([...(field.value || []), item.id])
                                                     : field.onChange(
                                                         field.value?.filter(
                                                         (value) => value !== item.id
@@ -397,7 +398,8 @@ export default function SignupPage() {
                                     {t.signup.form.terms.label}
                                     </FormLabel>
                                     <FormDescription>
-                                        {t.signup.form.terms.description} <Link href="/faq" className='underline' target='_blank'>{t.signup.form.terms.link}</Link>.
+                                        {t.signup.form.terms.description}{' '}
+                                        <Link href="/faq" className='underline' target='_blank'>{t.signup.form.terms.link}</Link>.
                                     </FormDescription>
                                      <FormMessage />
                                 </div>
@@ -431,4 +433,12 @@ export default function SignupPage() {
         </div>
     </div>
   );
+}
+
+export default function SignupPage() {
+    return (
+        <TranslationProvider>
+            <SignupPageContent />
+        </TranslationProvider>
+    )
 }
