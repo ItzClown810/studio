@@ -314,7 +314,7 @@ export const de = {
         lifestyle: {
             title: 'Lebensstil',
             smoking: {
-                label: 'Rauchen',
+                label: 'Rauchgewohnheiten',
                 options: {
                     nonSmoker: 'Nichtraucher',
                     smoker: 'Raucher',
@@ -322,7 +322,7 @@ export const de = {
                 }
             },
             gym: {
-                label: 'Fitnessstudio',
+                label: 'Fitnessstudio-Gewohnheiten',
                  options: {
                     regularly: 'Regelmäßig',
                     sometimes: 'Manchmal',

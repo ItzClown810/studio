@@ -205,41 +205,41 @@ export default function EditProfilePage() {
             </CardHeader>
             <CardContent className='grid grid-cols-1 md:grid-cols-3 gap-4'>
                  <div className="space-y-2">
-                    <Label htmlFor="smoking">{t.profile.lifestyle.smoking.label}</Label>
+                    <Label htmlFor="smoking">{t.profile.edit.lifestyle.smoking.label}</Label>
                      <Select value={user.smoking} onValueChange={(value) => setUser({...user, smoking: value as User['smoking']})}>
                         <SelectTrigger id="smoking">
-                            <SelectValue placeholder={t.profile.lifestyle.smoking.label} />
+                            <SelectValue placeholder={t.profile.edit.lifestyle.smoking.label} />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="non-smoker">{t.profile.lifestyle.smoking.options.nonSmoker}</SelectItem>
-                            <SelectItem value="smoker">{t.profile.lifestyle.smoking.options.smoker}</SelectItem>
-                            <SelectItem value="trying-to-quit">{t.profile.lifestyle.smoking.options.tryingToQuit}</SelectItem>
+                            <SelectItem value="non-smoker">{t.profile.edit.lifestyle.smoking.options.nonSmoker}</SelectItem>
+                            <SelectItem value="smoker">{t.profile.edit.lifestyle.smoking.options.smoker}</SelectItem>
+                            <SelectItem value="trying-to-quit">{t.profile.edit.lifestyle.smoking.options.tryingToQuit}</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
                  <div className="space-y-2">
-                    <Label htmlFor="gym">{t.profile.lifestyle.gym.label}</Label>
+                    <Label htmlFor="gym">{t.profile.edit.lifestyle.gym.label}</Label>
                      <Select value={user.gym} onValueChange={(value) => setUser({...user, gym: value as User['gym']})}>
                         <SelectTrigger id="gym">
-                            <SelectValue placeholder={t.profile.lifestyle.gym.label} />
+                            <SelectValue placeholder={t.profile.edit.lifestyle.gym.label} />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="regularly">{t.profile.lifestyle.gym.options.regularly}</SelectItem>
-                            <SelectItem value="sometimes">{t.profile.lifestyle.gym.options.sometimes}</SelectItem>
-                            <SelectItem value="never">{t.profile.lifestyle.gym.options.never}</SelectItem>
+                            <SelectItem value="regularly">{t.profile.edit.lifestyle.gym.options.regularly}</SelectItem>
+                            <SelectItem value="sometimes">{t.profile.edit.lifestyle.gym.options.sometimes}</SelectItem>
+                            <SelectItem value="never">{t.profile.edit.lifestyle.gym.options.never}</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="social">{t.profile.lifestyle.social.label}</Label>
+                    <Label htmlFor="social">{t.profile.edit.lifestyle.social.label}</Label>
                      <Select value={user.social} onValueChange={(value) => setUser({...user, social: value as User['social']})}>
                         <SelectTrigger id="social">
-                            <SelectValue placeholder={t.profile.lifestyle.social.label} />
+                            <SelectValue placeholder={t.profile.edit.lifestyle.social.label} />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="homebody">{t.profile.lifestyle.social.options.homebody}</SelectItem>
-                            <SelectItem value="outgoing">{t.profile.lifestyle.social.options.outgoing}</SelectItem>
-                            <SelectItem value="both">{t.profile.lifestyle.social.options.both}</SelectItem>
+                            <SelectItem value="homebody">{t.profile.edit.lifestyle.social.options.homebody}</SelectItem>
+                            <SelectItem value="outgoing">{t.profile.edit.lifestyle.social.options.outgoing}</SelectItem>
+                            <SelectItem value="both">{t.profile.edit.lifestyle.social.options.both}</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>

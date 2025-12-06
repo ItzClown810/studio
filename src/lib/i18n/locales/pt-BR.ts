@@ -314,7 +314,7 @@ export const ptBR = {
         lifestyle: {
             title: 'Estilo de Vida',
             smoking: {
-                label: 'Fumante',
+                label: 'Hábito de fumar',
                 options: {
                     nonSmoker: 'Não fumante',
                     smoker: 'Fumante',
@@ -322,7 +322,7 @@ export const ptBR = {
                 }
             },
             gym: {
-                label: 'Academia',
+                label: 'Frequência na academia',
                  options: {
                     regularly: 'Regularmente',
                     sometimes: 'Às vezes',
