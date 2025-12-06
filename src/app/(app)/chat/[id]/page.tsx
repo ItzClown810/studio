@@ -13,7 +13,8 @@ import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/lib/i18n/context';
 
 
-export default function ChatPage({ params: { id } }: { params: { id: string } }) {
+export default function ChatPage({ params }: { params: { id: string } }) {
+  const { id } = params;
   const { toast } = useToast();
   const { t } = useTranslation();
   const matchInfo = matches.find(m => m.id === id || `match-${m.id.split('-')[1]}` === id) || matches[0];
