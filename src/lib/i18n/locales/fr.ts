@@ -1,0 +1,306 @@
+export const fr = {
+  landing: {
+    tagline: 'L\'application de rencontres pour les amateurs de musique.',
+    createAccountButton: 'Créer un compte',
+    loginButton: 'Se connecter',
+    footer: 'Tous droits réservés.',
+  },
+  signup: {
+    title: 'Trouvez votre rythme',
+    description: 'Créez un compte pour commencer à rencontrer des personnes qui partagent votre ambiance musicale.',
+    form: {
+      name: {
+        label: 'Nom',
+        placeholder: 'Entrez votre nom',
+      },
+      email: {
+        label: 'E-mail',
+      },
+      password: {
+        label: 'Mot de passe',
+      },
+      dob: {
+        label: 'Date de naissance',
+        placeholder: 'Sélectionnez une date',
+      },
+      playlist: {
+        label: 'Playlist préférée',
+        description: 'Partagez un lien vers votre playlist préférée sur Spotify ou YouTube Music.',
+      },
+      favoriteSong: {
+        label: 'Chanson préférée',
+        placeholder: 'Quelle est votre chanson fétiche ?',
+        description: 'La chanson que vous pouvez écouter en boucle.',
+      },
+    },
+    submitButton: 'Créer un compte',
+    loginPrompt: {
+      text: 'Vous avez déjà un compte ?',
+      link: 'Connectez-vous ici',
+    },
+    toast: {
+      title: 'Bienvenue à bord !',
+      description: 'Votre compte a été créé avec succès.',
+    },
+  },
+  nav: {
+    discover: 'Découvrir',
+    explore: 'Explorer',
+    messages: 'Boîte de réception',
+    premium: 'Premium',
+    profile: 'Profil',
+  },
+  discover: {
+    musicScore: 'Score musical',
+    distance: {
+      away: 'de distance',
+    },
+    swipeLabels: {
+      like: 'J\'aime',
+      nope: 'Non',
+    },
+    noMoreProfiles: {
+      title: 'C\'est tout pour aujourd\'hui !',
+      description: 'Vous avez parcouru tous les profils de votre région. Essayez d\'élargir vos filtres ou revenez plus tard.',
+      searchAgainButton: 'Rechercher à nouveau',
+    },
+    likeLimitModal: {
+      title: 'Débloquez les Likes illimités !',
+      description: 'Vous avez atteint votre limite quotidienne de likes. Passez à Premium pour continuer à swiper.',
+      upgradeButton: 'Passer à Premium',
+      cancelButton: 'Peut-être plus tard',
+    },
+    adModal: {
+      title: 'Petite pause',
+      description: 'En tant qu\'utilisateur gratuit, vous verrez une publicité de temps en temps. Passez à Premium pour les supprimer !',
+      closeButton: 'Fermer',
+    },
+    toast: {
+      featureComingSoon: {
+        title: 'Fonctionnalité bientôt disponible',
+        description: 'Cette fonctionnalité est encore en développement. Restez à l\'écoute !',
+      },
+      itsAMatch: {
+        title: 'C\'est un Match !',
+        description: 'Vous et Chloé vous plaisez mutuellement. Envoyez-lui un message !',
+        action: 'Voir les Matchs',
+      },
+    },
+    profile: {
+        chatButton: 'Discuter',
+        interestsTitle: 'Intérêts',
+        playlistsTitle: 'Playlists publiques',
+    }
+  },
+  explore: {
+    title: 'Explorer',
+    tabs: {
+        online: 'En ligne',
+        moments: 'Moments'
+    },
+    online: {
+        chatButton: 'Discuter',
+        requestToChatButton: 'Demander à discuter',
+        requestStatus: {
+            pending: 'En attente',
+            rejected: 'Rejeté',
+        }
+    },
+    noOneOnline: {
+        title: 'Personne dans le coin',
+        description: 'Il semble que personne ne corresponde à vos filtres en ce moment. Élargissez votre recherche !',
+    },
+    moments: {
+        share: {
+            title: 'Partagez un moment',
+            description: 'Partagez ce que vous écoutez ou un super concert où vous êtes allé !',
+            button: 'Créer un moment',
+        },
+        likes: 'J\'aime'
+    },
+    toast: {
+        requestSent: {
+            title: 'Demande envoyée',
+            description: (name: string) => `Votre demande de discussion a été envoyée à ${name}.`,
+        },
+        requestAccepted: {
+            title: 'Demande acceptée !',
+            description: (name: string) => `${name} a accepté votre demande de discussion.`,
+        },
+        requestRejected: {
+            title: 'Demande rejetée',
+            description: (name: string) => `${name} a rejeté votre demande de discussion.`,
+        }
+    }
+  },
+  inbox: {
+    title: 'Boîte de réception',
+    tabs: {
+      messages: 'Messages',
+      matches: 'Matchs',
+      likes: 'Likes',
+      archived: 'Archivés'
+    },
+    noMessages: {
+      title: 'Aucun message pour le moment',
+      description: 'Lorsque vous matchez avec quelqu\'un, vos messages apparaîtront ici.',
+    },
+    likes: {
+      title: 'Voyez qui vous aime',
+      description: 'Passez à Premium pour voir toutes les personnes qui ont swipé à droite sur vous.',
+      unlockButton: 'Débloquer les Likes',
+    },
+    archiveModal: {
+      title: 'Accéder aux discussions archivées',
+      description: 'Les anciennes discussions sont archivées après 24 heures d\'inactivité. Passez à Premium pour y accéder.',
+      upgradeButton: 'Passer à Premium',
+      cancelButton: 'Fermer',
+    },
+    noArchived: {
+        title: 'Aucune discussion archivée',
+        description: 'Les discussions de plus de 24 heures d\'inactivité apparaîtront ici.'
+    }
+  },
+  chat: {
+    title: 'Discussion',
+    inputPlaceholder: 'Envoyer un message...',
+    toast: {
+        icebreakerError: {
+            title: 'Erreur lors de la récupération de l\'amorce',
+            description: 'Impossible de générer un message d\'amorce. Veuillez réessayer.',
+        }
+    }
+  },
+  premium: {
+    title: 'Débloquez Ritmaz Premium',
+    description: 'Obtenez des fonctionnalités illimitées et maximisez vos chances de trouver le match parfait.',
+    card: {
+        title: 'Avantages Premium',
+        description: 'Choisissez le plan qui vous convient le mieux.',
+    },
+    features: {
+      unlimitedLikes: {
+        title: 'Likes illimités',
+        description: 'Swipez à droite autant que vous le souhaitez.',
+      },
+      seeWhoLikesYou: {
+        title: 'Voyez qui vous aime',
+        description: 'Prenez une longueur d\'avance en voyant qui est déjà intéressé.',
+      },
+      unlimitedRewinds: {
+        title: 'Rewinds illimités',
+        description: 'Revenez en arrière et modifiez votre dernier swipe.',
+      },
+    },
+    payment: {
+        card: 'Payer par carte',
+        google: 'Payer avec Google Pay',
+        apple: 'Payer avec Apple Pay',
+    },
+    alreadyMember: 'Vous êtes déjà membre Premium !',
+    terms: 'En vous abonnant, vous acceptez nos conditions d\'utilisation.',
+    backButton: 'Retour à la découverte',
+    toast: {
+      welcome: {
+        title: 'Bienvenue sur Premium !',
+        description: 'Vous avez débloqué toutes les fonctionnalités premium. Profitez-en !',
+      },
+    },
+    cta: 'Mettre à niveau'
+  },
+  profile: {
+    editButton: 'Modifier le profil',
+    settingsButton: 'Paramètres',
+    interests: 'Intérêts',
+    playlists: 'Playlists publiques',
+    links: {
+      verification: 'Vérifier le profil',
+      notifications: 'Notifications',
+    },
+    edit: {
+        title: 'Modifier le profil',
+        photos: {
+            title: 'Vos photos',
+            description: (max: number) => `Vous pouvez ajouter jusqu'à ${max} photos. Faites glisser pour réorganiser.`,
+            addMore: {
+                title: 'Ajoutez-en plus !',
+                description: (count: number) => `Vous pouvez ajouter ${count} photos de plus. Les profils avec plus de photos attirent plus l'attention.`,
+            },
+            addPhoto: 'Ajouter une photo',
+            tip: 'Conseil : les profils avec au moins 3 photos obtiennent les meilleurs résultats.'
+        }
+    },
+    verify: {
+        title: 'Vérifier le profil',
+        cardTitle: 'Faites-vous vérifier',
+        cardDescription: 'Obtenez un badge de vérification en prenant une photo rapide pour prouver que c\'est bien vous.',
+        anotherPoseButton: 'Autre pose',
+        camera: {
+            requiredTitle: 'Accès à la caméra requis',
+            requiredDescription: 'Veuillez autoriser l\'accès à la caméra dans les paramètres de votre navigateur pour vérifier votre profil.',
+            requesting: 'Demande d\'accès à la caméra...',
+        },
+        verifyButton: 'Me vérifier',
+        toast: {
+            notSupported: {
+                title: 'Caméra non prise en charge',
+                description: 'Votre navigateur ne prend pas en charge l\'accès à la caméra, qui est requis pour la vérification.',
+            },
+            denied: {
+                title: 'Accès à la caméra refusé',
+                description: 'Veuillez activer les autorisations de la caméra pour utiliser cette fonctionnalité.',
+            },
+            submitted: {
+                title: 'Vérification soumise',
+                description: 'Nous examinons votre photo. Vous recevrez un badge sous peu !',
+            }
+        }
+    },
+    notifications: {
+        title: 'Notifications',
+        push: {
+            title: 'Notifications push',
+            description: 'Restez informé avec des alertes en temps réel sur les nouveaux matchs et messages.',
+            enable: 'Activer les notifications push',
+        },
+        manage: {
+            title: 'Gérer les notifications',
+            newMatches: 'Nouveaux matchs',
+            newMessages: 'Nouveaux messages',
+        },
+        toast: {
+            disabled: 'Notifications push désactivées.',
+            enabled: 'Notifications push activées !',
+            denied: {
+                title: 'Notifications bloquées',
+                description: 'Vous devez autoriser les notifications dans les paramètres de votre système.',
+            }
+        }
+    }
+  },
+  filters: {
+    title: 'Filtres',
+    description: 'Trouvez la personne parfaite.',
+    distanceUnit: {
+        label: 'Unité',
+        km: 'km',
+        mi: 'miles',
+    },
+    maxDistance: {
+      label: 'Distance maximale',
+    },
+    ageRange: {
+      label: 'Tranche d\'âge',
+    },
+    applyButton: 'Appliquer les filtres',
+  },
+  settings: {
+    title: 'Paramètres',
+    language: {
+        title: 'Langue',
+        description: 'Choisissez la langue d\'affichage de l\'application.',
+        selectLabel: 'Sélectionner la langue',
+        selectPlaceholder: 'Sélectionner la langue',
+    }
+  }
+};

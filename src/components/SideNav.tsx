@@ -6,17 +6,19 @@ import { Flame, Compass, Crown, User, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Logo from './Logo';
 import { Button } from './ui/button';
-
-const navItems = [
-  { href: '/discover', label: 'Discover', icon: Flame },
-  { href: '/matches', label: 'Explore', icon: Compass },
-  { href: '/messages', label: 'Messages', icon: MessageSquare },
-  { href: '/premium', label: 'Premium', icon: Crown, premium: true },
-  { href: '/profile', label: 'Profile', icon: User },
-];
+import { useTranslation } from '@/lib/i18n/context';
 
 export default function SideNav() {
   const pathname = usePathname();
+  const { t } = useTranslation();
+
+  const navItems = [
+    { href: '/discover', label: t.nav.discover, icon: Flame },
+    { href: '/matches', label: t.nav.explore, icon: Compass },
+    { href: '/messages', label: t.nav.messages, icon: MessageSquare },
+    { href: '/premium', label: t.nav.premium, icon: Crown, premium: true },
+    { href: '/profile', label: t.nav.profile, icon: User },
+  ];
 
   return (
     <div className="flex flex-col h-full p-4">

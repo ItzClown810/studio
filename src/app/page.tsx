@@ -1,9 +1,13 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Music } from 'lucide-react';
 import Logo from '@/components/Logo';
+import { TranslationProvider, useTranslation } from '@/lib/i18n/context';
 
-export default function Home() {
+function HomePageContent() {
+  const { t } = useTranslation();
   return (
     <div className="flex flex-col min-h-screen items-center justify-center p-8 bg-background text-foreground">
       <div className="flex flex-col items-center justify-center flex-1 text-center">
@@ -16,23 +20,30 @@ export default function Home() {
           </span>
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-          Find your rhythm. Connect with people who share your musical soul.
-          Swipe, match, and chat based on the music that moves you.
+          {t.landing.tagline}
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
           <Button asChild size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold hover:scale-105 transition-transform duration-200">
             <Link href="/signup">
-              <Music className="mr-2 h-5 w-5" /> Create Account
+              <Music className="mr-2 h-5 w-5" /> {t.landing.createAccountButton}
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <Link href="/discover">Log In</Link>
+            <Link href="/discover">{t.landing.loginButton}</Link>
           </Button>
         </div>
       </div>
       <footer className="py-4 text-center text-sm text-muted-foreground">
-        <p>&copy; {new Date().getFullYear()} Ritmaz. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Ritmaz. {t.landing.footer}</p>
       </footer>
     </div>
   );
+}
+
+export default function Home() {
+    return (
+        <TranslationProvider>
+            <HomePageContent />
+        </TranslationProvider>
+    )
 }

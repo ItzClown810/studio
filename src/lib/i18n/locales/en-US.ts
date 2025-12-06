@@ -1,0 +1,306 @@
+export const enUS = {
+  landing: {
+    tagline: 'The dating app for music lovers.',
+    createAccountButton: 'Create Account',
+    loginButton: 'Log In',
+    footer: 'All rights reserved.',
+  },
+  signup: {
+    title: 'Find Your Rhythm',
+    description: 'Create an account to start meeting people who share your musical vibe.',
+    form: {
+      name: {
+        label: 'Name',
+        placeholder: 'Enter your name',
+      },
+      email: {
+        label: 'Email',
+      },
+      password: {
+        label: 'Password',
+      },
+      dob: {
+        label: 'Date of Birth',
+        placeholder: 'Select a date',
+      },
+      playlist: {
+        label: 'Favorite Playlist',
+        description: 'Share a link to your favorite playlist on Spotify or YouTube Music.',
+      },
+      favoriteSong: {
+        label: 'Favorite Song',
+        placeholder: 'What is your go-to song?',
+        description: 'The one song you can listen to on repeat.',
+      },
+    },
+    submitButton: 'Create Account',
+    loginPrompt: {
+      text: 'Already have an account?',
+      link: 'Log in here',
+    },
+    toast: {
+      title: 'Welcome aboard!',
+      description: 'Your account has been created successfully.',
+    },
+  },
+  nav: {
+    discover: 'Discover',
+    explore: 'Explore',
+    messages: 'Inbox',
+    premium: 'Premium',
+    profile: 'Profile',
+  },
+  discover: {
+    musicScore: 'Music Score',
+    distance: {
+      away: 'away',
+    },
+    swipeLabels: {
+      like: 'Like',
+      nope: 'Nope',
+    },
+    noMoreProfiles: {
+      title: 'That\'s everyone for today!',
+      description: 'You\'ve swiped through all the profiles in your area. Try expanding your filters or check back later.',
+      searchAgainButton: 'Search Again',
+    },
+    likeLimitModal: {
+      title: 'Unlock Unlimited Likes!',
+      description: 'You\'ve hit your daily like limit. Go Premium to keep swiping.',
+      upgradeButton: 'Upgrade to Premium',
+      cancelButton: 'Maybe Later',
+    },
+    adModal: {
+      title: 'Quick Break',
+      description: 'As a free user, you\'ll see an ad from time to time. Upgrade to remove them!',
+      closeButton: 'Close',
+    },
+    toast: {
+      featureComingSoon: {
+        title: 'Feature Coming Soon',
+        description: 'This feature is still under development. Stay tuned!',
+      },
+      itsAMatch: {
+        title: 'It\'s a Match!',
+        description: 'You and Chloe liked each other. Send them a message!',
+        action: 'View Matches',
+      },
+    },
+    profile: {
+        chatButton: 'Chat',
+        interestsTitle: 'Interests',
+        playlistsTitle: 'Public Playlists',
+    }
+  },
+  explore: {
+    title: 'Explore',
+    tabs: {
+        online: 'Online',
+        moments: 'Moments'
+    },
+    online: {
+        chatButton: 'Chat',
+        requestToChatButton: 'Request to Chat',
+        requestStatus: {
+            pending: 'Pending',
+            rejected: 'Rejected',
+        }
+    },
+    noOneOnline: {
+        title: 'No One Around',
+        description: 'Seems like there\'s no one online matching your filters right now. Expand your search!',
+    },
+    moments: {
+        share: {
+            title: 'Share a Moment',
+            description: 'Share what you\'re listening to or a cool concert you\'ve been to!',
+            button: 'Create Moment',
+        },
+        likes: 'Likes'
+    },
+    toast: {
+        requestSent: {
+            title: 'Request Sent',
+            description: (name: string) => `Your chat request has been sent to ${name}.`,
+        },
+        requestAccepted: {
+            title: 'Request Accepted!',
+            description: (name: string) => `${name} accepted your chat request.`,
+        },
+        requestRejected: {
+            title: 'Request Rejected',
+            description: (name: string) => `${name} rejected your chat request.`,
+        }
+    }
+  },
+  inbox: {
+    title: 'Inbox',
+    tabs: {
+      messages: 'Messages',
+      matches: 'Matches',
+      likes: 'Likes',
+      archived: 'Archived'
+    },
+    noMessages: {
+      title: 'No Messages Yet',
+      description: 'When you match with someone, your messages will appear here.',
+    },
+    likes: {
+      title: 'See Who Likes You',
+      description: 'Upgrade to Premium to see everyone who swiped right on you.',
+      unlockButton: 'Unlock Likes',
+    },
+    archiveModal: {
+      title: 'Access Archived Chats',
+      description: 'Old chats are archived after 24 hours of inactivity. Get Premium to access them.',
+      upgradeButton: 'Upgrade to Premium',
+      cancelButton: 'Close',
+    },
+    noArchived: {
+        title: 'No Archived Chats',
+        description: 'Chats with over 24 hours of inactivity will appear here.'
+    }
+  },
+  chat: {
+    title: 'Chat',
+    inputPlaceholder: 'Send a message...',
+    toast: {
+        icebreakerError: {
+            title: 'Error Fetching Icebreaker',
+            description: 'Could not generate an icebreaker message. Please try again.',
+        }
+    }
+  },
+  premium: {
+    title: 'Unlock Ritmaz Premium',
+    description: 'Get unlimited features and maximize your chances of finding the perfect match.',
+    card: {
+        title: 'Premium Benefits',
+        description: 'Choose a plan that works best for you.',
+    },
+    features: {
+      unlimitedLikes: {
+        title: 'Unlimited Likes',
+        description: 'Swipe right to your heart\'s content.',
+      },
+      seeWhoLikesYou: {
+        title: 'See Who Likes You',
+        description: 'Get a head start by seeing who\'s already interested.',
+      },
+      unlimitedRewinds: {
+        title: 'Unlimited Rewinds',
+        description: 'Go back and change your last swipe.',
+      },
+    },
+    payment: {
+        card: 'Pay with Card',
+        google: 'Pay with Google Pay',
+        apple: 'Pay with Apple Pay',
+    },
+    alreadyMember: 'You are already a Premium member!',
+    terms: 'By subscribing, you agree to our terms of service.',
+    backButton: 'Back to Discover',
+    toast: {
+      welcome: {
+        title: 'Welcome to Premium!',
+        description: 'You\'ve unlocked all premium features. Enjoy!',
+      },
+    },
+    cta: 'Upgrade'
+  },
+  profile: {
+    editButton: 'Edit Profile',
+    settingsButton: 'Settings',
+    interests: 'Interests',
+    playlists: 'Public Playlists',
+    links: {
+      verification: 'Verify Profile',
+      notifications: 'Notifications',
+    },
+    edit: {
+        title: 'Edit Profile',
+        photos: {
+            title: 'Your Photos',
+            description: (max: number) => `You can add up to ${max} photos. Drag to reorder.`,
+            addMore: {
+                title: 'Add More!',
+                description: (count: number) => `You can add ${count} more photos. Profiles with more photos get more attention.`,
+            },
+            addPhoto: 'Add Photo',
+            tip: 'Tip: Profiles with at least 3 photos get the best results.'
+        }
+    },
+    verify: {
+        title: 'Verify Profile',
+        cardTitle: 'Get Verified',
+        cardDescription: 'Get a verification badge by taking a quick photo posing to prove you\'re really you.',
+        anotherPoseButton: 'Another Pose',
+        camera: {
+            requiredTitle: 'Camera Access Required',
+            requiredDescription: 'Please allow camera access in your browser settings to verify your profile.',
+            requesting: 'Requesting camera access...',
+        },
+        verifyButton: 'Verify Me',
+        toast: {
+            notSupported: {
+                title: 'Camera Not Supported',
+                description: 'Your browser does not support camera access, which is required for verification.',
+            },
+            denied: {
+                title: 'Camera Access Denied',
+                description: 'Please enable camera permissions to use this feature.',
+            },
+            submitted: {
+                title: 'Verification Submitted',
+                description: 'We are reviewing your photo. You will receive a badge shortly!',
+            }
+        }
+    },
+    notifications: {
+        title: 'Notifications',
+        push: {
+            title: 'Push Notifications',
+            description: 'Stay updated with real-time alerts on new matches and messages.',
+            enable: 'Enable Push Notifications',
+        },
+        manage: {
+            title: 'Manage Notifications',
+            newMatches: 'New Matches',
+            newMessages: 'New Messages',
+        },
+        toast: {
+            disabled: 'Push notifications disabled.',
+            enabled: 'Push notifications enabled!',
+            denied: {
+                title: 'Notifications Blocked',
+                description: 'You need to allow notifications in your system settings.',
+            }
+        }
+    }
+  },
+  filters: {
+    title: 'Filters',
+    description: 'Find the perfect person.',
+    distanceUnit: {
+        label: 'Unit',
+        km: 'km',
+        mi: 'miles',
+    },
+    maxDistance: {
+      label: 'Maximum Distance',
+    },
+    ageRange: {
+      label: 'Age Range',
+    },
+    applyButton: 'Apply Filters',
+  },
+  settings: {
+    title: 'Settings',
+    language: {
+        title: 'Language',
+        description: 'Choose the display language of the app.',
+        selectLabel: 'Select Language',
+        selectPlaceholder: 'Select language',
+    }
+  }
+};

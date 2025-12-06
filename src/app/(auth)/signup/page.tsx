@@ -27,6 +27,7 @@ import { CalendarIcon, Music } from 'lucide-react';
 import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import Logo from '@/components/Logo';
+import { useTranslation } from '@/lib/i18n/context';
 
 const formSchema = z.object({
     name: z.string().min(2, {
@@ -54,6 +55,7 @@ const formSchema = z.object({
 
 export default function SignupPage() {
     const { toast } = useToast();
+    const { t } = useTranslation();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -67,8 +69,8 @@ export default function SignupPage() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-        title: "Account created successfully!",
-        description: "Welcome to Ritmaz! Your account has been created.",
+        title: t.signup.toast.title,
+        description: t.signup.toast.description,
     });
   }
 
@@ -78,9 +80,9 @@ export default function SignupPage() {
             <Link href="/" className='inline-block'>
               <Logo />
             </Link>
-            <h1 className="text-3xl font-bold tracking-tight mt-4">Create your account</h1>
+            <h1 className="text-3xl font-bold tracking-tight mt-4">{t.signup.title}</h1>
             <p className="text-muted-foreground mt-2 max-w-sm mx-auto">
-                Join the community and find your musical match.
+                {t.signup.description}
             </p>
         </div>
       <Form {...form}>
@@ -90,9 +92,9 @@ export default function SignupPage() {
                 name="name"
                 render={({ field }) => (
                 <FormItem>
-                    <FormLabel>Name</FormLabel>
+                    <FormLabel>{t.signup.form.name.label}</FormLabel>
                     <FormControl>
-                    <Input placeholder="Your Name" {...field} />
+                    <Input placeholder={t.signup.form.name.placeholder} {...field} />
                     </FormControl>
                     <FormMessage />
                 </FormItem>
@@ -103,7 +105,7 @@ export default function SignupPage() {
                 name="email"
                 render={({ field }) => (
                 <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{t.signup.form.email.label}</FormLabel>
                     <FormControl>
                     <Input type="email" placeholder="email@example.com" {...field} />
                     </FormControl>
@@ -116,7 +118,7 @@ export default function SignupPage() {
                 name="password"
                 render={({ field }) => (
                 <FormItem>
-                    <FormLabel>Password</FormLabel>
+                    <FormLabel>{t.signup.form.password.label}</FormLabel>
                     <FormControl>
                     <Input type="password" placeholder="********" {...field} />
                     </FormControl>
@@ -129,7 +131,7 @@ export default function SignupPage() {
                 name="dob"
                 render={({ field }) => (
                 <FormItem className="flex flex-col">
-                    <FormLabel>Date of Birth</FormLabel>
+                    <FormLabel>{t.signup.form.dob.label}</FormLabel>
                     <Popover>
                         <PopoverTrigger asChild>
                             <FormControl>
@@ -143,7 +145,7 @@ export default function SignupPage() {
                                 {field.value ? (
                                 format(field.value, "PPP")
                                 ) : (
-                                <span>Pick a date</span>
+                                <span>{t.signup.form.dob.placeholder}</span>
                                 )}
                                 <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                             </Button>
@@ -173,12 +175,12 @@ export default function SignupPage() {
                 name="playlistUrl"
                 render={({ field }) => (
                 <FormItem>
-                    <FormLabel>Your Playlist Link</FormLabel>
+                    <FormLabel>{t.signup.form.playlist.label}</FormLabel>
                     <FormControl>
                     <Input placeholder="https://open.spotify.com/playlist/..." {...field} />
                     </FormControl>
                     <FormDescription>
-                        Paste the link to your favorite Spotify or YouTube Music playlist.
+                        {t.signup.form.playlist.description}
                     </FormDescription>
                     <FormMessage />
                 </FormItem>
@@ -189,22 +191,22 @@ export default function SignupPage() {
                 name="favoriteSong"
                 render={({ field }) => (
                 <FormItem>
-                    <FormLabel>Your Favorite Song from the Playlist</FormLabel>
+                    <FormLabel>{t.signup.form.favoriteSong.label}</FormLabel>
                     <FormControl>
-                    <Input placeholder="Artist - Song Name" {...field} />
+                    <Input placeholder={t.signup.form.favoriteSong.placeholder} {...field} />
                     </FormControl>
                      <FormDescription>
-                        This will be your profile's anthem.
+                        {t.signup.form.favoriteSong.description}
                     </FormDescription>
                     <FormMessage />
                 </FormItem>
                 )}
             />
-            <Button type="submit" size="lg" className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white">Create Account</Button>
+            <Button type="submit" size="lg" className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white">{t.signup.submitButton}</Button>
             <div className="text-center text-sm text-muted-foreground">
-                Already have an account?{' '}
+                {t.signup.loginPrompt.text}{' '}
                 <Link href="/discover" className="underline hover:text-primary">
-                    Log In
+                    {t.signup.loginPrompt.link}
                 </Link>
             </div>
         </form>

@@ -3,23 +3,16 @@ import BottomNav from '@/components/BottomNav';
 import Header from '@/components/Header';
 import FilterSheet from '@/components/FilterSheet';
 import SideNav from '@/components/SideNav';
-import { TranslationProvider } from '@/lib/i18n/use-translation';
-import { useTranslation } from '@/lib/i18n/use-translation';
+import { TranslationProvider, useTranslation } from '@/lib/i18n/context';
 import { useEffect } from 'react';
 
-export default function AppLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const { t, language, setLanguage } = useTranslation();
+function AppLayoutContent({ children }: { children: React.ReactNode }) {
+  const { language, setLanguage } = useTranslation();
 
   useEffect(() => {
-    // This effect ensures that the language is set on the client side
-    // after hydration, and persists across reloads.
     const storedLanguage = localStorage.getItem('ritmaz-lang');
     if (storedLanguage && storedLanguage !== language) {
-      setLanguage(storedLanguage);
+      setLanguage(storedLanguage as any);
     }
   }, [language, setLanguage]);
 
@@ -37,5 +30,18 @@ export default function AppLayout({
       <BottomNav />
       <FilterSheet />
     </div>
+  );
+}
+
+
+export default function AppLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <TranslationProvider>
+      <AppLayoutContent>{children}</AppLayoutContent>
+    </TranslationProvider>
   );
 }

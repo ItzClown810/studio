@@ -10,11 +10,12 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { getIcebreaker } from '@/ai/flows/icebreaker-flow';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from '@/lib/i18n/context';
 
 
-export default function ChatPage({ params }: { params: { id: string } }) {
-  const { id } = params;
+export default function ChatPage({ params: { id } }: { params: { id: string } }) {
   const { toast } = useToast();
+  const { t } = useTranslation();
   const matchInfo = matches.find(m => m.id === id || `match-${m.id.split('-')[1]}` === id) || matches[0];
   const chatHistory = chats[id]?.messages || [];
   const [message, setMessage] = useState('');
@@ -32,8 +33,8 @@ export default function ChatPage({ params }: { params: { id: string } }) {
       console.error('Error fetching icebreaker:', error);
       toast({
         variant: 'destructive',
-        title: 'Error generating icebreaker',
-        description: 'Could not get a suggestion. Please try again.',
+        title: t.chat.toast.icebreakerError.title,
+        description: t.chat.toast.icebreakerError.description,
       });
     } finally {
       setLoadingIcebreaker(false);
@@ -84,7 +85,7 @@ export default function ChatPage({ params }: { params: { id: string } }) {
       <footer className="sticky bottom-0 bg-card p-3 border-t">
         <div className="relative">
           <Input 
-            placeholder="Type a message..." 
+            placeholder={t.chat.inputPlaceholder}
             className="pr-28 h-12 rounded-full"
             value={message}
             onChange={(e) => setMessage(e.target.value)} 

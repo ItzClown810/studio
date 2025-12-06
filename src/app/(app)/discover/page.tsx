@@ -22,12 +22,14 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import { useTranslation } from '@/lib/i18n/context';
 
 
 export type UserWithCompatibility = UserType & { compatibility: number };
 
 export function ProfileDetailView({ user, onClose }: { user: UserWithCompatibility, onClose: () => void }) {
     const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
+    const { t } = useTranslation();
 
     return (
         <div 
@@ -70,13 +72,13 @@ export function ProfileDetailView({ user, onClose }: { user: UserWithCompatibili
                         <Button asChild className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
                             <Link href={`/chat/${user.id}`}>
                                 <MessageSquare className="w-4 h-4 mr-2" />
-                                Chat
+                                {t.discover.profile.chatButton}
                             </Link>
                         </Button>
                     </div>
                     <p className="text-slate-200">{user.bio}</p>
                     <div>
-                        <h3 className="font-semibold text-lg mb-3">Interests</h3>
+                        <h3 className="font-semibold text-lg mb-3">{t.discover.profile.interestsTitle}</h3>
                         <div className="flex flex-wrap gap-2">
                             {user.interests.map(interest => (
                                 <Badge key={interest} variant="secondary" className="bg-white/20 text-white backdrop-blur-sm border-0">{interest}</Badge>
@@ -84,7 +86,7 @@ export function ProfileDetailView({ user, onClose }: { user: UserWithCompatibili
                         </div>
                     </div>
                     <div>
-                        <h3 className="font-semibold text-lg mb-3">Playlists</h3>
+                        <h3 className="font-semibold text-lg mb-3">{t.discover.profile.playlistsTitle}</h3>
                         {user.playlists.map((playlist) => (
                             <a key={playlist.name} href={playlist.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors mt-2">
                                 <Music className="w-5 h-5 text-primary"/>
@@ -121,6 +123,7 @@ export default function DiscoverPage() {
   const [detailedViewUser, setDetailedViewUser] = useState<UserWithCompatibility | null>(null);
   const [showLikeLimitModal, setShowLikeLimitModal] = useState(false);
   const [showAdModal, setShowAdModal] = useState(false);
+  const { t } = useTranslation();
 
   // Swipe gesture states
   const cardRef = useRef<HTMLDivElement>(null);
@@ -144,10 +147,10 @@ export default function DiscoverPage() {
         
         let displayDistance: string;
         if (unit === 'km') {
-            displayDistance = `${Math.round(distanceInKm)} km away`;
+            displayDistance = `${Math.round(distanceInKm)} km ${t.discover.distance.away}`;
         } else {
             const distanceInMi = distanceInKm / MI_TO_KM;
-            displayDistance = `${Math.round(distanceInMi)} miles away`;
+            displayDistance = `${Math.round(distanceInMi)} miles ${t.discover.distance.away}`;
         }
 
         if (isWithinDistance && isWithinAge) {
@@ -161,7 +164,7 @@ export default function DiscoverPage() {
       })
       .filter((user): user is UserType & { compatibility: number } => user !== null)
       .sort((a, b) => b.compatibility - a.compatibility);
-  }, [distance, ageRange, unit]);
+  }, [distance, ageRange, unit, t]);
 
   const [displayedUsers, setDisplayedUsers] = useState<UserWithCompatibility[]>(sortedAndFilteredUsers);
 
@@ -172,8 +175,8 @@ export default function DiscoverPage() {
   
   const handlePlayPreview = () => {
     toast({
-      title: "Feature coming soon!",
-      description: "The 30-second song preview will be available shortly.",
+      title: t.discover.toast.featureComingSoon.title,
+      description: t.discover.toast.featureComingSoon.description,
     });
   };
 
@@ -199,9 +202,9 @@ export default function DiscoverPage() {
     if (displayedUsers[currentIndex].name === 'Chloe' && direction === 'right') {
         setTimeout(() => {
              toast({
-                title: "It's a Match! 🎶",
-                description: "You and Chloe have liked each other. Start a conversation!",
-                action: <Button asChild variant="outline"><Link href="/matches">Go to Matches</Link></Button>
+                title: t.discover.toast.itsAMatch.title,
+                description: t.discover.toast.itsAMatch.description,
+                action: <Button asChild variant="outline"><Link href="/matches">{t.discover.toast.itsAMatch.action}</Link></Button>
             });
         }, 600);
     }
@@ -280,18 +283,18 @@ export default function DiscoverPage() {
             <div className="flex justify-center">
                 <Sparkles className="w-12 h-12 text-yellow-400" />
             </div>
-            <AlertDialogTitle className="text-center">Like Limit Reached</AlertDialogTitle>
+            <AlertDialogTitle className="text-center">{t.discover.likeLimitModal.title}</AlertDialogTitle>
             <AlertDialogDescription className="text-center">
-                You've hit your daily like limit. Upgrade to Ritmaz Premium for unlimited likes!
+                {t.discover.likeLimitModal.description}
             </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className='flex-col gap-2'>
             <AlertDialogAction asChild>
                 <Link href="/premium" className={cn(buttonVariants({ size: 'lg' }), 'w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white')}>
-                    Upgrade Now
+                    {t.discover.likeLimitModal.upgradeButton}
                 </Link>
             </AlertDialogAction>
-            <AlertDialogCancel>Maybe Later</AlertDialogCancel>
+            <AlertDialogCancel>{t.discover.likeLimitModal.cancelButton}</AlertDialogCancel>
             </AlertDialogFooter>
         </AlertDialogContent>
     </AlertDialog>
@@ -302,13 +305,13 @@ export default function DiscoverPage() {
             <div className="flex justify-center">
                 <Tv className="w-12 h-12 text-muted-foreground" />
             </div>
-            <AlertDialogTitle className="text-center">Advertisement</AlertDialogTitle>
+            <AlertDialogTitle className="text-center">{t.discover.adModal.title}</AlertDialogTitle>
             <AlertDialogDescription className="text-center">
-                Thanks for using the free version. The application will continue after this ad.
+                {t.discover.adModal.description}
             </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-            <AlertDialogAction onClick={() => setShowAdModal(false)}>Close Ad</AlertDialogAction>
+            <AlertDialogAction onClick={() => setShowAdModal(false)}>{t.discover.adModal.closeButton}</AlertDialogAction>
             </AlertDialogFooter>
         </AlertDialogContent>
     </AlertDialog>
@@ -353,21 +356,21 @@ export default function DiscoverPage() {
                         {(swipeState === 'right' || (isDragging && dragOffset > 0)) && (
                             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform -rotate-12" style={{opacity: Math.abs(dragOffset) / (cardRef.current?.offsetWidth ?? 1 / 3)}}>
                                 <div className="border-4 border-green-400 text-green-400 rounded-lg p-4">
-                                    <h2 className="text-4xl font-bold uppercase tracking-widest">Like</h2>
+                                    <h2 className="text-4xl font-bold uppercase tracking-widest">{t.discover.swipeLabels.like}</h2>
                                 </div>
                             </div>
                         )}
                         {(swipeState === 'left' || (isDragging && dragOffset < 0)) && (
                             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform rotate-12" style={{opacity: Math.abs(dragOffset) / (cardRef.current?.offsetWidth ?? 1 / 3)}}>
                                 <div className="border-4 border-red-500 text-red-500 rounded-lg p-4">
-                                    <h2 className="text-4xl font-bold uppercase tracking-widest">Nope</h2>
+                                    <h2 className="text-4xl font-bold uppercase tracking-widest">{t.discover.swipeLabels.nope}</h2>
                                 </div>
                             </div>
                         )}
                         
                         <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-sm p-3 rounded-xl text-center">
                             <div className="text-pink-400 font-bold text-3xl">{currentUser.compatibility}</div>
-                            <div className="text-white text-xs uppercase tracking-wider">Music Score</div>
+                            <div className="text-white text-xs uppercase tracking-wider">{t.discover.musicScore}</div>
                         </div>
 
                         <div className="absolute bottom-0 left-0 right-0 p-6 text-white space-y-4">
@@ -398,12 +401,12 @@ export default function DiscoverPage() {
                         <Music className="w-16 h-16 text-pink-500" />
                     </div>
                     <div className='space-y-2'>
-                        <h3 className="text-2xl font-semibold text-foreground">No more profiles for now</h3>
-                        <p className="max-w-xs">Try adjusting your filters or check back later!</p>
+                        <h3 className="text-2xl font-semibold text-foreground">{t.discover.noMoreProfiles.title}</h3>
+                        <p className="max-w-xs">{t.discover.noMoreProfiles.description}</p>
                     </div>
                     <Button onClick={reloadUsers} size="lg" className="rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold">
                         <RefreshCw className="mr-2 h-4 w-4" />
-                        Search Again
+                        {t.discover.noMoreProfiles.searchAgainButton}
                     </Button>
                 </div>
             )}

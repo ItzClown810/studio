@@ -7,24 +7,7 @@ import { Check, Sparkles, Heart, Rewind, Star, CreditCard } from 'lucide-react';
 import { useUserStore } from '@/hooks/use-user-store';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
-
-const premiumFeatures = [
-    {
-        icon: Heart,
-        title: "Unlimited Likes",
-        description: "Never run out of potential matches. Swipe as much as you want.",
-    },
-    {
-        icon: Star,
-        title: "See Who Likes You",
-        description: "Get a head start by seeing everyone who's already swiped right on you.",
-    },
-    {
-        icon: Rewind,
-        title: "Unlimited Rewinds",
-        description: "Accidentally swiped left? No problem. Go back and reconsider.",
-    },
-];
+import { useTranslation } from '@/lib/i18n/context';
 
 const GooglePayIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -45,12 +28,31 @@ const ApplePayIcon = () => (
 export default function PremiumPage() {
     const { isPremium, setPremium } = useUserStore();
     const { toast } = useToast();
+    const { t } = useTranslation();
+
+    const premiumFeatures = [
+        {
+            icon: Heart,
+            title: t.premium.features.unlimitedLikes.title,
+            description: t.premium.features.unlimitedLikes.description,
+        },
+        {
+            icon: Star,
+            title: t.premium.features.seeWhoLikesYou.title,
+            description: t.premium.features.seeWhoLikesYou.description,
+        },
+        {
+            icon: Rewind,
+            title: t.premium.features.unlimitedRewinds.title,
+            description: t.premium.features.unlimitedRewinds.description,
+        },
+    ];
 
     const handleSubscribe = () => {
         setPremium(true);
         toast({
-            title: '🎉 Welcome to Premium!',
-            description: 'You have unlocked all exclusive Ritmaz features.',
+            title: t.premium.toast.welcome.title,
+            description: t.premium.toast.welcome.description,
         });
     };
 
@@ -62,17 +64,17 @@ export default function PremiumPage() {
                 <Sparkles className="w-16 h-16 text-yellow-400"/>
             </div>
             <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 bg-clip-text text-transparent">
-                Ritmaz Premium
+                {t.premium.title}
             </h1>
             <p className="text-muted-foreground mt-2 max-w-md mx-auto">
-                Unlock your full music matching potential. Supercharge your experience with exclusive features.
+                {t.premium.description}
             </p>
         </div>
 
         <Card className="w-full max-w-md shadow-2xl">
             <CardHeader>
-                <CardTitle>Premium Features</CardTitle>
-                <CardDescription>Everything you need to find your perfect harmony.</CardDescription>
+                <CardTitle>{t.premium.card.title}</CardTitle>
+                <CardDescription>{t.premium.card.description}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
                 <ul className="space-y-4">
@@ -96,7 +98,7 @@ export default function PremiumPage() {
                  {isPremium ? (
                     <div className="text-center text-green-500 font-bold flex items-center gap-2">
                         <Check className="w-5 h-5" />
-                        <span>You are already a Premium member!</span>
+                        <span>{t.premium.alreadyMember}</span>
                     </div>
                 ) : (
                     <>
@@ -106,28 +108,28 @@ export default function PremiumPage() {
                                 className="w-full font-bold bg-gray-800 text-white hover:bg-gray-700"
                                 onClick={handleSubscribe}
                             >
-                                <CreditCard className="mr-2 h-5 w-5" /> Pay with Card
+                                <CreditCard className="mr-2 h-5 w-5" /> {t.premium.payment.card}
                             </Button>
                              <Button 
                                 size="lg" 
                                 className="w-full font-bold bg-black text-white border border-white/20 hover:bg-gray-900"
                                 onClick={handleSubscribe}
                             >
-                                <GooglePayIcon /> <span className="ml-2">Pay</span>
+                                <GooglePayIcon /> <span className="ml-2">{t.premium.payment.google}</span>
                             </Button>
                              <Button 
                                 size="lg" 
                                 className="w-full font-bold bg-white text-black hover:bg-gray-200"
                                 onClick={handleSubscribe}
                             >
-                                <ApplePayIcon /> <span className="ml-1">Pay</span>
+                                <ApplePayIcon /> <span className="ml-1">{t.premium.payment.apple}</span>
                             </Button>
                         </div>
-                        <p className="text-xs text-muted-foreground pt-3">$4.99/month. Cancel anytime. Terms and conditions apply.</p>
+                        <p className="text-xs text-muted-foreground pt-3">{t.premium.terms}</p>
                     </>
                 )}
                  <Link href="/discover" className={cn(buttonVariants({ variant: 'link' }), 'mt-2')}>
-                    Back to Discover
+                    {t.premium.backButton}
                 </Link>
             </CardFooter>
         </Card>

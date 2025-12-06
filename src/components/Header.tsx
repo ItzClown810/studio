@@ -5,19 +5,24 @@ import { SlidersHorizontal, Crown, Heart } from 'lucide-react';
 import { Button } from './ui/button';
 import { useFilterStore } from '@/hooks/use-filter-store';
 import Logo from './Logo';
+import { useTranslation } from '@/lib/i18n/context';
 
 export default function Header() {
   const pathname = usePathname();
   const { onOpen } = useFilterStore();
+  const { t } = useTranslation();
 
   const getPageTitle = () => {
-    if (pathname.startsWith('/discover')) return 'Discover';
-    if (pathname.startsWith('/matches')) return 'Explore';
-    if (pathname.startsWith('/messages')) return 'Messages';
-    if (pathname.startsWith('/premium')) return 'Premium';
-    if (pathname.startsWith('/profile/settings')) return 'Settings';
-    if (pathname.startsWith('/profile')) return 'Profile';
-    if (pathname.startsWith('/chat')) return 'Chat';
+    if (pathname.startsWith('/discover')) return t.nav.discover;
+    if (pathname.startsWith('/matches')) return t.nav.explore;
+    if (pathname.startsWith('/messages')) return t.nav.messages;
+    if (pathname.startsWith('/premium')) return t.nav.premium;
+    if (pathname.startsWith('/profile/settings')) return t.profile.settingsButton;
+    if (pathname.startsWith('/profile/verify')) return t.profile.links.verification;
+    if (pathname.startsWith('/profile/notifications')) return t.profile.links.notifications;
+    if (pathname.startsWith('/profile/edit')) return t.profile.editButton;
+    if (pathname.startsWith('/profile')) return t.nav.profile;
+    if (pathname.startsWith('/chat')) return t.chat.title;
     return 'Ritmaz';
   };
 
@@ -28,13 +33,13 @@ export default function Header() {
         {pathname === '/discover' && (
             <Button variant="outline" size="sm" onClick={onOpen}>
                 <SlidersHorizontal className="h-4 w-4 mr-2" />
-                Filters
+                {t.filters.title}
             </Button>
         )}
         <Button asChild variant="premium" size="sm">
             <Link href="/premium">
                 <Crown className="h-4 w-4 mr-2 text-yellow-400" />
-                <span>Go Premium</span>
+                <span>{t.premium.cta}</span>
             </Link>
         </Button>
       </div>

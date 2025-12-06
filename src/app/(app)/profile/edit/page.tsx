@@ -9,10 +9,12 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { currentUser as initialUser } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { useTranslation } from '@/lib/i18n/context';
 
 const MAX_PHOTOS = 5;
 
 export default function EditProfilePage() {
+  const { t } = useTranslation();
   const [user, setUser] = useState(initialUser);
   const [photos, setPhotos] = useState(user.images);
 
@@ -38,22 +40,22 @@ export default function EditProfilePage() {
             <ArrowLeft className="w-6 h-6" />
           </Link>
         </Button>
-        <h1 className="text-2xl font-bold">Edit Profile</h1>
+        <h1 className="text-2xl font-bold">{t.profile.edit.title}</h1>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>My Photos</CardTitle>
+          <CardTitle>{t.profile.edit.photos.title}</CardTitle>
           <CardDescription>
-            Add up to {MAX_PHOTOS} photos. The first photo is your main one.
+            {t.profile.edit.photos.description(MAX_PHOTOS)}
           </CardDescription>
         </CardHeader>
         <CardContent>
           {photos.length < MAX_PHOTOS && (
             <Alert className="mb-4">
-              <AlertTitle>Add more photos</AlertTitle>
+              <AlertTitle>{t.profile.edit.photos.addMore.title}</AlertTitle>
               <AlertDescription>
-                You can add {MAX_PHOTOS - photos.length} more photo(s).
+                {t.profile.edit.photos.addMore.description(MAX_PHOTOS - photos.length)}
               </AlertDescription>
             </Alert>
           )}
@@ -92,12 +94,12 @@ export default function EditProfilePage() {
                 className="aspect-[3/4] border-2 border-dashed border-muted-foreground rounded-md flex flex-col items-center justify-center text-muted-foreground hover:bg-muted/50 transition-colors"
               >
                 <Plus className="w-8 h-8" />
-                <span className='text-sm font-medium'>Add Photo</span>
+                <span className='text-sm font-medium'>{t.profile.edit.photos.addPhoto}</span>
               </button>
             )}
           </div>
            <p className="text-xs text-muted-foreground mt-4">
-            Tip: Drag and drop photos to reorder them.
+            {t.profile.edit.photos.tip}
           </p>
         </CardContent>
       </Card>

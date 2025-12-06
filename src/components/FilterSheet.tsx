@@ -14,9 +14,11 @@ import { Slider } from '@/components/ui/slider';
 import { useFilterStore } from '@/hooks/use-filter-store';
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { MI_TO_KM } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n/context';
 
 export default function FilterSheet() {
   const { isOpen, onClose, distance, setDistance, ageRange, setAgeRange, unit, setUnit } = useFilterStore();
+  const { t } = useTranslation();
 
   const handleAgeChange = (newRange: number[]) => {
     const updatedRange = [Math.max(18, newRange[0]), newRange[1]];
@@ -30,28 +32,28 @@ export default function FilterSheet() {
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>Filter Profiles</SheetTitle>
+          <SheetTitle>{t.filters.title}</SheetTitle>
           <SheetDescription>
-            Find the right people for you by adjusting your preferences.
+            {t.filters.description}
           </SheetDescription>
         </SheetHeader>
         <div className="py-8 space-y-8">
           <div className="space-y-4">
-             <Label className="text-lg font-semibold">Distance Unit</Label>
+             <Label className="text-lg font-semibold">{t.filters.distanceUnit.label}</Label>
              <RadioGroup defaultValue={unit} onValueChange={(value) => setUnit(value as 'km' | 'mi')} className="flex gap-4">
                 <div className='flex items-center space-x-2'>
                     <RadioGroupItem value="km" id="km" />
-                    <Label htmlFor="km">Kilometers</Label>
+                    <Label htmlFor="km">{t.filters.distanceUnit.km}</Label>
                 </div>
                 <div className='flex items-center space-x-2'>
                     <RadioGroupItem value="mi" id="mi" />
-                    <Label htmlFor="mi">Miles</Label>
+                    <Label htmlFor="mi">{t.filters.distanceUnit.mi}</Label>
                 </div>
              </RadioGroup>
           </div>
           <div className="space-y-4">
             <div className="flex justify-between items-center">
-              <Label htmlFor="distance" className="text-lg font-semibold">Maximum Distance</Label>
+              <Label htmlFor="distance" className="text-lg font-semibold">{t.filters.maxDistance.label}</Label>
               <span className="text-lg font-bold text-primary">{currentDistance} {unit}</span>
             </div>
             <Slider
@@ -65,7 +67,7 @@ export default function FilterSheet() {
           </div>
           <div className="space-y-4">
             <div className="flex justify-between items-center">
-               <Label htmlFor="age" className="text-lg font-semibold">Age Range</Label>
+               <Label htmlFor="age" className="text-lg font-semibold">{t.filters.ageRange.label}</Label>
                <span className="text-lg font-bold text-primary">{ageRange[0]} - {ageRange[1]}</span>
             </div>
             <Slider
@@ -79,7 +81,7 @@ export default function FilterSheet() {
           </div>
         </div>
         <SheetFooter>
-          <Button onClick={onClose} className="w-full" size="lg">Apply Filters</Button>
+          <Button onClick={onClose} className="w-full" size="lg">{t.filters.applyButton}</Button>
         </SheetFooter>
       </SheetContent>
     </Sheet>

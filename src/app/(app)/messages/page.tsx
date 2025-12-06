@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { MessageSquareText, Lock, Sparkles, Archive } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { ProfileDetailView, UserWithCompatibility } from '@/app/(app)/discover/page';
 import { calculateMusicCompatibility } from '@/lib/utils';
 import { useUserStore } from '@/hooks/use-user-store';
@@ -23,8 +23,10 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/lib/i18n/context';
 
 export default function MessagesPage() {
+  const { t } = useTranslation();
   const [detailedViewUser, setDetailedViewUser] = useState<UserWithCompatibility | null>(null);
   const [showArchivePremiumModal, setShowArchivePremiumModal] = useState(false);
   const { isPremium } = useUserStore();
@@ -72,34 +74,34 @@ export default function MessagesPage() {
             <div className="flex justify-center">
                 <Archive className="w-12 h-12 text-primary" />
             </div>
-            <AlertDialogTitle className="text-center">Reopen Archived Chats</AlertDialogTitle>
+            <AlertDialogTitle className="text-center">{t.inbox.archiveModal.title}</AlertDialogTitle>
             <AlertDialogDescription className="text-center">
-                Chats are archived after 24 hours of inactivity. Upgrade to Ritmaz Premium to reopen them.
+                {t.inbox.archiveModal.description}
             </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className='flex-col gap-2'>
             <AlertDialogAction asChild>
                 <Link href="/premium" className={cn(buttonVariants({ size: 'lg' }), 'w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white')}>
-                    Upgrade Now
+                    {t.inbox.archiveModal.upgradeButton}
                 </Link>
             </AlertDialogAction>
-            <AlertDialogCancel>Maybe Later</AlertDialogCancel>
+            <AlertDialogCancel>{t.inbox.archiveModal.cancelButton}</AlertDialogCancel>
             </AlertDialogFooter>
         </AlertDialogContent>
     </AlertDialog>
 
 
       <div className="container mx-auto px-0 md:px-4 py-8">
-        <h1 className="text-3xl font-bold mb-6 px-4 md:px-0">Inbox</h1>
+        <h1 className="text-3xl font-bold mb-6 px-4 md:px-0">{t.inbox.title}</h1>
         <Tabs defaultValue="messages" className="w-full">
           <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="messages">Messages</TabsTrigger>
-            <TabsTrigger value="matches">Matches</TabsTrigger>
+            <TabsTrigger value="messages">{t.inbox.tabs.messages}</TabsTrigger>
+            <TabsTrigger value="matches">{t.inbox.tabs.matches}</TabsTrigger>
             <TabsTrigger value="likes">
               <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
-              Likes
+              {t.inbox.tabs.likes}
             </TabsTrigger>
-             <TabsTrigger value="archived">Archived</TabsTrigger>
+             <TabsTrigger value="archived">{t.inbox.tabs.archived}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="messages" className="mt-6">
@@ -143,8 +145,8 @@ export default function MessagesPage() {
                       <MessageSquareText className="w-12 h-12 text-pink-500" />
                   </div>
                   <div className='space-y-1'>
-                      <h3 className="text-xl font-semibold text-foreground">No messages yet</h3>
-                      <p className="max-w-xs text-sm">When you match with someone, your chats will appear here.</p>
+                      <h3 className="text-xl font-semibold text-foreground">{t.inbox.noMessages.title}</h3>
+                      <p className="max-w-xs text-sm">{t.inbox.noMessages.description}</p>
                   </div>
               </div>
             )}
@@ -189,10 +191,10 @@ export default function MessagesPage() {
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 p-4">
                 <Lock className="w-12 h-12 text-yellow-400" />
                 <h3 className="text-xl font-bold mt-4 text-white">
-                  See Who Likes You
+                  {t.inbox.likes.title}
                 </h3>
                 <p className="text-muted-foreground mt-2">
-                  Upgrade to Premium to see everyone who's swiped right on you.
+                  {t.inbox.likes.description}
                 </p>
                 <Button
                   asChild
@@ -200,7 +202,7 @@ export default function MessagesPage() {
                 >
                   <Link href="/premium">
                     <Sparkles className="w-4 h-4 mr-2" />
-                    Unlock Premium
+                    {t.inbox.likes.unlockButton}
                   </Link>
                 </Button>
               </div>
@@ -251,8 +253,8 @@ export default function MessagesPage() {
                       <Archive className="w-12 h-12 text-blue-500" />
                   </div>
                   <div className='space-y-1'>
-                      <h3 className="text-xl font-semibold text-foreground">No archived chats</h3>
-                      <p className="max-w-xs text-sm">Chats older than 24 hours will appear here.</p>
+                      <h3 className="text-xl font-semibold text-foreground">{t.inbox.noArchived.title}</h3>
+                      <p className="max-w-xs text-sm">{t.inbox.noArchived.description}</p>
                   </div>
               </div>
             )}
