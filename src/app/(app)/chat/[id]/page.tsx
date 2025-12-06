@@ -12,10 +12,10 @@ import { getIcebreaker } from '@/ai/flows/icebreaker-flow';
 import { useToast } from '@/hooks/use-toast';
 
 
-export default function ChatPage({ params }: { params: { id: string } }) {
+export default function ChatPage({ params: { id } }: { params: { id: string } }) {
   const { toast } = useToast();
-  const matchInfo = matches.find(m => m.id === params.id || `match-${m.id.split('-')[1]}` === params.id) || matches[0];
-  const chatHistory = chats[params.id] || [];
+  const matchInfo = matches.find(m => m.id === id || `match-${m.id.split('-')[1]}` === id) || matches[0];
+  const chatHistory = chats[id] || [];
   const [message, setMessage] = useState('');
   const [loadingIcebreaker, setLoadingIcebreaker] = useState(false);
 
@@ -44,7 +44,7 @@ export default function ChatPage({ params }: { params: { id: string } }) {
       {/* Header */}
       <header className="flex items-center gap-4 p-3 border-b sticky top-0 bg-card z-10">
         <Button asChild variant="ghost" size="icon">
-          <Link href="/matches">
+          <Link href="/messages">
             <ChevronLeft className="w-6 h-6" />
           </Link>
         </Button>
