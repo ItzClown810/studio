@@ -1,20 +1,33 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { chats, matches, User } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { MessageSquareText, Lock, Sparkles } from 'lucide-react';
+import { MessageSquareText, Lock, Sparkles, Archive } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ProfileDetailView, UserWithCompatibility } from '@/app/(app)/discover/page';
 import { calculateMusicCompatibility } from '@/lib/utils';
+import { useUserStore } from '@/hooks/use-user-store';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
+import { cn } from '@/lib/utils';
 
 export default function MessagesPage() {
-  const hasChats = Object.keys(chats).length > 0;
   const [detailedViewUser, setDetailedViewUser] = useState<UserWithCompatibility | null>(null);
+  const [showArchivePremiumModal, setShowArchivePremiumModal] = useState(false);
+  const { isPremium } = useUserStore();
 
   const handleOpenProfile = (user: User) => {
     const userWithCompatibility = {
@@ -23,30 +36,81 @@ export default function MessagesPage() {
     };
     setDetailedViewUser(userWithCompatibility);
   };
+  
+  const { activeChats, archivedChats } = useMemo(() => {
+    const now = new Date();
+    const active: [string, any][] = [];
+    const archived: [string, any][] = [];
+
+    Object.entries(chats).forEach(([matchId, chatThread]) => {
+      const hoursDiff = (now.getTime() - new Date(chatThread.lastMessageAt).getTime()) / (1000 * 60 * 60);
+      if (hoursDiff > 24) {
+        archived.push([matchId, chatThread]);
+      } else {
+        active.push([matchId, chatThread]);
+      }
+    });
+
+    return { activeChats: active, archivedChats: archived };
+  }, []);
+
+  const hasChats = activeChats.length > 0;
+
+  const handleArchivedChatClick = (e: React.MouseEvent, matchId: string) => {
+      if (!isPremium) {
+          e.preventDefault();
+          setShowArchivePremiumModal(true);
+      }
+  }
+
 
   return (
     <>
+      <AlertDialog open={showArchivePremiumModal} onOpenChange={setShowArchivePremiumModal}>
+        <AlertDialogContent>
+            <AlertDialogHeader>
+            <div className="flex justify-center">
+                <Archive className="w-12 h-12 text-primary" />
+            </div>
+            <AlertDialogTitle className="text-center">Reabrir conversas arquivadas</AlertDialogTitle>
+            <AlertDialogDescription className="text-center">
+                As conversas são arquivadas após 24 horas de inatividade. Faça o upgrade para o Ritmaz Premium para as reabrir.
+            </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter className='flex-col gap-2'>
+            <AlertDialogAction asChild>
+                <Link href="/premium" className={cn(buttonVariants({ size: 'lg' }), 'w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white')}>
+                    Fazer Upgrade Agora
+                </Link>
+            </AlertDialogAction>
+            <AlertDialogCancel>Talvez Mais Tarde</AlertDialogCancel>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+    </AlertDialog>
+
+
       <div className="container mx-auto px-0 md:px-4 py-8">
         <h1 className="text-3xl font-bold mb-6 px-4 md:px-0">Caixa de Entrada</h1>
         <Tabs defaultValue="messages" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="messages">Mensagens</TabsTrigger>
             <TabsTrigger value="matches">Matches</TabsTrigger>
             <TabsTrigger value="likes">
               <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
               Likes
             </TabsTrigger>
+             <TabsTrigger value="archived">Arquivo</TabsTrigger>
           </TabsList>
 
           <TabsContent value="messages" className="mt-6">
             {hasChats ? (
               <div className="space-y-4">
-                {Object.entries(chats).map(([matchId, messages]) => {
+                {activeChats.map(([matchId, chatThread]) => {
                   const matchInfo =
                     matches.find((m) => `match-${m.id.split('-')[1]}` === matchId) ||
                     matches.find((m) => m.id === matchId) ||
                     matches[0];
-                  const lastMessage = messages[messages.length - 1];
+                  const lastMessage = chatThread.messages[chatThread.messages.length - 1];
                   return (
                     <Link href={`/chat/${matchId}`} key={matchId}>
                       <div className="flex items-center gap-4 p-2 mx-4 md:mx-0 rounded-lg hover:bg-secondary transition-colors">
@@ -141,6 +205,57 @@ export default function MessagesPage() {
                 </Button>
               </div>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="archived" className="mt-6">
+            {archivedChats.length > 0 ? (
+              <div className="space-y-4">
+                {archivedChats.map(([matchId, chatThread]) => {
+                  const matchInfo =
+                    matches.find((m) => `match-${m.id.split('-')[1]}` === matchId) ||
+                    matches.find((m) => m.id === matchId) ||
+                    matches[0];
+                  const lastMessage = chatThread.messages[chatThread.messages.length - 1];
+                  return (
+                    <Link href={`/chat/${matchId}`} key={matchId} onClick={(e) => handleArchivedChatClick(e, matchId)}>
+                      <div className={cn("flex items-center gap-4 p-2 mx-4 md:mx-0 rounded-lg hover:bg-secondary transition-colors", !isPremium && "opacity-60")}>
+                        <Avatar className="h-14 w-14">
+                          <AvatarImage
+                            src={matchInfo.images[0]}
+                            data-ai-hint={matchInfo.imageHints[0]}
+                          />
+                          <AvatarFallback>
+                            {matchInfo.name.charAt(0)}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1 overflow-hidden">
+                          <h3 className="font-semibold">{matchInfo.name}</h3>
+                          <p className="text-sm text-muted-foreground truncate">
+                            {lastMessage.text}
+                          </p>
+                        </div>
+                         <div className='flex flex-col items-end gap-1'>
+                            <span className="text-xs text-muted-foreground self-start">
+                                {lastMessage.timestamp}
+                            </span>
+                           {!isPremium && <Lock className="w-4 h-4 text-yellow-500" />}
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="text-center text-foreground/80 flex flex-col items-center gap-6 py-16">
+                  <div className="w-24 h-24 bg-blue-100 dark:bg-blue-500/10 rounded-full flex items-center justify-center">
+                      <Archive className="w-12 h-12 text-blue-500" />
+                  </div>
+                  <div className='space-y-1'>
+                      <h3 className="text-xl font-semibold text-foreground">Nenhuma conversa arquivada</h3>
+                      <p className="max-w-xs text-sm">As conversas com mais de 24 horas de inatividade aparecerão aqui.</p>
+                  </div>
+              </div>
+            )}
           </TabsContent>
 
         </Tabs>

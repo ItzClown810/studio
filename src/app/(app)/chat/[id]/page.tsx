@@ -16,7 +16,7 @@ export default function ChatPage({ params }: { params: { id: string } }) {
   const { id } = params;
   const { toast } = useToast();
   const matchInfo = matches.find(m => m.id === id || `match-${m.id.split('-')[1]}` === id) || matches[0];
-  const chatHistory = chats[id] || [];
+  const chatHistory = chats[id]?.messages || [];
   const [message, setMessage] = useState('');
   const [loadingIcebreaker, setLoadingIcebreaker] = useState(false);
 

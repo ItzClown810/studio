@@ -116,21 +116,37 @@ export type Message = {
   id: string;
   senderId: string;
   text: string;
-  timestamp: string;
+  timestamp: string; // Used for display
+  date: Date; // Used for logic
 };
 
-export const chats: Record<string, Message[]> = {
-  'match-1': [
-    { id: 'msg-1-1', senderId: 'current-user', text: 'Hey Chloe! Love your taste in music. That lo-fi playlist is fire.', timestamp: '10:30 AM' },
-    { id: 'msg-1-2', senderId: 'match-1', text: 'Hey! Thanks so much! Glad you like it :) You\'ve got some great indie picks on yours!', timestamp: '10:32 AM' },
-  ],
-  'match-2': [
-     { id: 'msg-2-1', senderId: 'match-2', text: 'A fellow DJ! We should spin together sometime.', timestamp: 'Yesterday' },
-     { id: 'msg-2-2', senderId: 'current-user', text: 'For sure! I\'m always down for a b2b session.', timestamp: 'Yesterday' },
-  ],
-  'match-3': [
-     { id: 'msg-3-1', senderId: 'match-3', text: 'Hey! Ready to dance?', timestamp: '2 days ago' },
-  ],
+export type ChatThread = {
+  messages: Message[];
+  lastMessageAt: Date;
+};
+
+
+export const chats: Record<string, ChatThread> = {
+  'match-1': {
+    lastMessageAt: new Date(new Date().setHours(new Date().getHours() - 1)),
+    messages: [
+      { id: 'msg-1-1', senderId: 'current-user', text: 'Hey Chloe! Love your taste in music. That lo-fi playlist is fire.', timestamp: '10:30 AM', date: new Date(new Date().setHours(10, 30, 0)) },
+      { id: 'msg-1-2', senderId: 'match-1', text: 'Hey! Thanks so much! Glad you like it :) You\'ve got some great indie picks on yours!', timestamp: '10:32 AM', date: new Date(new Date().setHours(10, 32, 0)) },
+    ],
+  },
+  'match-2': {
+    lastMessageAt: new Date(new Date().setDate(new Date().getDate() - 2)),
+     messages: [
+       { id: 'msg-2-1', senderId: 'match-2', text: 'A fellow DJ! We should spin together sometime.', timestamp: '2 days ago', date: new Date(new Date().setDate(new Date().getDate() - 2)) },
+       { id: 'msg-2-2', senderId: 'current-user', text: 'For sure! I\'m always down for a b2b session.', timestamp: '2 days ago', date: new Date(new Date().setDate(new Date().getDate() - 2)) },
+    ],
+  },
+  'match-3': {
+    lastMessageAt: new Date(new Date().setDate(new Date().getDate() - 5)),
+     messages: [
+       { id: 'msg-3-1', senderId: 'match-3', text: 'Hey! Ready to dance?', timestamp: '5 days ago', date: new Date(new Date().setDate(new Date().getDate() - 5)) },
+    ],
+  },
 };
 
 export type Moment = {
