@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Edit, Music, Settings, Bell } from 'lucide-react';
+import { Edit, Music, Settings, Bell, ShieldCheck } from 'lucide-react';
 import { currentUser } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -9,7 +9,7 @@ import Link from 'next/link';
 export default function ProfilePage() {
   return (
     <div className="container mx-auto max-w-2xl px-4 py-8">
-      <div className="relative h-48 w-full rounded-t-lg">
+      <div className="relative h-48 w-full">
         <Image
           src={currentUser.images[0]}
           alt={currentUser.name}
@@ -19,14 +19,20 @@ export default function ProfilePage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
         <div className="absolute bottom-4 right-4">
-          <Button size="sm">
-            <Edit className="mr-2 h-4 w-4" /> Edit Profile
+          <Button asChild size="sm">
+            <Link href="/profile/edit">
+              <Edit className="mr-2 h-4 w-4" /> Edit Profile
+            </Link>
           </Button>
         </div>
       </div>
       <Card className="rounded-t-none border-t-0">
         <CardHeader className="pt-8">
-          <CardTitle className="text-3xl font-bold">{currentUser.name}, {currentUser.age}</CardTitle>
+            <div className="flex items-center gap-2">
+                <CardTitle className="text-3xl font-bold">{currentUser.name}, {currentUser.age}</CardTitle>
+                {/* Placeholder for verification badge */}
+                {/* <ShieldCheck className="h-7 w-7 text-blue-500" /> */}
+            </div>
           <p className="text-muted-foreground pt-2">{currentUser.bio}</p>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -55,14 +61,20 @@ export default function ProfilePage() {
           </div>
            <div className="border-t pt-6 space-y-2">
                 <Button asChild variant="ghost" className="w-full justify-start text-muted-foreground">
+                    <Link href="/profile/verify">
+                        <ShieldCheck className="mr-2 h-4 w-4" />
+                        Verificação
+                    </Link>
+                </Button>
+                <Button asChild variant="ghost" className="w-full justify-start text-muted-foreground">
                     <Link href="/profile/notifications">
                         <Bell className="mr-2 h-4 w-4" />
-                        Notifications
+                        Notificações
                     </Link>
                 </Button>
                 <Button variant="ghost" className="w-full justify-start text-muted-foreground">
                     <Settings className="mr-2 h-4 w-4" />
-                    Settings & Preferences
+                    Definições e Preferências
                 </Button>
            </div>
         </CardContent>

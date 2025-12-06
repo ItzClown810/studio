@@ -1,0 +1,135 @@
+'use client';
+
+import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { ArrowLeft, Camera, RefreshCw } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+
+const poses = [
+  '✌️', '👍', '👋', '🤘', '👌'
+];
+
+export default function VerifyProfilePage() {
+  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+  const [randomPose, setRandomPose] = useState('');
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const { toast } = useToast();
+
+  const getRandomPose = () => {
+    const pose = poses[Math.floor(Math.random() * poses.length)];
+    setRandomPose(pose);
+  }
+
+  useEffect(() => {
+    getRandomPose();
+    
+    const getCameraPermission = async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setHasCameraPermission(false);
+        toast({
+          variant: 'destructive',
+          title: 'Dispositivo não suportado',
+          description: 'O seu navegador não suporta o acesso à câmara.',
+        });
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        setHasCameraPermission(true);
+
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+      } catch (error) {
+        console.error('Error accessing camera:', error);
+        setHasCameraPermission(false);
+        toast({
+          variant: 'destructive',
+          title: 'Acesso à câmara negado',
+          description: 'Por favor, ative as permissões da câmara nas configurações do seu navegador.',
+        });
+      }
+    };
+
+    getCameraPermission();
+
+    return () => {
+        if (videoRef.current && videoRef.current.srcObject) {
+            const stream = videoRef.current.srcObject as MediaStream;
+            stream.getTracks().forEach(track => track.stop());
+        }
+    }
+  }, [toast]);
+
+  const handleVerify = () => {
+    // In a real app, you would capture a frame from the video
+    // and send it to a backend service for AI verification.
+    toast({
+      title: 'Verificação enviada!',
+      description: 'Estamos a analisar a sua foto. Receberá uma notificação em breve.',
+    });
+  };
+
+  return (
+    <div className="container mx-auto max-w-2xl px-4 py-8">
+      <div className="flex items-center gap-4 mb-6">
+        <Button asChild variant="ghost" size="icon">
+          <Link href="/profile">
+            <ArrowLeft className="w-6 h-6" />
+          </Link>
+        </Button>
+        <h1 className="text-2xl font-bold">Verificação de Perfil</h1>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Prove que é real</CardTitle>
+          <CardDescription>
+            Tire uma selfie a imitar o emoji abaixo. Isto ajuda-nos a manter a comunidade segura.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="flex flex-col items-center gap-4">
+            <div 
+              className="text-6xl bg-secondary p-4 rounded-full"
+              aria-live="polite"
+            >
+              {randomPose}
+            </div>
+            <Button variant="outline" size="sm" onClick={getRandomPose}>
+                <RefreshCw className="w-4 h-4 mr-2"/>
+                Outra Pose
+            </Button>
+          </div>
+
+          <div className="relative w-full aspect-video bg-muted rounded-md overflow-hidden flex items-center justify-center">
+            <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
+            {hasCameraPermission === false && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                <Camera className="w-12 h-12 text-muted-foreground mb-4" />
+                <Alert variant="destructive">
+                  <AlertTitle>Acesso à Câmara Necessário</AlertTitle>
+                  <AlertDescription>
+                    Por favor, permita o acesso à câmara para utilizar esta funcionalidade.
+                  </AlertDescription>
+                </Alert>
+              </div>
+            )}
+             {hasCameraPermission === null && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                    <p>A pedir permissão da câmara...</p>
+                </div>
+            )}
+          </div>
+          
+          <Button onClick={handleVerify} disabled={!hasCameraPermission} size="lg" className="w-full">
+            Verificar Agora
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
