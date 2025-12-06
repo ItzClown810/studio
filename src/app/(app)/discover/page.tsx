@@ -6,7 +6,7 @@ import { Heart, X, Music, Rewind, RefreshCw, Info, XCircle, Sparkles, Tv, PlayCi
 import { users as initialUsers, User as UserType } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { cn, parseDistance, calculateMusicCompatibility } from '@/lib/utils';
+import { cn, parseDistance, calculateMusicCompatibility, MI_TO_KM } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useFilterStore } from '@/hooks/use-filter-store';
@@ -107,7 +107,7 @@ function ProfileDetailView({ user, onClose }: { user: UserWithCompatibility, onC
 export default function DiscoverPage() {
   const [swipeState, setSwipeState] = useState<'left' | 'right' | null>(null);
   const { toast } = useToast();
-  const { distance, ageRange } = useFilterStore();
+  const { distance, ageRange, unit } = useFilterStore();
   const { isPremium, likes, useLike } = useUserStore();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [detailedViewUser, setDetailedViewUser] = useState<UserWithCompatibility | null>(null);
@@ -122,18 +122,38 @@ export default function DiscoverPage() {
 
   const sortedAndFilteredUsers = useMemo(() => {
     return initialUsers
-      .map(user => ({
-        ...user,
-        compatibility: calculateMusicCompatibility(user),
-      }))
-      .filter(user => {
-        const userDistance = parseDistance(user.distance);
-        const isWithinDistance = userDistance <= distance;
+      .map(user => {
+        const parsedDist = parseDistance(user.distance);
+        let distanceInKm = parsedDist.value;
+        if (parsedDist.unit === 'mi') {
+            distanceInKm = parsedDist.value * MI_TO_KM;
+        }
+
+        const maxDistanceInKm = unit === 'mi' ? distance * MI_TO_KM : distance;
+
+        const isWithinDistance = distanceInKm <= maxDistanceInKm;
         const isWithinAge = user.age >= ageRange[0] && user.age <= ageRange[1];
-        return isWithinDistance && isWithinAge;
+        
+        let displayDistance: string;
+        if (unit === 'km') {
+            displayDistance = `${Math.round(distanceInKm)} km away`;
+        } else {
+            const distanceInMi = distanceInKm / MI_TO_KM;
+            displayDistance = `${Math.round(distanceInMi)} miles away`;
+        }
+
+        if (isWithinDistance && isWithinAge) {
+          return {
+            ...user,
+            distance: displayDistance,
+            compatibility: calculateMusicCompatibility(user),
+          };
+        }
+        return null;
       })
+      .filter((user): user is UserType & { compatibility: number } => user !== null)
       .sort((a, b) => b.compatibility - a.compatibility);
-  }, [distance, ageRange]);
+  }, [distance, ageRange, unit]);
 
   const [displayedUsers, setDisplayedUsers] = useState<UserWithCompatibility[]>(sortedAndFilteredUsers);
 
@@ -403,5 +423,3 @@ export default function DiscoverPage() {
     </>
   );
 }
-
-    

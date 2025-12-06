@@ -6,11 +6,21 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export const parseDistance = (distance: string) => {
-  if (typeof distance !== 'string') return Infinity;
-  const match = distance.match(/(\d+(\.\d+)?)/);
-  return match ? parseFloat(match[1]) : Infinity;
+export const MI_TO_KM = 1.60934;
+
+export const parseDistance = (distance: string): { value: number; unit: 'km' | 'mi' } => {
+  if (typeof distance !== 'string') return { value: Infinity, unit: 'km' };
+  
+  const valueMatch = distance.match(/(\d+(\.\d+)?)/);
+  const value = valueMatch ? parseFloat(valueMatch[1]) : Infinity;
+
+  if (distance.includes('mile') || distance.includes('mi')) {
+    return { value, unit: 'mi' };
+  }
+  
+  return { value, unit: 'km' };
 };
+
 
 export const calculateMusicCompatibility = (user: User): number => {
     if (!currentUser || !user) return 0;
