@@ -36,6 +36,7 @@ import Logo from '@/components/Logo';
 import { TranslationProvider, useTranslation } from '@/lib/i18n/context';
 import { Locale } from '@/lib/i18n';
 import { Label } from '@/components/ui/label';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
     name: z.string().min(2, {
@@ -78,6 +79,7 @@ const formSchema = z.object({
 function SignupPageContent() {
     const { toast } = useToast();
     const { t, language, setLanguage } = useTranslation();
+    const router = useRouter();
 
     const languageOptions: { value: Locale; label: string }[] = [
         { value: 'en-US', label: '🇺🇸 English (US)' },
@@ -112,11 +114,11 @@ function SignupPageContent() {
       email: '',
       password: '',
       dob: '',
-      gender: '',
-      orientation: '',
+      gender: "",
+      orientation: "",
       relationshipGoals: [],
-      playlistUrl: '',
-      favoriteSong: '',
+      playlistUrl: "",
+      favoriteSong: "",
       acceptTerms: false,
     },
   });
@@ -127,6 +129,7 @@ function SignupPageContent() {
         title: t.signup.toast.title,
         description: t.signup.toast.description,
     });
+    router.push('/profile/edit');
   }
 
   return (
@@ -161,6 +164,7 @@ function SignupPageContent() {
                     <Link href="/" className='inline-block'>
                        <div className="flex items-center gap-2">
                            <Logo className="h-10 w-10" />
+                           <span className="text-3xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Ritmaz</span>
                        </div>
                     </Link>
                     <h1 className="text-4xl font-bold tracking-tight mt-4">{t.signup.title}</h1>
