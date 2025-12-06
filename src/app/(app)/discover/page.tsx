@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { Heart, X, Music, Rewind, RefreshCw, Info, XCircle, Sparkles, Tv, PlayCircle } from 'lucide-react';
+import { Heart, X, Music, Rewind, RefreshCw, Info, XCircle, Sparkles, Tv, PlayCircle, MessageSquare } from 'lucide-react';
 import { users as initialUsers, User as UserType } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -24,9 +24,9 @@ import {
 } from "@/components/ui/alert-dialog"
 
 
-type UserWithCompatibility = UserType & { compatibility: number };
+export type UserWithCompatibility = UserType & { compatibility: number };
 
-function ProfileDetailView({ user, onClose }: { user: UserWithCompatibility, onClose: () => void }) {
+export function ProfileDetailView({ user, onClose }: { user: UserWithCompatibility, onClose: () => void }) {
     const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
 
     return (
@@ -46,7 +46,7 @@ function ProfileDetailView({ user, onClose }: { user: UserWithCompatibility, onC
                     <CarouselContent>
                         {user.images.map((img, index) => (
                             <CarouselItem key={index}>
-                                <div className="relative w-full h-[60vh] cursor-pointer" onClick={() => setFullscreenImage(img)}>
+                                <div className="relative w-full h-[50vh] md:h-[60vh] cursor-pointer" onClick={() => setFullscreenImage(img)}>
                                     <Image src={img} alt={`${user.name}'s photo ${index + 1}`} fill className="object-cover" data-ai-hint={user.imageHints[index]} />
                                     <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/50 to-transparent" />
                                 </div>
@@ -61,10 +61,18 @@ function ProfileDetailView({ user, onClose }: { user: UserWithCompatibility, onC
                     )}
                 </Carousel>
                 
-                <div className="p-6 space-y-4">
-                    <div>
-                        <h2 className="text-3xl font-bold">{user.name}, {user.age}</h2>
-                        <p className="text-md text-slate-300 mt-1">{user.distance}</p>
+                <div className="p-6 space-y-6">
+                     <div className='flex justify-between items-start'>
+                        <div>
+                            <h2 className="text-3xl font-bold">{user.name}, {user.age}</h2>
+                            <p className="text-md text-slate-300 mt-1">{user.distance}</p>
+                        </div>
+                        <Button asChild className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                            <Link href={`/chat/${user.id}`}>
+                                <MessageSquare className="w-4 h-4 mr-2" />
+                                Conversa
+                            </Link>
+                        </Button>
                     </div>
                     <p className="text-slate-200">{user.bio}</p>
                     <div>
