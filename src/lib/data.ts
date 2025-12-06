@@ -15,6 +15,17 @@ export type User = {
   distance: string;
 };
 
+export const currentUser = {
+    id: 'current-user',
+    name: 'Chris',
+    age: 28,
+    bio: 'Software engineer who loves finding new music. From hip-hop to ambient electronic, I love it all. Looking for concert buddies and maybe more.',
+    images: ['https://picsum.photos/seed/user11/800/1200'],
+    imageHints: ['man piano'],
+    interests: ['Hip-Hop', 'Electronic', 'Coding', 'Coffee', 'Indie'],
+    playlists: [{ name: 'Focus Flow', url: '#' }, { name: 'Indie Jams', url: '#' }],
+};
+
 export const users: User[] = [
   {
     id: 'user-2',
@@ -34,8 +45,8 @@ export const users: User[] = [
     bio: 'My life has a soundtrack, and it\'s mostly lo-fi hip hop and R&B. Producer in my spare time. Looking for a creative soul.',
     images: ['https://picsum.photos/seed/user4/800/1200'],
     imageHints: ['woman headphones'],
-    interests: ['Lo-fi', 'R&B', 'Music Production', 'Art Galleries'],
-    playlists: [{ name: 'Late Night Beats', url: '#' }],
+    interests: ['Lo-fi', 'R&B', 'Music Production', 'Art Galleries', 'Hip-Hop'],
+    playlists: [{ name: 'Late Night Beats', url: '#' }, { name: 'Focus Flow', url: '#' }],
     distance: '5 miles away',
   },
   {
@@ -45,7 +56,7 @@ export const users: User[] = [
     bio: 'DJ by night, graphic designer by day. My sets are all about house and techno. Let\'s find a festival to get lost in.',
     images: ['https://picsum.photos/seed/user5/800/1200'],
     imageHints: ['man dj'],
-    interests: ['Techno', 'House', 'DJing', 'Festivals'],
+    interests: ['Techno', 'House', 'DJing', 'Festivals', 'Electronic'],
     playlists: [{ name: 'Deep House Vibes', url: '#' }],
     distance: '8 miles away',
   },
@@ -109,15 +120,4 @@ export const chats: Record<string, Message[]> = {
   'match-3': [
      { id: 'msg-3-1', senderId: 'match-3', text: 'Hey! Ready to dance?', timestamp: '2 days ago' },
   ],
-};
-
-export const currentUser = {
-    id: 'current-user',
-    name: 'Chris',
-    age: 28,
-    bio: 'Software engineer who loves finding new music. From hip-hop to ambient electronic, I love it all. Looking for concert buddies and maybe more.',
-    images: ['https://picsum.photos/seed/user11/800/1200'],
-    imageHints: ['man piano'],
-    interests: ['Hip-Hop', 'Electronic', 'Coding', 'Coffee'],
-    playlists: [{ name: 'Focus Flow', url: '#' }],
 };

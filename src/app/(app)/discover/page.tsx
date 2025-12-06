@@ -6,10 +6,12 @@ import { Heart, X, Music, Rewind, RefreshCw } from 'lucide-react';
 import { users as initialUsers, User as UserType } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { cn, parseDistance } from '@/lib/utils';
+import { cn, parseDistance, calculateMusicCompatibility } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useFilterStore } from '@/hooks/use-filter-store';
+
+type UserWithCompatibility = UserType & { compatibility: number };
 
 export default function DiscoverPage() {
   const [swipeState, setSwipeState] = useState<'left' | 'right' | null>(null);
@@ -19,16 +21,20 @@ export default function DiscoverPage() {
 
   const sortedAndFilteredUsers = useMemo(() => {
     return initialUsers
+      .map(user => ({
+        ...user,
+        compatibility: calculateMusicCompatibility(user),
+      }))
       .filter(user => {
         const userDistance = parseDistance(user.distance);
         const isWithinDistance = userDistance <= distance;
         const isWithinAge = user.age >= ageRange[0] && user.age <= ageRange[1];
         return isWithinDistance && isWithinAge;
       })
-      .sort((a, b) => parseDistance(a.distance) - parseDistance(b.distance));
+      .sort((a, b) => b.compatibility - a.compatibility);
   }, [distance, ageRange]);
 
-  const [displayedUsers, setDisplayedUsers] = useState(sortedAndFilteredUsers);
+  const [displayedUsers, setDisplayedUsers] = useState<UserWithCompatibility[]>(sortedAndFilteredUsers);
 
   useEffect(() => {
     setDisplayedUsers(sortedAndFilteredUsers);
@@ -84,6 +90,12 @@ export default function DiscoverPage() {
                             priority
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                        
+                        <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-sm p-3 rounded-xl text-center">
+                            <div className="text-pink-400 font-bold text-3xl">{currentUser.compatibility}</div>
+                            <div className="text-white text-xs uppercase tracking-wider">Music Score</div>
+                        </div>
+
                         <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                             <h2 className="text-3xl font-bold">{currentUser.name}, {currentUser.age}</h2>
                             <p className="text-md text-slate-300 mt-1">{currentUser.distance}</p>
@@ -93,10 +105,12 @@ export default function DiscoverPage() {
                                     <Badge key={interest} variant="secondary" className="bg-white/20 text-white backdrop-blur-sm border-0">{interest}</Badge>
                                 ))}
                             </div>
-                             <a href={currentUser.playlists[0].url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 mt-4 text-pink-400 font-semibold hover:text-pink-300 transition-colors">
-                                <Music className="w-5 h-5"/>
-                                <span>{currentUser.playlists[0].name}</span>
-                            </a>
+                             {currentUser.playlists.map((playlist) => (
+                                <a key={playlist.name} href={playlist.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 mt-4 text-pink-400 font-semibold hover:text-pink-300 transition-colors">
+                                    <Music className="w-5 h-5"/>
+                                    <span>{playlist.name}</span>
+                                </a>
+                            ))}
                         </div>
                     </div>
                 </div>

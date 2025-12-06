@@ -45,7 +45,8 @@ export default function ProfilePage() {
             </div>
           </div>
           <div>
-            <h3 className="font-semibold text-lg mb-3">My Anthem</h3>
+            <h3 className="font-semibold text-lg mb-3">My Playlists</h3>
+            <div className='space-y-2'>
             {currentUser.playlists.map((playlist) => (
               <a
                 href={playlist.url}
@@ -58,6 +59,7 @@ export default function ProfilePage() {
                 <span className="font-medium">{playlist.name}</span>
               </a>
             ))}
+            </div>
           </div>
            <div className="border-t pt-6 space-y-2">
                 <Button asChild variant="ghost" className="w-full justify-start text-muted-foreground">
