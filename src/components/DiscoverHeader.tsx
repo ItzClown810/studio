@@ -17,11 +17,9 @@ export default function DiscoverHeader() {
   return (
     <header className="sticky top-0 z-10 flex items-center justify-between p-4 bg-transparent md:hidden">
       <Link href="/discover">
-        <div className="flex items-center gap-2">
-            <div className="flex items-center gap-2">
-                <Logo className="h-8 w-8"/>
-                <span className="text-xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Ritmaz</span>
-            </div>
+        <div className="flex items-center gap-1">
+            <Logo className="h-8 w-8"/>
+            <span className="text-xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Ritmaz</span>
         </div>
       </Link>
       <div className="flex items-center gap-2">

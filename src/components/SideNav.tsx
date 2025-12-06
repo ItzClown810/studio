@@ -24,7 +24,7 @@ export default function SideNav() {
   return (
     <div className="flex flex-col h-full p-4">
         <div className="px-2 pb-6">
-            <Link href="/discover" className="flex items-center gap-2">
+            <Link href="/discover" className="flex items-center gap-1">
                 <Logo className="h-10 w-10" />
                 <span className="text-2xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Ritmaz</span>
             </Link>

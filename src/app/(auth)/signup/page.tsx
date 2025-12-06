@@ -156,7 +156,10 @@ export default function SignupPage() {
             <div className="w-full">
                 <div className="text-center md:text-left mb-8">
                     <Link href="/" className='inline-block'>
-                    <Logo className='h-20 w-20' />
+                        <div className="flex items-center gap-1">
+                            <Logo className="h-12 w-12" />
+                            <span className="text-3xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Ritmaz</span>
+                        </div>
                     </Link>
                     <h1 className="text-4xl font-bold tracking-tight mt-4">{t.signup.title}</h1>
                     <p className="text-muted-foreground mt-2">

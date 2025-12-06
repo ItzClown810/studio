@@ -11,8 +11,8 @@ function HomePageContent() {
   return (
     <div className="flex flex-col min-h-screen items-center justify-center p-8 bg-background text-foreground">
       <div className="flex flex-col items-center justify-center flex-1 text-center">
-        <div className="mb-8">
-          <Logo />
+        <div className="mb-4">
+          <Logo className="h-32 w-32"/>
         </div>
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-4">
           <span className="bg-gradient-to-r from-accent via-primary to-pink-400 bg-clip-text text-transparent">
