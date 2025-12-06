@@ -143,7 +143,7 @@ function SignupPageContent() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    const fullPhoneNumber = `${values.countryCode}${values.phoneNumber}`;
+    const fullPhoneNumber = `${values.countryCode.split('-')[1]}${values.phoneNumber}`;
     // Simulate checking if phone number exists
     if (existingPhoneNumbers.includes(fullPhoneNumber)) {
         form.setError("phoneNumber", {
@@ -269,7 +269,7 @@ function SignupPageContent() {
                                         </FormControl>
                                         <SelectContent>
                                             {countries.map((country, index) => (
-                                                <SelectItem key={index} value={country.dial_code}>
+                                                <SelectItem key={index} value={`${country.code}-${country.dial_code}`}>
                                                     {country.name} ({country.dial_code})
                                                 </SelectItem>
                                             ))}
