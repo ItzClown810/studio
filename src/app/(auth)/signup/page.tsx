@@ -87,11 +87,15 @@ function SignupPageContent() {
     const { t, language, setLanguage } = useTranslation();
 
     const languageOptions: { value: Locale; label: string }[] = [
-        { value: 'en-US', label: 'English (US)' },
-        { value: 'pt-PT', label: 'Português (Portugal)' },
-        { value: 'pt-BR', label: 'Português (Brasil)' },
-        { value: 'fr', label: 'Français' },
-        { value: 'de', label: 'Deutsch' },
+        { value: 'en-US', label: '🇺🇸 English (US)' },
+        { value: 'es', label: '🇪🇸 Español' },
+        { value: 'fr', label: '🇫🇷 Français' },
+        { value: 'de', label: '🇩🇪 Deutsch' },
+        { value: 'pt-PT', label: '🇵🇹 Português (Portugal)' },
+        { value: 'pt-BR', label: '🇧🇷 Português (Brasil)' },
+        { value: 'hi', label: '🇮🇳 हिन्दी' },
+        { value: 'zh', label: '🇨🇳 中文' },
+        { value: 'ru', label: '🇷🇺 Русский' },
     ];
 
     const faqItems = [
