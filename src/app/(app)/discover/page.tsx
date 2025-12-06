@@ -1,26 +1,50 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
-import { Heart, X, Music, User, Info, Rewind, RefreshCw } from 'lucide-react';
+import { Heart, X, Music, Rewind, RefreshCw } from 'lucide-react';
 import { users as initialUsers, User as UserType } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
+import { useFilterStore } from '@/hooks/use-filter-store';
+
+const parseDistance = (distance: string) => {
+  return parseFloat(distance.split(' ')[0]);
+};
 
 export default function DiscoverPage() {
-  const [users, setUsers] = useState(initialUsers);
   const [swipeState, setSwipeState] = useState<'left' | 'right' | null>(null);
   const { toast } = useToast();
+  const { distance, ageRange } = useFilterStore();
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const sortedAndFilteredUsers = useMemo(() => {
+    return initialUsers
+      .filter(user => {
+        const userDistance = parseDistance(user.distance);
+        const isWithinDistance = userDistance <= distance;
+        const isWithinAge = user.age >= ageRange[0] && user.age <= ageRange[1];
+        return isWithinDistance && isWithinAge;
+      })
+      .sort((a, b) => parseDistance(a.distance) - parseDistance(b.distance));
+  }, [distance, ageRange]);
+
+  const [displayedUsers, setDisplayedUsers] = useState(sortedAndFilteredUsers);
+
+  useEffect(() => {
+    setDisplayedUsers(sortedAndFilteredUsers);
+    setCurrentIndex(0);
+  }, [sortedAndFilteredUsers]);
 
   const handleSwipe = (direction: 'left' | 'right') => {
-    if (users.length === 0) return;
+    if (currentIndex >= displayedUsers.length) return;
     setSwipeState(direction);
 
     // It's a match with Chloe!
-    if (users[0].name === 'Chloe' && direction === 'right') {
+    if (displayedUsers[currentIndex].name === 'Chloe' && direction === 'right') {
         setTimeout(() => {
              toast({
                 title: "It's a Match! 🎶",
@@ -31,16 +55,17 @@ export default function DiscoverPage() {
     }
     
     setTimeout(() => {
-      setUsers((prevUsers) => prevUsers.slice(1));
+      setCurrentIndex(prevIndex => prevIndex + 1);
       setSwipeState(null);
     }, 500);
   };
 
   const reloadUsers = () => {
-    setUsers(initialUsers);
+    setDisplayedUsers(sortedAndFilteredUsers);
+    setCurrentIndex(0);
   }
   
-  const currentUser = users[0];
+  const currentUser = displayedUsers[currentIndex];
 
   return (
     <div className={cn("flex flex-col h-screen overflow-hidden", currentUser ? "bg-black" : "bg-gradient-to-b from-rose-50 to-white dark:from-rose-950/20 dark:to-background")}>
@@ -86,11 +111,11 @@ export default function DiscoverPage() {
                     </div>
                     <div className='space-y-2'>
                         <h3 className="text-2xl font-semibold text-foreground">Sem mais perfis por agora</h3>
-                        <p className="max-w-xs">Volta mais tarde para descobrir novas pessoas com a tua vibe musical!</p>
+                        <p className="max-w-xs">Tenta ajustar os teus filtros ou volta mais tarde!</p>
                     </div>
                     <Button onClick={reloadUsers} size="lg" className="rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold">
                         <RefreshCw className="mr-2 h-4 w-4" />
-                        Atualizar
+                        Procurar novamente
                     </Button>
                 </div>
             )}
@@ -108,7 +133,7 @@ export default function DiscoverPage() {
                     <Heart className="w-10 h-10" />
                 </Button>
                 <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-card/80 border-purple-500/50 hover:bg-card text-purple-500" disabled={!currentUser}>
-                    <Info className="w-7 h-7" />
+                    <span className="font-bold text-lg">i</span>
                 </Button>
             </div>
         )}

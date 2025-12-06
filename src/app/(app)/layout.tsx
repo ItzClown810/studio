@@ -1,5 +1,6 @@
 import BottomNav from "@/components/BottomNav";
 import DiscoverHeader from "@/components/DiscoverHeader";
+import FilterSheet from "@/components/FilterSheet";
 
 export default function AppLayout({
   children,
@@ -11,6 +12,7 @@ export default function AppLayout({
       <DiscoverHeader />
       <main className="pb-20 md:pb-0">{children}</main>
       <BottomNav />
+      <FilterSheet />
     </div>
   );
 }

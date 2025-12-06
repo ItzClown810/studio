@@ -1,9 +1,10 @@
 import Image from 'next/image';
-import { Edit, Music, Settings } from 'lucide-react';
+import { Edit, Music, Settings, Bell } from 'lucide-react';
 import { currentUser } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import Link from 'next/link';
 
 export default function ProfilePage() {
   return (
@@ -52,7 +53,13 @@ export default function ProfilePage() {
               </a>
             ))}
           </div>
-           <div className="border-t pt-6">
+           <div className="border-t pt-6 space-y-2">
+                <Button asChild variant="ghost" className="w-full justify-start text-muted-foreground">
+                    <Link href="/profile/notifications">
+                        <Bell className="mr-2 h-4 w-4" />
+                        Notifications
+                    </Link>
+                </Button>
                 <Button variant="ghost" className="w-full justify-start text-muted-foreground">
                     <Settings className="mr-2 h-4 w-4" />
                     Settings & Preferences

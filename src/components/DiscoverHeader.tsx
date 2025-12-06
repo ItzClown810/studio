@@ -3,10 +3,11 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { SlidersHorizontal, Crown, Heart } from 'lucide-react';
 import { Button } from './ui/button';
-import Logo from './Logo';
+import { useFilterStore } from '@/hooks/use-filter-store';
 
 export default function DiscoverHeader() {
   const pathname = usePathname();
+  const { onOpen } = useFilterStore();
 
   if (pathname !== '/discover') {
     return null;
@@ -23,7 +24,7 @@ export default function DiscoverHeader() {
         </div>
       </Link>
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" onClick={onOpen}>
           <SlidersHorizontal className="h-6 w-6 text-muted-foreground" />
         </Button>
         <Link href="/premium">
