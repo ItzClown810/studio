@@ -6,16 +6,10 @@ import { Heart, X, Music, Rewind, RefreshCw } from 'lucide-react';
 import { users as initialUsers, User as UserType } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { cn, parseDistance } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useFilterStore } from '@/hooks/use-filter-store';
-
-const parseDistance = (distance: string) => {
-  if (typeof distance !== 'string') return Infinity;
-  const match = distance.match(/(\d+(\.\d+)?)/);
-  return match ? parseFloat(match[1]) : Infinity;
-};
 
 export default function DiscoverPage() {
   const [swipeState, setSwipeState] = useState<'left' | 'right' | null>(null);

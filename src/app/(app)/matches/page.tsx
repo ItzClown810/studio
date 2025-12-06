@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Lock, Sparkles, Send } from 'lucide-react';
@@ -16,10 +17,24 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { useToast } from '@/hooks/use-toast';
+import { useFilterStore } from '@/hooks/use-filter-store';
+import { parseDistance } from '@/lib/utils';
+import { Music } from 'lucide-react';
 
 export default function MatchesPage() {
   const { toast } = useToast();
-  const onlineUsers = allUsers.slice(0, 5); // Simulate first 5 users are online
+  const { distance, ageRange } = useFilterStore();
+
+  const onlineUsers = useMemo(() => {
+    return allUsers
+      .filter(user => {
+        const userDistance = parseDistance(user.distance);
+        const isWithinDistance = userDistance <= distance;
+        const isWithinAge = user.age >= ageRange[0] && user.age <= ageRange[1];
+        return isWithinDistance && isWithinAge;
+      })
+      .sort((a, b) => parseDistance(a.distance) - parseDistance(b.distance));
+  }, [distance, ageRange]);
 
   const handleChatRequest = (name: string) => {
     toast({
@@ -38,46 +53,58 @@ export default function MatchesPage() {
           </span>
           Online Agora
         </h2>
-        <Carousel
-          opts={{
-            align: 'start',
-            loop: true,
-          }}
-          className="w-full"
-        >
-          <CarouselContent>
-            {onlineUsers.map((user) => (
-              <CarouselItem key={user.id} className="basis-1/3 md:basis-1/4 lg:basis-1/5">
-                <Card className="overflow-hidden">
-                  <CardContent className="p-0 flex flex-col items-center text-center">
-                    <div className="relative w-full aspect-[3/4]">
-                       <Image
-                        src={user.images[0]}
-                        alt={user.name}
-                        fill
-                        className="object-cover"
-                        data-ai-hint={user.imageHints[0]}
-                      />
-                    </div>
-                    <div className='p-3 w-full'>
-                        <p className="font-semibold truncate">{user.name}</p>
-                        <Button
-                            size="sm"
-                            className="w-full mt-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white"
-                            onClick={() => handleChatRequest(user.name)}
-                        >
-                            <Send className="w-4 h-4 mr-2" />
-                            Conversar
-                        </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious className="ml-12 hidden sm:flex" />
-          <CarouselNext className="mr-12 hidden sm:flex" />
-        </Carousel>
+        {onlineUsers.length > 0 ? (
+          <Carousel
+            opts={{
+              align: 'start',
+              loop: onlineUsers.length > 3,
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
+              {onlineUsers.map((user) => (
+                <CarouselItem key={user.id} className="basis-1/3 md:basis-1/4 lg:basis-1/5">
+                  <Card className="overflow-hidden">
+                    <CardContent className="p-0 flex flex-col items-center text-center">
+                      <div className="relative w-full aspect-[3/4]">
+                         <Image
+                          src={user.images[0]}
+                          alt={user.name}
+                          fill
+                          className="object-cover"
+                          data-ai-hint={user.imageHints[0]}
+                        />
+                      </div>
+                      <div className='p-3 w-full'>
+                          <p className="font-semibold truncate">{user.name}</p>
+                          <Button
+                              size="sm"
+                              className="w-full mt-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white"
+                              onClick={() => handleChatRequest(user.name)}
+                          >
+                              <Send className="w-4 h-4 mr-2" />
+                              Conversar
+                          </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="ml-12 hidden sm:flex" />
+            <CarouselNext className="mr-12 hidden sm:flex" />
+          </Carousel>
+        ) : (
+            <div className="text-center text-foreground/80 flex flex-col items-center gap-6 py-8">
+                <div className="w-24 h-24 bg-pink-100 dark:bg-pink-500/10 rounded-full flex items-center justify-center">
+                    <Music className="w-12 h-12 text-pink-500" />
+                </div>
+                <div className='space-y-1'>
+                    <h3 className="text-xl font-semibold text-foreground">Ninguém online por perto</h3>
+                    <p className="max-w-xs text-sm">Tente ajustar os seus filtros para ver mais pessoas.</p>
+                </div>
+            </div>
+        )}
       </div>
 
       <h1 className="text-3xl font-bold mb-6 px-4 md:px-0">Matches</h1>
