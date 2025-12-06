@@ -112,7 +112,11 @@ function SignupPageContent() {
       email: '',
       password: '',
       dob: '',
+      gender: '',
+      orientation: '',
       relationshipGoals: [],
+      playlistUrl: '',
+      favoriteSong: '',
       acceptTerms: false,
     },
   });
