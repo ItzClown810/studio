@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Send, Plus, Users, Heart } from 'lucide-react';
+import { Send, Plus, Users, Heart, Clock, Check, X } from 'lucide-react';
 import { matches, users as allUsers, moments as initialMoments, Moment } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -19,12 +19,17 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { useFilterStore } from '@/hooks/use-filter-store';
 import { parseDistance } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 
+type RequestStatus = 'idle' | 'pending' | 'accepted' | 'rejected';
 
 export default function MatchesPage() {
   const { toast } = useToast();
   const { distance, ageRange, unit } = useFilterStore();
   const [moments, setMoments] = useState<Moment[]>(initialMoments);
+  const [chatRequests, setChatRequests] = useState<Record<string, RequestStatus>>({});
+
+  const matchIds = useMemo(() => new Set(matches.map(m => m.id)), []);
 
   const onlineUsers = useMemo(() => {
     return allUsers
@@ -48,6 +53,76 @@ export default function MatchesPage() {
       })
     );
   };
+  
+  const handleRequestChat = (userId: string, userName: string) => {
+    setChatRequests(prev => ({ ...prev, [userId]: 'pending' }));
+    toast({
+        title: 'Pedido enviado!',
+        description: `O seu pedido para conversar com ${userName} foi enviado.`,
+    });
+
+    // Simulate a response after a few seconds
+    setTimeout(() => {
+        const isAccepted = Math.random() > 0.5; // 50% chance of acceptance
+        if (isAccepted) {
+            setChatRequests(prev => ({ ...prev, [userId]: 'accepted' }));
+            toast({
+                title: 'Pedido Aceite!',
+                description: `${userName} aceitou o seu pedido. Pode iniciar a conversa.`,
+            });
+            // Here you would typically add the user to the matches list
+        } else {
+            setChatRequests(prev => ({ ...prev, [userId]: 'rejected' }));
+             toast({
+                variant: 'destructive',
+                title: 'Pedido Rejeitado',
+                description: `${userName} rejeitou o seu pedido para conversar.`,
+            });
+        }
+    }, 4000);
+  };
+
+  const getButtonForUser = (user: typeof onlineUsers[0]) => {
+    const isMatch = matchIds.has(user.id);
+    const requestStatus = chatRequests[user.id] || 'idle';
+
+    if (isMatch || requestStatus === 'accepted') {
+      return (
+        <Button asChild size="sm" className="w-full mt-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+          <Link href={`/chat/${user.id}`}>
+            <Send className="w-4 h-4 mr-2" />
+            Conversar
+          </Link>
+        </Button>
+      );
+    }
+    
+    switch (requestStatus) {
+        case 'pending':
+            return (
+                <Button size="sm" className="w-full mt-2" disabled>
+                    <Clock className="w-4 h-4 mr-2 animate-spin" />
+                    Pendente
+                </Button>
+            );
+        case 'rejected':
+             return (
+                <Button size="sm" className="w-full mt-2" disabled variant="destructive">
+                    <X className="w-4 h-4 mr-2" />
+                    Rejeitado
+                </Button>
+            );
+        case 'idle':
+        default:
+            return (
+                <Button size="sm" className="w-full mt-2" variant="outline" onClick={() => handleRequestChat(user.id, user.name)}>
+                    <Send className="w-4 h-4 mr-2" />
+                    Pedir para conversar
+                </Button>
+            );
+    }
+  };
+
 
   return (
     <div className="container mx-auto px-0 md:px-4 py-8">
@@ -89,16 +164,7 @@ export default function MatchesPage() {
                         </div>
                         <div className='p-3 w-full'>
                             <p className="font-semibold truncate">{user.name}</p>
-                            <Button
-                                asChild
-                                size="sm"
-                                className="w-full mt-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white"
-                            >
-                                <Link href={`/chat/${user.id}`}>
-                                    <Send className="w-4 h-4 mr-2" />
-                                    Conversar
-                                </Link>
-                            </Button>
+                            {getButtonForUser(user)}
                         </div>
                         </CardContent>
                     </Card>
