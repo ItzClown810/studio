@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { Heart, X, Music, Rewind, RefreshCw, Info, XCircle } from 'lucide-react';
+import { Heart, X, Music, Rewind, RefreshCw, Info, XCircle, Sparkles } from 'lucide-react';
 import { users as initialUsers, User as UserType } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -10,7 +10,19 @@ import { cn, parseDistance, calculateMusicCompatibility } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useFilterStore } from '@/hooks/use-filter-store';
+import { useUserStore } from '@/hooks/use-user-store';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
+
 
 type UserWithCompatibility = UserType & { compatibility: number };
 
@@ -96,8 +108,10 @@ export default function DiscoverPage() {
   const [swipeState, setSwipeState] = useState<'left' | 'right' | null>(null);
   const { toast } = useToast();
   const { distance, ageRange } = useFilterStore();
+  const { isPremium, likes, useLike } = useUserStore();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [detailedViewUser, setDetailedViewUser] = useState<UserWithCompatibility | null>(null);
+  const [showLikeLimitModal, setShowLikeLimitModal] = useState(false);
 
   // Swipe gesture states
   const cardRef = useRef<HTMLDivElement>(null);
@@ -129,6 +143,16 @@ export default function DiscoverPage() {
 
   const handleSwipe = (direction: 'left' | 'right') => {
     if (currentIndex >= displayedUsers.length) return;
+
+    if (direction === 'right') {
+      if (!isPremium && likes >= 40) {
+        setShowLikeLimitModal(true);
+        resetCardPosition();
+        return;
+      }
+      useLike();
+    }
+
     setSwipeState(direction);
 
     if (displayedUsers[currentIndex].name === 'Chloe' && direction === 'right') {
@@ -209,6 +233,29 @@ export default function DiscoverPage() {
 
   return (
     <>
+    <AlertDialog open={showLikeLimitModal} onOpenChange={setShowLikeLimitModal}>
+        <AlertDialogContent>
+            <AlertDialogHeader>
+            <div className="flex justify-center">
+                <Sparkles className="w-12 h-12 text-yellow-400" />
+            </div>
+            <AlertDialogTitle className="text-center">Limite de Likes Atingido</AlertDialogTitle>
+            <AlertDialogDescription className="text-center">
+                Atingiu o seu limite diário de likes. Faça o upgrade para o Ritmaz Premium para ter likes ilimitados!
+            </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter className='flex-col gap-2'>
+            <AlertDialogAction asChild>
+                <Link href="/premium" className={cn(buttonVariants({ size: 'lg' }), 'w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white')}>
+                    Fazer Upgrade Agora
+                </Link>
+            </AlertDialogAction>
+            <AlertDialogCancel>Talvez Mais Tarde</AlertDialogCancel>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+    </AlertDialog>
+
+
     <div 
         className={cn("flex flex-col h-screen overflow-hidden", currentUser ? "bg-black" : "bg-gradient-to-b from-rose-50 to-white dark:from-rose-950/20 dark:to-background")}
         onMouseMove={handleDragMove}
@@ -309,5 +356,7 @@ export default function DiscoverPage() {
     </>
   );
 }
+
+    
 
     
