@@ -19,6 +19,11 @@ export const ru = {
       password: {
         label: 'Пароль',
       },
+      phone: {
+        label: 'Номер телефона',
+        placeholder: 'Ваш номер телефона',
+        inUse: 'Этот номер телефона уже используется.',
+      },
       dob: {
         label: 'Дата рождения',
         placeholder: 'Выберите дату',

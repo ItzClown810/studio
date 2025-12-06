@@ -38,6 +38,9 @@ import { Locale } from '@/lib/i18n';
 import { Label } from '@/components/ui/label';
 import { useRouter } from 'next/navigation';
 
+// Simulating a database of existing phone numbers
+const existingPhoneNumbers = ["+351912345678", "+15551234567"];
+
 const formSchema = z.object({
     name: z.string().min(2, {
         message: 'Name must be at least 2 characters.',
@@ -47,6 +50,9 @@ const formSchema = z.object({
     }),
     password: z.string().min(8, {
         message: 'Password must be at least 8 characters.',
+    }),
+    phoneNumber: z.string().min(9, {
+        message: 'Phone number must be at least 9 digits.',
     }),
     dob: z.string().refine((date) => {
         const today = new Date();
@@ -113,6 +119,7 @@ function SignupPageContent() {
       name: '',
       email: '',
       password: '',
+      phoneNumber: '',
       dob: '',
       gender: "",
       orientation: "",
@@ -124,6 +131,15 @@ function SignupPageContent() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
+    // Simulate checking if phone number exists
+    if (existingPhoneNumbers.includes(values.phoneNumber)) {
+        form.setError("phoneNumber", {
+            type: "manual",
+            message: t.signup.form.phone.inUse,
+        });
+        return;
+    }
+
     console.log(values);
     toast({
         title: t.signup.toast.title,
@@ -164,7 +180,6 @@ function SignupPageContent() {
                     <Link href="/" className='inline-block'>
                        <div className="flex items-center gap-2">
                            <Logo className="h-10 w-10" />
-                           <span className="text-3xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Ritmaz</span>
                        </div>
                     </Link>
                     <h1 className="text-4xl font-bold tracking-tight mt-4">{t.signup.title}</h1>
@@ -208,6 +223,19 @@ function SignupPageContent() {
                                 <FormLabel>{t.signup.form.password.label}</FormLabel>
                                 <FormControl>
                                 <Input type="password" placeholder="********" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name="phoneNumber"
+                            render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>{t.signup.form.phone.label}</FormLabel>
+                                <FormControl>
+                                <Input type="tel" placeholder={t.signup.form.phone.placeholder} {...field} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -419,5 +447,3 @@ export default function SignupPage() {
         </TranslationProvider>
     )
 }
-
-    

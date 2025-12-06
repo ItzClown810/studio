@@ -19,6 +19,11 @@ export const enUS = {
       password: {
         label: 'Password',
       },
+      phone: {
+        label: 'Phone Number',
+        placeholder: 'Your phone number',
+        inUse: 'This phone number is already in use.',
+      },
       dob: {
         label: 'Date of Birth',
         placeholder: 'Select a date',

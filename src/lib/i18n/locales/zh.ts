@@ -19,6 +19,11 @@ export const zh = {
       password: {
         label: '密码',
       },
+      phone: {
+        label: '电话号码',
+        placeholder: '您的电话号码',
+        inUse: '该电话号码已被使用。',
+      },
       dob: {
         label: '出生日期',
         placeholder: '选择一个日期',

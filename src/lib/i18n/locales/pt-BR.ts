@@ -19,6 +19,11 @@ export const ptBR = {
       password: {
         label: 'Senha',
       },
+      phone: {
+        label: 'Número de Telefone',
+        placeholder: 'Seu número de telefone',
+        inUse: 'Este número de telefone já está em uso.',
+      },
       dob: {
         label: 'Data de Nascimento',
         placeholder: 'Selecione uma data',

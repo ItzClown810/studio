@@ -19,6 +19,11 @@ export const hi = {
       password: {
         label: 'पासवर्ड',
       },
+      phone: {
+        label: 'फोन नंबर',
+        placeholder: 'आपका फोन नंबर',
+        inUse: 'यह फोन नंबर पहले से ही उपयोग में है।',
+      },
       dob: {
         label: 'जन्म तिथि',
         placeholder: 'एक तारीख चुनें',

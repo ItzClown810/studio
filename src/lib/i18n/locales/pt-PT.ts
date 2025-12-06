@@ -19,6 +19,11 @@ export const ptPT = {
       password: {
         label: 'Palavra-passe',
       },
+      phone: {
+        label: 'Número de Telemóvel',
+        placeholder: 'O seu número de telemóvel',
+        inUse: 'Este número de telemóvel já está em uso.',
+      },
       dob: {
         label: 'Data de Nascimento',
         placeholder: 'Selecione uma data',

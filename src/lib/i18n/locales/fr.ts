@@ -19,6 +19,11 @@ export const fr = {
       password: {
         label: 'Mot de passe',
       },
+      phone: {
+        label: 'Numéro de téléphone',
+        placeholder: 'Votre numéro de téléphone',
+        inUse: 'Ce numéro de téléphone est déjà utilisé.',
+      },
       dob: {
         label: 'Date de naissance',
         placeholder: 'Sélectionnez une date',
