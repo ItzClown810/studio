@@ -330,7 +330,7 @@ export default function DiscoverPage() {
 
 
     <div 
-        className={cn("flex flex-col h-screen overflow-hidden", currentUser ? "bg-black" : "bg-gradient-to-b from-rose-50 to-white dark:from-rose-950/20 dark:to-background")}
+        className={cn("flex flex-col h-screen overflow-hidden", currentUser ? "bg-[#4F4F4F]" : "bg-gradient-to-b from-rose-50 to-white dark:from-rose-950/20 dark:to-background")}
         onMouseMove={handleDragMove}
         onMouseUp={handleDragEnd}
         onMouseLeave={handleDragEnd}
