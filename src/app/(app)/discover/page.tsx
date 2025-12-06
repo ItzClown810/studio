@@ -90,6 +90,21 @@ export default function DiscoverPage() {
                             priority
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+                        {swipeState === 'right' && (
+                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform -rotate-12">
+                                <div className="border-4 border-green-400 text-green-400 rounded-lg p-4">
+                                    <h2 className="text-4xl font-bold uppercase tracking-widest">Like</h2>
+                                </div>
+                            </div>
+                        )}
+                        {swipeState === 'left' && (
+                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform rotate-12">
+                                <div className="border-4 border-red-500 text-red-500 rounded-lg p-4">
+                                    <h2 className="text-4xl font-bold uppercase tracking-widest">Nope</h2>
+                                </div>
+                            </div>
+                        )}
                         
                         <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-sm p-3 rounded-xl text-center">
                             <div className="text-pink-400 font-bold text-3xl">{currentUser.compatibility}</div>
