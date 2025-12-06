@@ -277,7 +277,7 @@ export default function DiscoverPage() {
             <AlertDialogTitle className="text-center">Publicidade</AlertDialogTitle>
             <AlertDialogDescription className="text-center">
                 Obrigado por usar a versão gratuita. A aplicação continuará após este anúncio.
-            </Aler tDialogDescription>
+            </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
             <AlertDialogAction onClick={() => setShowAdModal(false)}>Fechar Anúncio</AlertDialogAction>
@@ -403,3 +403,5 @@ export default function DiscoverPage() {
     </>
   );
 }
+
+    
