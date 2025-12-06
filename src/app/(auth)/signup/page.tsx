@@ -1,0 +1,214 @@
+'use client';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import * as z from 'zod';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Calendar } from '@/components/ui/calendar';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
+import { CalendarIcon, Music } from 'lucide-react';
+import { format } from 'date-fns';
+import { useToast } from '@/hooks/use-toast';
+import Logo from '@/components/Logo';
+
+const formSchema = z.object({
+    name: z.string().min(2, {
+        message: 'O nome deve ter pelo menos 2 caracteres.',
+    }),
+    email: z.string().email({
+        message: 'Por favor, insira um email válido.',
+    }),
+    password: z.string().min(8, {
+        message: 'A palavra-passe deve ter pelo menos 8 caracteres.',
+    }),
+    dob: z.date().refine((date) => {
+        const today = new Date();
+        const eighteenYearsAgo = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        return date <= eighteenYearsAgo;
+    }, { message: 'Tem de ter pelo menos 18 anos.' }),
+    playlistUrl: z.string().url({ message: "Por favor, insira um URL válido." }).refine(
+        (url) => url.includes('spotify.com') || url.includes('music.youtube.com'),
+        "O URL deve ser do Spotify ou YouTube Music."
+    ),
+    favoriteSong: z.string().min(2, {
+        message: "Por favor, insira a sua música favorita."
+    }),
+});
+
+export default function SignupPage() {
+    const { toast } = useToast();
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+      password: '',
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    console.log(values);
+    toast({
+        title: "Conta criada com sucesso!",
+        description: "Bem-vindo ao Ritmaz! A sua conta foi criada.",
+    });
+  }
+
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen container mx-auto px-4 py-8">
+        <div className="text-center mb-8">
+            <Link href="/" className='inline-block'>
+              <Logo />
+            </Link>
+            <h1 className="text-3xl font-bold tracking-tight mt-4">Criar a sua conta</h1>
+            <p className="text-muted-foreground mt-2 max-w-sm mx-auto">
+                Junte-se à comunidade e encontre o seu par perfeito musical.
+            </p>
+        </div>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="w-full max-w-md space-y-6">
+            <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                <FormItem>
+                    <FormLabel>Nome</FormLabel>
+                    <FormControl>
+                    <Input placeholder="O seu nome" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
+             <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                    <Input type="email" placeholder="email@exemplo.com" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
+            <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                <FormItem>
+                    <FormLabel>Palavra-passe</FormLabel>
+                    <FormControl>
+                    <Input type="password" placeholder="********" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
+            <FormField
+                control={form.control}
+                name="dob"
+                render={({ field }) => (
+                <FormItem className="flex flex-col">
+                    <FormLabel>Data de Nascimento</FormLabel>
+                    <Popover>
+                        <PopoverTrigger asChild>
+                            <FormControl>
+                            <Button
+                                variant={"outline"}
+                                className={cn(
+                                "w-full pl-3 text-left font-normal",
+                                !field.value && "text-muted-foreground"
+                                )}
+                            >
+                                {field.value ? (
+                                format(field.value, "dd/MM/yyyy")
+                                ) : (
+                                <span>Escolha uma data</span>
+                                )}
+                                <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            </Button>
+                            </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                            <Calendar
+                            mode="single"
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            disabled={(date) =>
+                                date > new Date() || date < new Date("1900-01-01")
+                            }
+                            initialFocus
+                            captionLayout="dropdown-buttons"
+                            fromYear={1960}
+                            toYear={new Date().getFullYear()}
+                            />
+                        </PopoverContent>
+                    </Popover>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
+            <FormField
+                control={form.control}
+                name="playlistUrl"
+                render={({ field }) => (
+                <FormItem>
+                    <FormLabel>Link da sua Playlist</FormLabel>
+                    <FormControl>
+                    <Input placeholder="https://open.spotify.com/playlist/..." {...field} />
+                    </FormControl>
+                    <FormDescription>
+                        Cole o link da sua playlist favorita do Spotify ou YouTube Music.
+                    </FormDescription>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
+            <FormField
+                control={form.control}
+                name="favoriteSong"
+                render={({ field }) => (
+                <FormItem>
+                    <FormLabel>A sua música favorita da playlist</FormLabel>
+                    <FormControl>
+                    <Input placeholder="Artista - Nome da Música" {...field} />
+                    </FormControl>
+                     <FormDescription>
+                        Esta música será o seu hino no perfil.
+                    </FormDescription>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
+            <Button type="submit" size="lg" className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white">Criar Conta</Button>
+            <div className="text-center text-sm text-muted-foreground">
+                Já tem uma conta?{' '}
+                <Link href="/discover" className="underline hover:text-primary">
+                    Faça Login
+                </Link>
+            </div>
+        </form>
+      </Form>
+    </div>
+  );
+}
