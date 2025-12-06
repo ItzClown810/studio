@@ -30,8 +30,7 @@ export default function ProfilePage() {
         <CardHeader className="pt-8">
             <div className="flex items-center gap-2">
                 <CardTitle className="text-3xl font-bold">{currentUser.name}, {currentUser.age}</CardTitle>
-                {/* Placeholder for verification badge */}
-                {/* <ShieldCheck className="h-7 w-7 text-blue-500" /> */}
+                 <ShieldCheck className="h-7 w-7 text-blue-500" /> 
             </div>
           <p className="text-muted-foreground pt-2">{currentUser.bio}</p>
         </CardHeader>

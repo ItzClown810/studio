@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Camera, RefreshCw } from 'lucide-react';
+import { ArrowLeft, Camera, RefreshCw, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
@@ -86,9 +86,12 @@ export default function VerifyProfilePage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Prove que é real</CardTitle>
+            <CardTitle className="flex items-center gap-2">
+                <ShieldCheck className="w-6 h-6 text-blue-500" />
+                Prove que é real
+            </CardTitle>
           <CardDescription>
-            Tire uma selfie a imitar o emoji abaixo. Isto ajuda-nos a manter a comunidade segura.
+            Tire uma selfie a imitar o emoji abaixo. Isto ajuda-nos a manter a comunidade segura e a dar-lhe um selo de verificação.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -125,7 +128,7 @@ export default function VerifyProfilePage() {
             )}
           </div>
           
-          <Button onClick={handleVerify} disabled={!hasCameraPermission} size="lg" className="w-full">
+          <Button onClick={handleVerify} disabled={!hasCameraPermission} size="lg" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
             Verificar Agora
           </Button>
         </CardContent>
