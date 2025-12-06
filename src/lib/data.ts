@@ -1,0 +1,123 @@
+export type Playlist = {
+  name: string;
+  url: string;
+};
+
+export type User = {
+  id: string;
+  name: string;
+  age: number;
+  bio: string;
+  images: string[];
+  imageHints: string[];
+  interests: string[];
+  playlists: Playlist[];
+  distance: string;
+};
+
+export const users: User[] = [
+  {
+    id: 'user-2',
+    name: 'Alex',
+    age: 28,
+    bio: 'Guitarist and songwriter. Looking for someone to harmonize with, on and off stage. Let\'s trade our favorite indie playlists.',
+    images: ['https://picsum.photos/seed/user2/800/1200'],
+    imageHints: ['man guitar'],
+    interests: ['Indie', 'Songwriting', 'Live Gigs', 'Vinyl Collecting'],
+    playlists: [{ name: 'Indie Jams', url: '#' }],
+    distance: '2 miles away',
+  },
+  {
+    id: 'user-4',
+    name: 'Chloe',
+    age: 25,
+    bio: 'My life has a soundtrack, and it\'s mostly lo-fi hip hop and R&B. Producer in my spare time. Looking for a creative soul.',
+    images: ['https://picsum.photos/seed/user4/800/1200'],
+    imageHints: ['woman headphones'],
+    interests: ['Lo-fi', 'R&B', 'Music Production', 'Art Galleries'],
+    playlists: [{ name: 'Late Night Beats', url: '#' }],
+    distance: '5 miles away',
+  },
+  {
+    id: 'user-5',
+    name: 'Marcus',
+    age: 30,
+    bio: 'DJ by night, graphic designer by day. My sets are all about house and techno. Let\'s find a festival to get lost in.',
+    images: ['https://picsum.photos/seed/user5/800/1200'],
+    imageHints: ['man dj'],
+    interests: ['Techno', 'House', 'DJing', 'Festivals'],
+    playlists: [{ name: 'Deep House Vibes', url: '#' }],
+    distance: '8 miles away',
+  },
+  {
+    id: 'user-1',
+    name: 'Jenna',
+    age: 26,
+    bio: 'Pop enthusiast with a soft spot for 90s rock. If you can handle my carpool karaoke, we\'ll get along just fine.',
+    images: ['https://picsum.photos/seed/user1/800/1200'],
+    imageHints: ['woman smiling'],
+    interests: ['Pop', '90s Rock', 'Karaoke', 'Concerts'],
+    playlists: [{ name: 'Feel-Good Pop', url: '#' }],
+    distance: '1 mile away',
+  },
+  {
+    id: 'user-8',
+    name: 'Sofia',
+    age: 27,
+    bio: 'Dance is my love language. Salsa, bachata, or just vibing to some electronic beats. Need a dance partner for life.',
+    images: ['https://picsum.photos/seed/user8/800/1200'],
+    imageHints: ['woman dancing'],
+    interests: ['Electronic', 'Salsa', 'Dance', 'Travel'],
+    playlists: [{ name: 'Dance All Night', url: '#' }],
+    distance: '3 miles away',
+  },
+  {
+    id: 'user-7',
+    name: 'Liam',
+    age: 29,
+    bio: 'Classic rock and blues are what feed my soul. I can be found at a local bar listening to a live band or browsing a record store.',
+    images: ['https://picsum.photos/seed/user7/800/1200'],
+    imageHints: ['man smiling'],
+    interests: ['Classic Rock', 'Blues', 'Live Music', 'Whiskey Bars'],
+    playlists: [{ name: 'Rock Classics', url: '#' }],
+    distance: '6 miles away',
+  },
+];
+
+export const matches = [
+  { ...users[1], id: 'match-1' },
+  { ...users[2], id: 'match-2' },
+  { ...users[4], id: 'match-3' },
+];
+
+export type Message = {
+  id: string;
+  senderId: string;
+  text: string;
+  timestamp: string;
+};
+
+export const chats: Record<string, Message[]> = {
+  'match-1': [
+    { id: 'msg-1-1', senderId: 'current-user', text: 'Hey Chloe! Love your taste in music. That lo-fi playlist is fire.', timestamp: '10:30 AM' },
+    { id: 'msg-1-2', senderId: 'match-1', text: 'Hey! Thanks so much! Glad you like it :) You\'ve got some great indie picks on yours!', timestamp: '10:32 AM' },
+  ],
+  'match-2': [
+     { id: 'msg-2-1', senderId: 'match-2', text: 'A fellow DJ! We should spin together sometime.', timestamp: 'Yesterday' },
+     { id: 'msg-2-2', senderId: 'current-user', text: 'For sure! I\'m always down for a b2b session.', timestamp: 'Yesterday' },
+  ],
+  'match-3': [
+     { id: 'msg-3-1', senderId: 'match-3', text: 'Hey! Ready to dance?', timestamp: '2 days ago' },
+  ],
+};
+
+export const currentUser = {
+    id: 'current-user',
+    name: 'Chris',
+    age: 28,
+    bio: 'Software engineer who loves finding new music. From hip-hop to ambient electronic, I love it all. Looking for concert buddies and maybe more.',
+    images: ['https://picsum.photos/seed/user11/800/1200'],
+    imageHints: ['man piano'],
+    interests: ['Hip-Hop', 'Electronic', 'Coding', 'Coffee'],
+    playlists: [{ name: 'Focus Flow', url: '#' }],
+};

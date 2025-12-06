@@ -1,0 +1,96 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { Lock, Sparkles } from 'lucide-react';
+import { matches, chats, User } from '@/lib/data';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+
+export default function MatchesPage() {
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold mb-6">Matches</h1>
+      <Tabs defaultValue="messages" className="w-full">
+        <TabsList className="grid w-full grid-cols-3">
+          <TabsTrigger value="messages">Messages</TabsTrigger>
+          <TabsTrigger value="matches">Matches</TabsTrigger>
+          <TabsTrigger value="likes">
+            <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+            Likes You
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="messages" className="mt-6">
+          <div className="space-y-4">
+            {Object.entries(chats).map(([matchId, messages]) => {
+              const matchInfo = matches.find(m => `match-${m.id.split('-')[1]}` === matchId) || matches[0];
+              const lastMessage = messages[messages.length - 1];
+              return (
+                <Link href={`/chat/${matchId}`} key={matchId}>
+                  <div className="flex items-center gap-4 p-2 rounded-lg hover:bg-secondary transition-colors">
+                    <Avatar className="h-14 w-14">
+                      <AvatarImage src={matchInfo.images[0]} data-ai-hint={matchInfo.imageHints[0]} />
+                      <AvatarFallback>{matchInfo.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1">
+                      <h3 className="font-semibold">{matchInfo.name}</h3>
+                      <p className="text-sm text-muted-foreground truncate">{lastMessage.text}</p>
+                    </div>
+                    <span className="text-xs text-muted-foreground">{lastMessage.timestamp}</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </TabsContent>
+        <TabsContent value="matches" className="mt-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+            {matches.map((match) => (
+              <Link href={`/chat/${match.id}`} key={match.id}>
+                <div className="relative aspect-[3/4] group">
+                  <Image
+                    src={match.images[0]}
+                    alt={match.name}
+                    fill
+                    className="rounded-lg object-cover"
+                    data-ai-hint={match.imageHints[0]}
+                  />
+                  <div className="absolute inset-0 bg-black/40 rounded-lg group-hover:bg-black/20 transition-colors" />
+                  <p className="absolute bottom-2 left-2 text-white font-bold">{match.name}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </TabsContent>
+        <TabsContent value="likes" className="mt-6">
+          <Card className="relative p-8 overflow-hidden text-center">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 blur-md select-none">
+              {matches.map((match, index) => (
+                <div key={index} className="relative aspect-[3/4]">
+                  <Image
+                    src={match.images[0]}
+                    alt="Blurred user"
+                    fill
+                    className="rounded-lg object-cover"
+                    data-ai-hint={match.imageHints[0]}
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 p-4">
+              <Lock className="w-12 h-12 text-yellow-400" />
+              <h3 className="text-xl font-bold mt-4 text-white">See Who Likes You</h3>
+              <p className="text-muted-foreground mt-2">Upgrade to Premium to see everyone who has swiped right on you.</p>
+              <Button asChild className="mt-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                <Link href="/premium">
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  Unlock Premium
+                </Link>
+              </Button>
+            </div>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}

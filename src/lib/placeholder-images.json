@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-1",
+      "description": "A woman smiling",
+      "imageUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHNtaWxpbmd8ZW58MHx8fHwxNzY0OTM4Mjc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman smiling"
+    },
+    {
+      "id": "user-2",
+      "description": "A man with a guitar",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1579924712430-45069f07980c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYW4lMjBndWl0YXJ8ZW58MHx8fHwxNzY0OTUxOTg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man guitar"
+    },
+    {
+      "id": "user-3",
+      "description": "A person at a concert",
+      "imageUrl": "https://images.unsplash.com/photo-1602369944150-98b6e07da613?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uJTIwY29uY2VydHxlbnwwfHx8fDE3NjQ5NTIxNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person concert"
+    },
+    {
+      "id": "user-4",
+      "description": "A woman with headphones",
+      "imageUrl": "https://images.unsplash.com/photo-1677699298164-2e8489aee03d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMGhlYWRwaG9uZXN8ZW58MHx8fHwxNzY0OTg4MTc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman headphones"
+    },
+    {
+      "id": "user-5",
+      "description": "A man DJing",
+      "imageUrl": "https://images.unsplash.com/photo-1573460906478-0bba8767bad7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBkanxlbnwwfHx8fDE3NjQ5ODgxNzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man dj"
+    },
+    {
+      "id": "user-6",
+      "description": "A person singing",
+      "imageUrl": "https://images.unsplash.com/photo-1663026164508-b07adc48ca6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjBzaW5naW5nfGVufDB8fHx8MTc2NDk4ODE3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person singing"
+    },
+    {
+      "id": "user-7",
+      "description": "A smiling man",
+      "imageUrl": "https://images.unsplash.com/photo-1725866546799-4cc16f6cba23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBzbWlsaW5nfGVufDB8fHx8MTc2NDkzODQwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man smiling"
+    },
+    {
+      "id": "user-8",
+      "description": "A woman dancing",
+      "imageUrl": "https://images.unsplash.com/photo-1523450001312-faa4e2e37f0f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMGRhbmNpbmd8ZW58MHx8fHwxNzY0OTc5MjQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman dancing"
+    },
+    {
+      "id": "user-9",
+      "description": "Person at a festival",
+      "imageUrl": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtdXNpYyUyMGZlc3RpdmFsfGVufDB8fHx8MTc2NDkyOTExOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "music festival"
+    },
+    {
+      "id": "user-10",
+      "description": "Woman listening to music",
+      "imageUrl": "https://images.unsplash.com/photo-1597048564790-50a07ca5bd4d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b21hbiUyMG11c2ljfGVufDB8fHx8MTc2NDk4ODE3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman music"
+    },
+    {
+      "id": "user-11",
+      "description": "Man playing piano",
+      "imageUrl": "https://images.unsplash.com/photo-1661351257142-d61fd44a52cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYW4lMjBwaWFub3xlbnwwfHx8fDE3NjQ5ODgxNzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man piano"
+    },
+    {
+      "id": "user-12",
+      "description": "Person with vinyl records",
+      "imageUrl": "https://images.unsplash.com/photo-1596385447162-ac514c8db85c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx2aW55bCUyMHJlY29yZHN8ZW58MHx8fHwxNzY0OTA3MzI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vinyl records"
+    }
+  ]
 }
