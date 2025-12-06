@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Flame, Compass, Crown, User, MessagesSquare } from 'lucide-react';
+import { Flame, Compass, Crown, User, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/discover', label: 'Descobrir', icon: Flame },
   { href: '/matches', label: 'Explorar', icon: Compass },
+  { href: '/messages', label: 'Mensagens', icon: MessageSquare },
   { href: '/premium', label: 'Premium', icon: Crown, premium: true },
   { href: '/profile', label: 'Perfil', icon: User },
 ];
@@ -31,7 +32,7 @@ export default function BottomNav() {
               >
                 <Icon className={cn(
                     "h-6 w-6", 
-                    isActive && item.href === '/discover' && 'fill-current',
+                    isActive && (item.href === '/discover' || item.href === '/messages') && 'fill-current',
                     item.premium && 'text-yellow-400'
                 )} />
                 <span className={cn("text-xs font-medium", isActive ? "text-primary" : "text-muted-foreground")}>{item.label}</span>

@@ -13,6 +13,7 @@ export default function Header() {
   const getPageTitle = () => {
     if (pathname.startsWith('/discover')) return 'Descobrir';
     if (pathname.startsWith('/matches')) return 'Explorar';
+    if (pathname.startsWith('/messages')) return 'Mensagens';
     if (pathname.startsWith('/premium')) return 'Premium';
     if (pathname.startsWith('/profile')) return 'Perfil';
     if (pathname.startsWith('/chat')) return 'Conversa';

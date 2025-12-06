@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Lock, Sparkles, Send, Music, Heart, Plus, Users } from 'lucide-react';
-import { matches, chats, users as allUsers, moments as initialMoments, Moment } from '@/lib/data';
+import { matches, users as allUsers, moments as initialMoments, Moment } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -19,24 +19,23 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { useFilterStore } from '@/hooks/use-filter-store';
 import { parseDistance } from '@/lib/utils';
-import { cn } from '@/lib/utils';
 
 
 export default function MatchesPage() {
   const { toast } = useToast();
-  const { distance, ageRange } = useFilterStore();
+  const { distance, ageRange, unit } = useFilterStore();
   const [moments, setMoments] = useState<Moment[]>(initialMoments);
 
   const onlineUsers = useMemo(() => {
     return allUsers
       .filter(user => {
-        const userDistance = parseDistance(user.distance);
-        const isWithinDistance = userDistance <= distance;
+        const userDistance = parseDistance(user.distance).value;
+        const isWithinDistance = userDistance <= (unit === 'mi' ? distance * 1.60934 : distance);
         const isWithinAge = user.age >= ageRange[0] && user.age <= ageRange[1];
         return isWithinDistance && isWithinAge;
       })
-      .sort((a, b) => parseDistance(a.distance) - parseDistance(b.distance));
-  }, [distance, ageRange]);
+      .sort((a, b) => parseDistance(a.distance).value - parseDistance(b.distance).value);
+  }, [distance, ageRange, unit]);
 
   const handleChatRequest = (name: string) => {
     toast({
@@ -61,7 +60,7 @@ export default function MatchesPage() {
     <div className="container mx-auto px-0 md:px-4 py-8">
        <h1 className="text-3xl font-bold mb-6 px-4 md:px-0">Explorar</h1>
       <Tabs defaultValue="online" className="w-full">
-        <TabsList className="grid w-full grid-cols-5">
+        <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="online">
                 <span className="relative flex h-2 w-2 mr-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
@@ -70,7 +69,6 @@ export default function MatchesPage() {
                 Online
             </TabsTrigger>
           <TabsTrigger value="moments">Momentos</TabsTrigger>
-          <TabsTrigger value="messages">Mensagens</TabsTrigger>
           <TabsTrigger value="matches">Matches</TabsTrigger>
           <TabsTrigger value="likes">
             <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
@@ -181,41 +179,6 @@ export default function MatchesPage() {
           </div>
         </TabsContent>
 
-        <TabsContent value="messages" className="mt-6 px-4 md:px-0">
-          <div className="space-y-4">
-            {Object.entries(chats).map(([matchId, messages]) => {
-              const matchInfo =
-                matches.find((m) => `match-${m.id.split('-')[1]}` === matchId) ||
-                matches.find(m => m.id === matchId) ||
-                matches[0];
-              const lastMessage = messages[messages.length - 1];
-              return (
-                <Link href={`/chat/${matchId}`} key={matchId}>
-                  <div className="flex items-center gap-4 p-2 rounded-lg hover:bg-secondary transition-colors">
-                    <Avatar className="h-14 w-14">
-                      <AvatarImage
-                        src={matchInfo.images[0]}
-                        data-ai-hint={matchInfo.imageHints[0]}
-                      />
-                      <AvatarFallback>
-                        {matchInfo.name.charAt(0)}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1">
-                      <h3 className="font-semibold">{matchInfo.name}</h3>
-                      <p className="text-sm text-muted-foreground truncate">
-                        {lastMessage.text}
-                      </p>
-                    </div>
-                    <span className="text-xs text-muted-foreground">
-                      {lastMessage.timestamp}
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </TabsContent>
         <TabsContent value="matches" className="mt-6 px-4 md:px-0">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {matches.map((match) => (

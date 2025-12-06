@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Flame, Compass, Crown, User } from 'lucide-react';
+import { Flame, Compass, Crown, User, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Logo from './Logo';
 import { Button } from './ui/button';
@@ -10,6 +10,7 @@ import { Button } from './ui/button';
 const navItems = [
   { href: '/discover', label: 'Descobrir', icon: Flame },
   { href: '/matches', label: 'Explorar', icon: Compass },
+  { href: '/messages', label: 'Mensagens', icon: MessageSquare },
   { href: '/premium', label: 'Premium', icon: Crown, premium: true },
   { href: '/profile', label: 'Perfil', icon: User },
 ];
