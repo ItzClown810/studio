@@ -301,7 +301,7 @@ export const de = {
       label: 'Altersspanne',
     },
     gender: {
-        label: 'Geschlecht',
+        label: 'Ich suche nach',
         placeholder: 'Alle'
     },
     orientation: {

@@ -301,7 +301,7 @@ export const fr = {
       label: 'Tranche d\'âge',
     },
     gender: {
-        label: 'Genre',
+        label: 'Je cherche',
         placeholder: 'Tous'
     },
     orientation: {

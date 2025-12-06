@@ -301,7 +301,7 @@ export const enUS = {
       label: 'Age Range',
     },
     gender: {
-        label: 'Gender',
+        label: 'I\'m looking for',
         placeholder: 'All'
     },
     orientation: {

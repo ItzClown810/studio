@@ -301,7 +301,7 @@ export const ptBR = {
       label: 'Faixa Etária',
     },
     gender: {
-        label: 'Gênero',
+        label: 'Procuro por',
         placeholder: 'Todos'
     },
     orientation: {
