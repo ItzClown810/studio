@@ -294,12 +294,12 @@ export default function DiscoverPage() {
         onTouchMove={handleDragMove}
         onTouchEnd={handleDragEnd}
     >
-        <div className="flex-grow flex items-center justify-center p-4 relative select-none">
+        <div className="flex-grow flex items-center justify-center p-4 relative select-none overflow-hidden">
             {currentUser ? (
                  <div
                     ref={cardRef}
                     className={cn(
-                        "w-full max-w-sm h-[80vh] max-h-[700px] relative cursor-pointer",
+                        "w-full max-w-sm h-full relative cursor-pointer",
                         isDragging && "cursor-grabbing",
                         swipeState === 'right' && 'animate-swipe-out-right',
                         swipeState === 'left' && 'animate-swipe-out-left',
@@ -382,7 +382,7 @@ export default function DiscoverPage() {
         </div>
       
         {currentUser && (
-            <div className="pb-24 md:pb-4 flex justify-center items-center gap-4">
+            <div className="fixed bottom-0 left-0 right-0 z-20 flex justify-center items-center gap-4 py-4 md:py-6 bg-black/50 backdrop-blur-sm md:bg-transparent md:backdrop-blur-none md:relative">
                 <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-card/80 border-yellow-500/50 hover:bg-card text-yellow-500" disabled={!currentUser || isDragging}>
                     <Rewind className="w-7 h-7" />
                 </Button>
