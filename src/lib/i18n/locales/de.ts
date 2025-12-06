@@ -245,6 +245,7 @@ export const de = {
   profile: {
     editButton: 'Profil bearbeiten',
     settingsButton: 'Einstellungen',
+    previewButton: 'Vorschau',
     interests: 'Interessen',
     hobbies: 'Hobbys',
     playlists: 'Öffentliche Playlists',

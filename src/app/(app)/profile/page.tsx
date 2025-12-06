@@ -1,13 +1,16 @@
 'use client';
 
 import Image from 'next/image';
-import { Edit, Music, Settings, Bell, ShieldCheck, MapPin, Briefcase, Cigarette, Dumbbell, Users, House, Mountain } from 'lucide-react';
+import { Edit, Music, Settings, Bell, ShieldCheck, MapPin, Briefcase, Cigarette, Dumbbell, Users, House, Mountain, Eye } from 'lucide-react';
 import { currentUser } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
 import { useTranslation } from '@/lib/i18n/context';
+import { useState } from 'react';
+import { ProfileDetailView, UserWithCompatibility } from '@/app/(app)/discover/page';
+import { calculateMusicCompatibility } from '@/lib/utils';
 
 const lifestyleIcons = {
     smoking: Cigarette,
@@ -17,6 +20,14 @@ const lifestyleIcons = {
 
 export default function ProfilePage() {
     const { t } = useTranslation();
+    const [isPreviewing, setIsPreviewing] = useState(false);
+
+    const userWithCompatibility: UserWithCompatibility = {
+        ...currentUser,
+        id: currentUser.id,
+        compatibility: 100, // Self-compatibility is 100 or could be calculated differently
+        distance: '0 miles away',
+    }
 
     const lifestyleInfo = [
         {
@@ -37,6 +48,7 @@ export default function ProfilePage() {
     ]
 
   return (
+    <>
     <div className="container mx-auto max-w-2xl px-4 py-8">
       <Card>
         <CardHeader className="text-center">
@@ -71,6 +83,10 @@ export default function ProfilePage() {
                     <Link href="/profile/edit">
                     <Edit className="mr-2 h-4 w-4" /> {t.profile.editButton}
                     </Link>
+                </Button>
+                <Button variant="secondary" onClick={() => setIsPreviewing(true)}>
+                    <Eye className="mr-2 h-4 w-4" />
+                    {t.profile.previewButton}
                 </Button>
                  <Button asChild variant="outline">
                     <Link href="/profile/settings">
@@ -142,5 +158,7 @@ export default function ProfilePage() {
         </CardContent>
       </Card>
     </div>
+    {isPreviewing && <ProfileDetailView user={userWithCompatibility} onClose={() => setIsPreviewing(false)} />}
+    </>
   );
 }

@@ -245,6 +245,7 @@ export const fr = {
   profile: {
     editButton: 'Modifier le profil',
     settingsButton: 'Paramètres',
+    previewButton: 'Aperçu',
     interests: 'Intérêts',
     hobbies: 'Passe-temps',
     playlists: 'Playlists publiques',

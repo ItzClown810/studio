@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, DragEvent } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, X, Plus, GripVertical, Star, MapPin, LocateFixed, Briefcase, Cigarette, Dumbbell, Users } from 'lucide-react';
+import { ArrowLeft, X, Plus, GripVertical, Star, LocateFixed } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { currentUser as initialUser, User } from '@/lib/data';
@@ -15,8 +15,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
-const MAX_PHOTOS = 5;
+const MAX_PHOTOS = 6;
 
 export default function EditProfilePage() {
   const { t } = useTranslation();
@@ -28,6 +29,10 @@ export default function EditProfilePage() {
   const [hobbies, setHobbies] = useState(user.hobbies);
   const [currentHobby, setCurrentHobby] = useState('');
   
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const dragPhoto = useRef<number | null>(null);
+  const dragOverPhoto = useRef<number | null>(null);
+
   const handleLocationDetect = () => {
     toast({
         title: t.profile.edit.location.toast.title,
@@ -47,9 +52,10 @@ export default function EditProfilePage() {
     tag: string,
     setTags: React.Dispatch<React.SetStateAction<string[]>>,
     setCurrentTag: React.Dispatch<React.SetStateAction<string>>,
-    max: number
+    max: number,
+    currentTags: string[]
     ) => {
-    if (tag && !interests.includes(tag) && interests.length < max) {
+    if (tag && !currentTags.includes(tag) && currentTags.length < max) {
         setTags(prev => [...prev, tag]);
     }
     setCurrentTag('');
@@ -62,22 +68,45 @@ export default function EditProfilePage() {
     setTags(prev => prev.filter(tag => tag !== tagToRemove));
   };
 
-  const handleAddPhoto = () => {
-    if (photos.length < MAX_PHOTOS) {
-      // In a real app, this would open a file picker
-      const newPhoto = `https://picsum.photos/seed/new${photos.length + 1}/800/1200`;
-      setPhotos([...photos, newPhoto]);
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files.length > 0) {
+      const files = Array.from(e.target.files);
+      const remainingSlots = MAX_PHOTOS - photos.length;
+      const filesToProcess = files.slice(0, remainingSlots);
+
+      filesToProcess.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          if (event.target?.result) {
+            setPhotos(prevPhotos => [...prevPhotos, event.target.result as string]);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
     }
   };
-  
+
   const handleSaveChanges = () => {
     // Here you would typically send the updated user object to your backend
-    console.log("Saving changes:", user, interests, hobbies);
+    console.log("Saving changes:", {...user, images: photos, interests, hobbies});
     toast({
         title: t.profile.edit.saveToast.title,
         description: t.profile.edit.saveToast.description,
     })
   }
+  
+  const handleSort = () => {
+    if (dragPhoto.current === null || dragOverPhoto.current === null) return;
+    
+    const photosClone = [...photos];
+    const temp = photosClone[dragPhoto.current];
+    photosClone.splice(dragPhoto.current, 1);
+    photosClone.splice(dragOverPhoto.current, 0, temp);
+    setPhotos(photosClone);
+
+    dragPhoto.current = null;
+    dragOverPhoto.current = null;
+  };
 
   return (
     <div className="container mx-auto max-w-2xl px-4 py-8">
@@ -112,12 +141,20 @@ export default function EditProfilePage() {
             )}
             <div className="grid grid-cols-3 gap-2">
                 {photos.map((photo, index) => (
-                <div key={index} className="relative aspect-[3/4] group">
+                <div 
+                    key={index} 
+                    className="relative aspect-[3/4] group cursor-grab"
+                    draggable
+                    onDragStart={() => dragPhoto.current = index}
+                    onDragEnter={() => dragOverPhoto.current = index}
+                    onDragEnd={handleSort}
+                    onDragOver={(e) => e.preventDefault()}
+                >
                     <Image
                     src={photo}
                     alt={`User photo ${index + 1}`}
                     fill
-                    className="rounded-md object-cover"
+                    className="rounded-md object-cover pointer-events-none"
                     />
                     {index === 0 && (
                     <div className="absolute top-1 left-1 bg-black/50 p-1 rounded-full text-white">
@@ -134,19 +171,29 @@ export default function EditProfilePage() {
                         <X className="w-4 h-4" />
                     </Button>
                     )}
-                    <div className="absolute top-1 right-1 cursor-grab opacity-0 group-hover:opacity-100 transition-opacity bg-black/50 p-1 rounded-full text-white">
+                    <div className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity bg-black/50 p-1 rounded-full text-white">
                         <GripVertical className="w-4 h-4" />
                     </div>
                 </div>
                 ))}
                 {photos.length < MAX_PHOTOS && (
-                <button
-                    onClick={handleAddPhoto}
-                    className="aspect-[3/4] border-2 border-dashed border-muted-foreground rounded-md flex flex-col items-center justify-center text-muted-foreground hover:bg-muted/50 transition-colors"
-                >
-                    <Plus className="w-8 h-8" />
-                    <span className='text-sm font-medium'>{t.profile.edit.photos.addPhoto}</span>
-                </button>
+                <>
+                    <input 
+                        type="file" 
+                        ref={fileInputRef}
+                        className="hidden"
+                        accept="image/png, image/jpeg"
+                        multiple
+                        onChange={handlePhotoUpload}
+                    />
+                    <button
+                        onClick={() => fileInputRef.current?.click()}
+                        className="aspect-[3/4] border-2 border-dashed border-muted-foreground rounded-md flex flex-col items-center justify-center text-muted-foreground hover:bg-muted/50 transition-colors"
+                    >
+                        <Plus className="w-8 h-8" />
+                        <span className='text-sm font-medium'>{t.profile.edit.photos.addPhoto}</span>
+                    </button>
+                </>
                 )}
             </div>
             <p className="text-xs text-muted-foreground mt-4">
@@ -258,10 +305,10 @@ export default function EditProfilePage() {
                             id="interests"
                             value={currentInterest}
                             onChange={(e) => setCurrentInterest(e.target.value)}
-                            onKeyDown={(e) => e.key === 'Enter' && handleAddTag(currentInterest, setInterests, setCurrentInterest, 5)}
+                            onKeyDown={(e) => e.key === 'Enter' && handleAddTag(currentInterest, setInterests, setCurrentInterest, 5, interests)}
                             placeholder={t.profile.edit.passions.interestsPlaceholder}
                             />
-                        <Button type="button" onClick={() => handleAddTag(currentInterest, setInterests, setCurrentInterest, 5)}>{t.profile.edit.passions.addButton}</Button>
+                        <Button type="button" onClick={() => handleAddTag(currentInterest, setInterests, setCurrentInterest, 5, interests)}>{t.profile.edit.passions.addButton}</Button>
                     </div>
                      <div className="flex flex-wrap gap-2 pt-2">
                         {interests.map(interest => (
@@ -281,10 +328,10 @@ export default function EditProfilePage() {
                             id="hobbies"
                             value={currentHobby}
                             onChange={(e) => setCurrentHobby(e.target.value)}
-                            onKeyDown={(e) => e.key === 'Enter' && handleAddTag(currentHobby, setHobbies, setCurrentHobby, 5)}
+                            onKeyDown={(e) => e.key === 'Enter' && handleAddTag(currentHobby, setHobbies, setCurrentHobby, 5, hobbies)}
                             placeholder={t.profile.edit.passions.hobbiesPlaceholder}
                             />
-                        <Button type="button" onClick={() => handleAddTag(currentHobby, setHobbies, setCurrentHobby, 5)}>{t.profile.edit.passions.addButton}</Button>
+                        <Button type="button" onClick={() => handleAddTag(currentHobby, setHobbies, setCurrentHobby, 5, hobbies)}>{t.profile.edit.passions.addButton}</Button>
                     </div>
                      <div className="flex flex-wrap gap-2 pt-2">
                         {hobbies.map(hobby => (
@@ -312,7 +359,7 @@ export default function EditProfilePage() {
                         value={user.playlists[0]?.name || ''}
                         onChange={(e) => {
                             const newPlaylists = [...user.playlists];
-                            newPlaylists[0] = {...newPlaylists[0], name: e.target.value};
+                            newPlaylists[0] = {...(newPlaylists[0] || {url: ''}), name: e.target.value};
                             setUser({...user, playlists: newPlaylists});
                         }}
                     />
@@ -325,7 +372,7 @@ export default function EditProfilePage() {
                         value={user.playlists[0]?.url || ''}
                          onChange={(e) => {
                             const newPlaylists = [...user.playlists];
-                            newPlaylists[0] = {...newPlaylists[0], url: e.target.value};
+                            newPlaylists[0] = {...(newPlaylists[0] || {name: ''}), url: e.target.value};
                             setUser({...user, playlists: newPlaylists});
                         }}
                     />

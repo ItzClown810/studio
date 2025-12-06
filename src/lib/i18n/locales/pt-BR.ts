@@ -245,6 +245,7 @@ export const ptBR = {
   profile: {
     editButton: 'Editar Perfil',
     settingsButton: 'Configurações',
+    previewButton: 'Pré-visualizar',
     interests: 'Interesses',
     hobbies: 'Passatempos',
     playlists: 'Playlists Públicas',
