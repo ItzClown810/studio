@@ -37,13 +37,6 @@ export default function MatchesPage() {
       .sort((a, b) => parseDistance(a.distance).value - parseDistance(b.distance).value);
   }, [distance, ageRange, unit]);
 
-  const handleChatRequest = (name: string) => {
-    toast({
-      title: 'Pedido de conversa enviado!',
-      description: `A sua solicitação foi enviada para ${name}.`,
-    });
-  };
-
   const handleLikeMoment = (momentId: string) => {
     setMoments(currentMoments =>
       currentMoments.map(moment => {
@@ -97,12 +90,14 @@ export default function MatchesPage() {
                         <div className='p-3 w-full'>
                             <p className="font-semibold truncate">{user.name}</p>
                             <Button
+                                asChild
                                 size="sm"
                                 className="w-full mt-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white"
-                                onClick={() => handleChatRequest(user.name)}
                             >
-                                <Send className="w-4 h-4 mr-2" />
-                                Conversar
+                                <Link href={`/chat/${user.id}`}>
+                                    <Send className="w-4 h-4 mr-2" />
+                                    Conversar
+                                </Link>
                             </Button>
                         </div>
                         </CardContent>
