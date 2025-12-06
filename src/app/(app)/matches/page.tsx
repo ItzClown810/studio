@@ -57,8 +57,8 @@ export default function MatchesPage() {
   const handleRequestChat = (userId: string, userName: string) => {
     setChatRequests(prev => ({ ...prev, [userId]: 'pending' }));
     toast({
-        title: 'Pedido enviado!',
-        description: `O seu pedido para conversar com ${userName} foi enviado.`,
+        title: 'Request sent!',
+        description: `Your request to chat with ${userName} has been sent.`,
     });
 
     // Simulate a response after a few seconds
@@ -67,16 +67,16 @@ export default function MatchesPage() {
         if (isAccepted) {
             setChatRequests(prev => ({ ...prev, [userId]: 'accepted' }));
             toast({
-                title: 'Pedido Aceite!',
-                description: `${userName} aceitou o seu pedido. Pode iniciar a conversa.`,
+                title: 'Request Accepted!',
+                description: `${userName} accepted your request. You can start a conversation.`,
             });
             // Here you would typically add the user to the matches list
         } else {
             setChatRequests(prev => ({ ...prev, [userId]: 'rejected' }));
              toast({
                 variant: 'destructive',
-                title: 'Pedido Rejeitado',
-                description: `${userName} rejeitou o seu pedido para conversar.`,
+                title: 'Request Rejected',
+                description: `${userName} rejected your request to chat.`,
             });
         }
     }, 4000);
@@ -91,7 +91,7 @@ export default function MatchesPage() {
         <Button asChild size="sm" className="w-full mt-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
           <Link href={`/chat/${user.id}`}>
             <Send className="w-4 h-4 mr-2" />
-            Conversar
+            Chat
           </Link>
         </Button>
       );
@@ -102,14 +102,14 @@ export default function MatchesPage() {
             return (
                 <Button size="sm" className="w-full mt-2" disabled>
                     <Clock className="w-4 h-4 mr-2 animate-spin" />
-                    Pendente
+                    Pending
                 </Button>
             );
         case 'rejected':
              return (
                 <Button size="sm" className="w-full mt-2" disabled variant="destructive">
                     <X className="w-4 h-4 mr-2" />
-                    Rejeitado
+                    Rejected
                 </Button>
             );
         case 'idle':
@@ -117,7 +117,7 @@ export default function MatchesPage() {
             return (
                 <Button size="sm" className="w-full mt-2" variant="outline" onClick={() => handleRequestChat(user.id, user.name)}>
                     <Send className="w-4 h-4 mr-2" />
-                    Pedir para conversar
+                    Request to chat
                 </Button>
             );
     }
@@ -126,7 +126,7 @@ export default function MatchesPage() {
 
   return (
     <div className="container mx-auto px-0 md:px-4 py-8">
-       <h1 className="text-3xl font-bold mb-6 px-4 md:px-0">Explorar</h1>
+       <h1 className="text-3xl font-bold mb-6 px-4 md:px-0">Explore</h1>
       <Tabs defaultValue="online" className="w-full">
         <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="online">
@@ -136,7 +136,7 @@ export default function MatchesPage() {
                 </span>
                 Online
             </TabsTrigger>
-          <TabsTrigger value="moments">Momentos</TabsTrigger>
+          <TabsTrigger value="moments">Moments</TabsTrigger>
         </TabsList>
 
         <TabsContent value="online" className="mt-6 px-4 md:px-0">
@@ -180,8 +180,8 @@ export default function MatchesPage() {
                         <Users className="w-12 h-12 text-pink-500" />
                     </div>
                     <div className='space-y-1'>
-                        <h3 className="text-xl font-semibold text-foreground">Ninguém online por perto</h3>
-                        <p className="max-w-xs text-sm">Tente ajustar os seus filtros para ver mais pessoas.</p>
+                        <h3 className="text-xl font-semibold text-foreground">No one online nearby</h3>
+                        <p className="max-w-xs text-sm">Try adjusting your filters to see more people.</p>
                     </div>
                 </div>
             )}
@@ -191,13 +191,13 @@ export default function MatchesPage() {
           <div className="space-y-6 max-w-lg mx-auto">
             <Card>
                 <CardHeader>
-                    <CardTitle>Partilhar um momento</CardTitle>
-                    <CardDescription>Partilhe uma foto do seu dia com os seus matches.</CardDescription>
+                    <CardTitle>Share a Moment</CardTitle>
+                    <CardDescription>Share a photo from your day with your matches.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Button className="w-full" variant="outline">
                         <Plus className="w-4 h-4 mr-2"/>
-                        Adicionar ao seu dia
+                        Add to Your Day
                     </Button>
                 </CardContent>
             </Card>

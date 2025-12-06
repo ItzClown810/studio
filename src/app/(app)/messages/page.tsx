@@ -72,34 +72,34 @@ export default function MessagesPage() {
             <div className="flex justify-center">
                 <Archive className="w-12 h-12 text-primary" />
             </div>
-            <AlertDialogTitle className="text-center">Reabrir conversas arquivadas</AlertDialogTitle>
+            <AlertDialogTitle className="text-center">Reopen Archived Chats</AlertDialogTitle>
             <AlertDialogDescription className="text-center">
-                As conversas são arquivadas após 24 horas de inatividade. Faça o upgrade para o Ritmaz Premium para as reabrir.
+                Chats are archived after 24 hours of inactivity. Upgrade to Ritmaz Premium to reopen them.
             </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className='flex-col gap-2'>
             <AlertDialogAction asChild>
                 <Link href="/premium" className={cn(buttonVariants({ size: 'lg' }), 'w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white')}>
-                    Fazer Upgrade Agora
+                    Upgrade Now
                 </Link>
             </AlertDialogAction>
-            <AlertDialogCancel>Talvez Mais Tarde</AlertDialogCancel>
+            <AlertDialogCancel>Maybe Later</AlertDialogCancel>
             </AlertDialogFooter>
         </AlertDialogContent>
     </AlertDialog>
 
 
       <div className="container mx-auto px-0 md:px-4 py-8">
-        <h1 className="text-3xl font-bold mb-6 px-4 md:px-0">Caixa de Entrada</h1>
+        <h1 className="text-3xl font-bold mb-6 px-4 md:px-0">Inbox</h1>
         <Tabs defaultValue="messages" className="w-full">
           <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="messages">Mensagens</TabsTrigger>
+            <TabsTrigger value="messages">Messages</TabsTrigger>
             <TabsTrigger value="matches">Matches</TabsTrigger>
             <TabsTrigger value="likes">
               <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
               Likes
             </TabsTrigger>
-             <TabsTrigger value="archived">Arquivo</TabsTrigger>
+             <TabsTrigger value="archived">Archived</TabsTrigger>
           </TabsList>
 
           <TabsContent value="messages" className="mt-6">
@@ -143,8 +143,8 @@ export default function MessagesPage() {
                       <MessageSquareText className="w-12 h-12 text-pink-500" />
                   </div>
                   <div className='space-y-1'>
-                      <h3 className="text-xl font-semibold text-foreground">Sem mensagens ainda</h3>
-                      <p className="max-w-xs text-sm">Quando encontrar um match, as suas conversas aparecerão aqui.</p>
+                      <h3 className="text-xl font-semibold text-foreground">No messages yet</h3>
+                      <p className="max-w-xs text-sm">When you match with someone, your chats will appear here.</p>
                   </div>
               </div>
             )}
@@ -189,10 +189,10 @@ export default function MessagesPage() {
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 p-4">
                 <Lock className="w-12 h-12 text-yellow-400" />
                 <h3 className="text-xl font-bold mt-4 text-white">
-                  Veja quem gostou de si
+                  See Who Likes You
                 </h3>
                 <p className="text-muted-foreground mt-2">
-                  Atualize para Premium para ver todos que deslizaram para a direita em si.
+                  Upgrade to Premium to see everyone who's swiped right on you.
                 </p>
                 <Button
                   asChild
@@ -200,7 +200,7 @@ export default function MessagesPage() {
                 >
                   <Link href="/premium">
                     <Sparkles className="w-4 h-4 mr-2" />
-                    Desbloquear Premium
+                    Unlock Premium
                   </Link>
                 </Button>
               </div>
@@ -251,8 +251,8 @@ export default function MessagesPage() {
                       <Archive className="w-12 h-12 text-blue-500" />
                   </div>
                   <div className='space-y-1'>
-                      <h3 className="text-xl font-semibold text-foreground">Nenhuma conversa arquivada</h3>
-                      <p className="max-w-xs text-sm">As conversas com mais de 24 horas de inatividade aparecerão aqui.</p>
+                      <h3 className="text-xl font-semibold text-foreground">No archived chats</h3>
+                      <p className="max-w-xs text-sm">Chats older than 24 hours will appear here.</p>
                   </div>
               </div>
             )}

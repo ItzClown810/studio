@@ -22,7 +22,7 @@ export default function Home() {
         <div className="flex flex-col sm:flex-row gap-4">
           <Button asChild size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold hover:scale-105 transition-transform duration-200">
             <Link href="/signup">
-              <Music className="mr-2 h-5 w-5" /> Criar Conta
+              <Music className="mr-2 h-5 w-5" /> Create Account
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline">

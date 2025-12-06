@@ -11,12 +11,13 @@ export default function Header() {
   const { onOpen } = useFilterStore();
 
   const getPageTitle = () => {
-    if (pathname.startsWith('/discover')) return 'Descobrir';
-    if (pathname.startsWith('/matches')) return 'Explorar';
-    if (pathname.startsWith('/messages')) return 'Mensagens';
+    if (pathname.startsWith('/discover')) return 'Discover';
+    if (pathname.startsWith('/matches')) return 'Explore';
+    if (pathname.startsWith('/messages')) return 'Messages';
     if (pathname.startsWith('/premium')) return 'Premium';
-    if (pathname.startsWith('/profile')) return 'Perfil';
-    if (pathname.startsWith('/chat')) return 'Conversa';
+    if (pathname.startsWith('/profile/settings')) return 'Settings';
+    if (pathname.startsWith('/profile')) return 'Profile';
+    if (pathname.startsWith('/chat')) return 'Chat';
     return 'Ritmaz';
   };
 
@@ -27,13 +28,13 @@ export default function Header() {
         {pathname === '/discover' && (
             <Button variant="outline" size="sm" onClick={onOpen}>
                 <SlidersHorizontal className="h-4 w-4 mr-2" />
-                Filtros
+                Filters
             </Button>
         )}
         <Button asChild variant="premium" size="sm">
             <Link href="/premium">
                 <Crown className="h-4 w-4 mr-2 text-yellow-400" />
-                <span>Seja Premium</span>
+                <span>Go Premium</span>
             </Link>
         </Button>
       </div>

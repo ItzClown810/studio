@@ -30,28 +30,28 @@ export default function FilterSheet() {
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>Filtrar Perfis</SheetTitle>
+          <SheetTitle>Filter Profiles</SheetTitle>
           <SheetDescription>
-            Encontre as pessoas certas para si ajustando as suas preferências.
+            Find the right people for you by adjusting your preferences.
           </SheetDescription>
         </SheetHeader>
         <div className="py-8 space-y-8">
           <div className="space-y-4">
-             <Label className="text-lg font-semibold">Unidade de Distância</Label>
+             <Label className="text-lg font-semibold">Distance Unit</Label>
              <RadioGroup defaultValue={unit} onValueChange={(value) => setUnit(value as 'km' | 'mi')} className="flex gap-4">
                 <div className='flex items-center space-x-2'>
                     <RadioGroupItem value="km" id="km" />
-                    <Label htmlFor="km">Quilómetros</Label>
+                    <Label htmlFor="km">Kilometers</Label>
                 </div>
                 <div className='flex items-center space-x-2'>
                     <RadioGroupItem value="mi" id="mi" />
-                    <Label htmlFor="mi">Milhas</Label>
+                    <Label htmlFor="mi">Miles</Label>
                 </div>
              </RadioGroup>
           </div>
           <div className="space-y-4">
             <div className="flex justify-between items-center">
-              <Label htmlFor="distance" className="text-lg font-semibold">Distância Máxima</Label>
+              <Label htmlFor="distance" className="text-lg font-semibold">Maximum Distance</Label>
               <span className="text-lg font-bold text-primary">{currentDistance} {unit}</span>
             </div>
             <Slider
@@ -65,7 +65,7 @@ export default function FilterSheet() {
           </div>
           <div className="space-y-4">
             <div className="flex justify-between items-center">
-               <Label htmlFor="age" className="text-lg font-semibold">Idade</Label>
+               <Label htmlFor="age" className="text-lg font-semibold">Age Range</Label>
                <span className="text-lg font-bold text-primary">{ageRange[0]} - {ageRange[1]}</span>
             </div>
             <Slider
@@ -79,7 +79,7 @@ export default function FilterSheet() {
           </div>
         </div>
         <SheetFooter>
-          <Button onClick={onClose} className="w-full" size="lg">Aplicar Filtros</Button>
+          <Button onClick={onClose} className="w-full" size="lg">Apply Filters</Button>
         </SheetFooter>
       </SheetContent>
     </Sheet>

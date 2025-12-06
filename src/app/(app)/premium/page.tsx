@@ -11,18 +11,18 @@ import { cn } from '@/lib/utils';
 const premiumFeatures = [
     {
         icon: Heart,
-        title: "Likes Ilimitados",
-        description: "Nunca fique sem potenciais matches. Deslize o quanto quiser.",
+        title: "Unlimited Likes",
+        description: "Never run out of potential matches. Swipe as much as you want.",
     },
     {
         icon: Star,
-        title: "Veja Quem Gostou de Si",
-        description: "Comece com vantagem vendo todos que já deslizaram para a direita no seu perfil.",
+        title: "See Who Likes You",
+        description: "Get a head start by seeing everyone who's already swiped right on you.",
     },
     {
         icon: Rewind,
-        title: "Rewinds Ilimitados",
-        description: "Deslizou para a esquerda acidentalmente? Não há problema. Volte atrás e reconsidere.",
+        title: "Unlimited Rewinds",
+        description: "Accidentally swiped left? No problem. Go back and reconsider.",
     },
 ];
 
@@ -49,8 +49,8 @@ export default function PremiumPage() {
     const handleSubscribe = () => {
         setPremium(true);
         toast({
-            title: '🎉 Bem-vindo ao Premium!',
-            description: 'Você desbloqueou todas as funcionalidades exclusivas do Ritmaz.',
+            title: '🎉 Welcome to Premium!',
+            description: 'You have unlocked all exclusive Ritmaz features.',
         });
     };
 
@@ -65,14 +65,14 @@ export default function PremiumPage() {
                 Ritmaz Premium
             </h1>
             <p className="text-muted-foreground mt-2 max-w-md mx-auto">
-                Desbloqueie todo o seu potencial de correspondência musical. Potencie a sua experiência com funcionalidades exclusivas.
+                Unlock your full music matching potential. Supercharge your experience with exclusive features.
             </p>
         </div>
 
         <Card className="w-full max-w-md shadow-2xl">
             <CardHeader>
-                <CardTitle>Funcionalidades Premium</CardTitle>
-                <CardDescription>Tudo o que precisa para encontrar a sua harmonia perfeita.</CardDescription>
+                <CardTitle>Premium Features</CardTitle>
+                <CardDescription>Everything you need to find your perfect harmony.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
                 <ul className="space-y-4">
@@ -96,7 +96,7 @@ export default function PremiumPage() {
                  {isPremium ? (
                     <div className="text-center text-green-500 font-bold flex items-center gap-2">
                         <Check className="w-5 h-5" />
-                        <span>Você já é um membro Premium!</span>
+                        <span>You are already a Premium member!</span>
                     </div>
                 ) : (
                     <>
@@ -106,33 +106,31 @@ export default function PremiumPage() {
                                 className="w-full font-bold bg-gray-800 text-white hover:bg-gray-700"
                                 onClick={handleSubscribe}
                             >
-                                <CreditCard className="mr-2 h-5 w-5" /> Pagar com Cartão
+                                <CreditCard className="mr-2 h-5 w-5" /> Pay with Card
                             </Button>
                              <Button 
                                 size="lg" 
                                 className="w-full font-bold bg-black text-white border border-white/20 hover:bg-gray-900"
                                 onClick={handleSubscribe}
                             >
-                                <GooglePayIcon /> <span className="ml-2">Pagar</span>
+                                <GooglePayIcon /> <span className="ml-2">Pay</span>
                             </Button>
                              <Button 
                                 size="lg" 
                                 className="w-full font-bold bg-white text-black hover:bg-gray-200"
                                 onClick={handleSubscribe}
                             >
-                                <ApplePayIcon /> <span className="ml-1">Pagar</span>
+                                <ApplePayIcon /> <span className="ml-1">Pay</span>
                             </Button>
                         </div>
-                        <p className="text-xs text-muted-foreground pt-3">4.99€/mês. Cancele a qualquer momento. Aplicam-se os termos e condições.</p>
+                        <p className="text-xs text-muted-foreground pt-3">$4.99/month. Cancel anytime. Terms and conditions apply.</p>
                     </>
                 )}
                  <Link href="/discover" className={cn(buttonVariants({ variant: 'link' }), 'mt-2')}>
-                    Voltar a Descobrir
+                    Back to Discover
                 </Link>
             </CardFooter>
         </Card>
     </div>
   );
 }
-
-    

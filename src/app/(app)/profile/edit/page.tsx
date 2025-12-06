@@ -38,22 +38,22 @@ export default function EditProfilePage() {
             <ArrowLeft className="w-6 h-6" />
           </Link>
         </Button>
-        <h1 className="text-2xl font-bold">Editar Perfil</h1>
+        <h1 className="text-2xl font-bold">Edit Profile</h1>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>As minhas Fotos</CardTitle>
+          <CardTitle>My Photos</CardTitle>
           <CardDescription>
-            Adiciona até {MAX_PHOTOS} fotos. A primeira foto é a tua foto principal.
+            Add up to {MAX_PHOTOS} photos. The first photo is your main one.
           </CardDescription>
         </CardHeader>
         <CardContent>
           {photos.length < MAX_PHOTOS && (
             <Alert className="mb-4">
-              <AlertTitle>Adicionar mais fotos</AlertTitle>
+              <AlertTitle>Add more photos</AlertTitle>
               <AlertDescription>
-                Podes adicionar mais {MAX_PHOTOS - photos.length} foto(s).
+                You can add {MAX_PHOTOS - photos.length} more photo(s).
               </AlertDescription>
             </Alert>
           )}
@@ -92,12 +92,12 @@ export default function EditProfilePage() {
                 className="aspect-[3/4] border-2 border-dashed border-muted-foreground rounded-md flex flex-col items-center justify-center text-muted-foreground hover:bg-muted/50 transition-colors"
               >
                 <Plus className="w-8 h-8" />
-                <span className='text-sm font-medium'>Adicionar Foto</span>
+                <span className='text-sm font-medium'>Add Photo</span>
               </button>
             )}
           </div>
            <p className="text-xs text-muted-foreground mt-4">
-            Dica: Arraste as fotos para as reordenar.
+            Tip: Drag and drop photos to reorder them.
           </p>
         </CardContent>
       </Card>

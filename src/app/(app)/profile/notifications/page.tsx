@@ -28,7 +28,7 @@ export default function NotificationsPage() {
       // Logic to unsubscribe from push notifications
       console.log('Disabling push notifications');
       setIsPushEnabled(false);
-      toast({ title: 'Notificações push desativadas.' });
+      toast({ title: 'Push notifications disabled.' });
     } else {
       const permission = await Notification.requestPermission();
       if (permission === 'granted') {
@@ -36,13 +36,13 @@ export default function NotificationsPage() {
           console.log('Service Worker ready, subscribing for push...');
           // Here you would typically get the subscription object and send it to your server
           setIsPushEnabled(true);
-          toast({ title: 'Notificações push ativadas!' });
+          toast({ title: 'Push notifications enabled!' });
         });
       } else {
         toast({
           variant: 'destructive',
-          title: 'Permissão de notificação negada.',
-          description: 'Por favor, ative as notificações nas configurações do seu navegador.',
+          title: 'Notification permission denied.',
+          description: 'Please enable notifications in your browser settings.',
         });
       }
     }
@@ -56,19 +56,19 @@ export default function NotificationsPage() {
             <ArrowLeft className="w-6 h-6" />
           </Link>
         </Button>
-        <h1 className="text-2xl font-bold">Notificações</h1>
+        <h1 className="text-2xl font-bold">Notifications</h1>
       </div>
       
       <Card>
         <CardHeader>
-          <CardTitle>Notificações Push</CardTitle>
-          <CardDescription>Receba alertas diretamente no seu dispositivo.</CardDescription>
+          <CardTitle>Push Notifications</CardTitle>
+          <CardDescription>Get alerts directly on your device.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="flex items-center justify-between p-4 rounded-lg bg-secondary">
             <Label htmlFor="push-notifications" className="font-semibold flex items-center gap-2">
                 <Bell className="w-5 h-5"/>
-                Ativar Notificações Push
+                Enable Push Notifications
             </Label>
             <Switch
               id="push-notifications"
@@ -79,9 +79,9 @@ export default function NotificationsPage() {
 
           {isPushEnabled && (
             <div className="space-y-4 pt-4 border-t">
-                 <h4 className="font-semibold text-lg">Gerir Notificações</h4>
+                 <h4 className="font-semibold text-lg">Manage Notifications</h4>
               <div className="flex items-center justify-between">
-                <Label htmlFor="new-matches">Novos Matches</Label>
+                <Label htmlFor="new-matches">New Matches</Label>
                 <Switch
                   id="new-matches"
                   checked={newMatches}
@@ -89,7 +89,7 @@ export default function NotificationsPage() {
                 />
               </div>
               <div className="flex items-center justify-between">
-                <Label htmlFor="new-messages">Novas Mensagens</Label>
+                <Label htmlFor="new-messages">New Messages</Label>
                 <Switch
                   id="new-messages"
                   checked={newMessages}

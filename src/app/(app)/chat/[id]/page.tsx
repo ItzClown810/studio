@@ -32,8 +32,8 @@ export default function ChatPage({ params }: { params: { id: string } }) {
       console.error('Error fetching icebreaker:', error);
       toast({
         variant: 'destructive',
-        title: 'Erro ao gerar quebra-gelo',
-        description: 'Não foi possível obter uma sugestão. Tente novamente.',
+        title: 'Error generating icebreaker',
+        description: 'Could not get a suggestion. Please try again.',
       });
     } finally {
       setLoadingIcebreaker(false);

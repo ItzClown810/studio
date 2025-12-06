@@ -30,25 +30,25 @@ import Logo from '@/components/Logo';
 
 const formSchema = z.object({
     name: z.string().min(2, {
-        message: 'O nome deve ter pelo menos 2 caracteres.',
+        message: 'Name must be at least 2 characters.',
     }),
     email: z.string().email({
-        message: 'Por favor, insira um email válido.',
+        message: 'Please enter a valid email.',
     }),
     password: z.string().min(8, {
-        message: 'A palavra-passe deve ter pelo menos 8 caracteres.',
+        message: 'Password must be at least 8 characters.',
     }),
     dob: z.date().refine((date) => {
         const today = new Date();
         const eighteenYearsAgo = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
         return date <= eighteenYearsAgo;
-    }, { message: 'Tem de ter pelo menos 18 anos.' }),
-    playlistUrl: z.string().url({ message: "Por favor, insira um URL válido." }).refine(
+    }, { message: 'You must be at least 18 years old.' }),
+    playlistUrl: z.string().url({ message: "Please enter a valid URL." }).refine(
         (url) => url.includes('spotify.com') || url.includes('music.youtube.com'),
-        "O URL deve ser do Spotify ou YouTube Music."
+        "URL must be from Spotify or YouTube Music."
     ),
     favoriteSong: z.string().min(2, {
-        message: "Por favor, insira a sua música favorita."
+        message: "Please enter your favorite song."
     }),
 });
 
@@ -67,8 +67,8 @@ export default function SignupPage() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-        title: "Conta criada com sucesso!",
-        description: "Bem-vindo ao Ritmaz! A sua conta foi criada.",
+        title: "Account created successfully!",
+        description: "Welcome to Ritmaz! Your account has been created.",
     });
   }
 
@@ -78,9 +78,9 @@ export default function SignupPage() {
             <Link href="/" className='inline-block'>
               <Logo />
             </Link>
-            <h1 className="text-3xl font-bold tracking-tight mt-4">Criar a sua conta</h1>
+            <h1 className="text-3xl font-bold tracking-tight mt-4">Create your account</h1>
             <p className="text-muted-foreground mt-2 max-w-sm mx-auto">
-                Junte-se à comunidade e encontre o seu par perfeito musical.
+                Join the community and find your musical match.
             </p>
         </div>
       <Form {...form}>
@@ -90,9 +90,9 @@ export default function SignupPage() {
                 name="name"
                 render={({ field }) => (
                 <FormItem>
-                    <FormLabel>Nome</FormLabel>
+                    <FormLabel>Name</FormLabel>
                     <FormControl>
-                    <Input placeholder="O seu nome" {...field} />
+                    <Input placeholder="Your Name" {...field} />
                     </FormControl>
                     <FormMessage />
                 </FormItem>
@@ -105,7 +105,7 @@ export default function SignupPage() {
                 <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                    <Input type="email" placeholder="email@exemplo.com" {...field} />
+                    <Input type="email" placeholder="email@example.com" {...field} />
                     </FormControl>
                     <FormMessage />
                 </FormItem>
@@ -116,7 +116,7 @@ export default function SignupPage() {
                 name="password"
                 render={({ field }) => (
                 <FormItem>
-                    <FormLabel>Palavra-passe</FormLabel>
+                    <FormLabel>Password</FormLabel>
                     <FormControl>
                     <Input type="password" placeholder="********" {...field} />
                     </FormControl>
@@ -129,7 +129,7 @@ export default function SignupPage() {
                 name="dob"
                 render={({ field }) => (
                 <FormItem className="flex flex-col">
-                    <FormLabel>Data de Nascimento</FormLabel>
+                    <FormLabel>Date of Birth</FormLabel>
                     <Popover>
                         <PopoverTrigger asChild>
                             <FormControl>
@@ -141,9 +141,9 @@ export default function SignupPage() {
                                 )}
                             >
                                 {field.value ? (
-                                format(field.value, "dd/MM/yyyy")
+                                format(field.value, "PPP")
                                 ) : (
-                                <span>Escolha uma data</span>
+                                <span>Pick a date</span>
                                 )}
                                 <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                             </Button>
@@ -173,12 +173,12 @@ export default function SignupPage() {
                 name="playlistUrl"
                 render={({ field }) => (
                 <FormItem>
-                    <FormLabel>Link da sua Playlist</FormLabel>
+                    <FormLabel>Your Playlist Link</FormLabel>
                     <FormControl>
                     <Input placeholder="https://open.spotify.com/playlist/..." {...field} />
                     </FormControl>
                     <FormDescription>
-                        Cole o link da sua playlist favorita do Spotify ou YouTube Music.
+                        Paste the link to your favorite Spotify or YouTube Music playlist.
                     </FormDescription>
                     <FormMessage />
                 </FormItem>
@@ -189,22 +189,22 @@ export default function SignupPage() {
                 name="favoriteSong"
                 render={({ field }) => (
                 <FormItem>
-                    <FormLabel>A sua música favorita da playlist</FormLabel>
+                    <FormLabel>Your Favorite Song from the Playlist</FormLabel>
                     <FormControl>
-                    <Input placeholder="Artista - Nome da Música" {...field} />
+                    <Input placeholder="Artist - Song Name" {...field} />
                     </FormControl>
                      <FormDescription>
-                        Esta música será o seu hino no perfil.
+                        This will be your profile's anthem.
                     </FormDescription>
                     <FormMessage />
                 </FormItem>
                 )}
             />
-            <Button type="submit" size="lg" className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white">Criar Conta</Button>
+            <Button type="submit" size="lg" className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white">Create Account</Button>
             <div className="text-center text-sm text-muted-foreground">
-                Já tem uma conta?{' '}
+                Already have an account?{' '}
                 <Link href="/discover" className="underline hover:text-primary">
-                    Faça Login
+                    Log In
                 </Link>
             </div>
         </form>

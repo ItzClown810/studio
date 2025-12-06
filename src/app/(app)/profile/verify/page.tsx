@@ -31,8 +31,8 @@ export default function VerifyProfilePage() {
         setHasCameraPermission(false);
         toast({
           variant: 'destructive',
-          title: 'Dispositivo não suportado',
-          description: 'O seu navegador não suporta o acesso à câmara.',
+          title: 'Device not supported',
+          description: 'Your browser does not support camera access.',
         });
         return;
       }
@@ -48,8 +48,8 @@ export default function VerifyProfilePage() {
         setHasCameraPermission(false);
         toast({
           variant: 'destructive',
-          title: 'Acesso à câmara negado',
-          description: 'Por favor, ative as permissões da câmara nas configurações do seu navegador.',
+          title: 'Camera access denied',
+          description: 'Please enable camera permissions in your browser settings.',
         });
       }
     };
@@ -68,8 +68,8 @@ export default function VerifyProfilePage() {
     // In a real app, you would capture a frame from the video
     // and send it to a backend service for AI verification.
     toast({
-      title: 'Verificação enviada!',
-      description: 'Estamos a analisar a sua foto. Receberá uma notificação em breve.',
+      title: 'Verification submitted!',
+      description: 'We are reviewing your photo. You will receive a notification shortly.',
     });
   };
 
@@ -81,17 +81,17 @@ export default function VerifyProfilePage() {
             <ArrowLeft className="w-6 h-6" />
           </Link>
         </Button>
-        <h1 className="text-2xl font-bold">Verificação de Perfil</h1>
+        <h1 className="text-2xl font-bold">Profile Verification</h1>
       </div>
 
       <Card>
         <CardHeader>
             <CardTitle className="flex items-center gap-2">
                 <ShieldCheck className="w-6 h-6 text-blue-500" />
-                Prove que é real
+                Prove You're Real
             </CardTitle>
           <CardDescription>
-            Tire uma selfie a imitar o emoji abaixo. Isto ajuda-nos a manter a comunidade segura e a dar-lhe um selo de verificação.
+            Take a selfie mimicking the emoji below. This helps us keep the community safe and get you a verified badge.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -104,7 +104,7 @@ export default function VerifyProfilePage() {
             </div>
             <Button variant="outline" size="sm" onClick={getRandomPose}>
                 <RefreshCw className="w-4 h-4 mr-2"/>
-                Outra Pose
+                Another Pose
             </Button>
           </div>
 
@@ -114,22 +114,22 @@ export default function VerifyProfilePage() {
               <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
                 <Camera className="w-12 h-12 text-muted-foreground mb-4" />
                 <Alert variant="destructive">
-                  <AlertTitle>Acesso à Câmara Necessário</AlertTitle>
+                  <AlertTitle>Camera Access Required</AlertTitle>
                   <AlertDescription>
-                    Por favor, permita o acesso à câmara para utilizar esta funcionalidade.
+                    Please allow camera access to use this feature.
                   </AlertDescription>
                 </Alert>
               </div>
             )}
              {hasCameraPermission === null && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
-                    <p>A pedir permissão da câmara...</p>
+                    <p>Requesting camera permission...</p>
                 </div>
             )}
           </div>
           
           <Button onClick={handleVerify} disabled={!hasCameraPermission} size="lg" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-            Verificar Agora
+            Verify Now
           </Button>
         </CardContent>
       </Card>

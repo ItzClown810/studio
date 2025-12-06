@@ -30,12 +30,12 @@ export default function ProfilePage() {
             <div className="flex justify-center gap-2">
                 <Button asChild>
                     <Link href="/profile/edit">
-                    <Edit className="mr-2 h-4 w-4" /> Editar Perfil
+                    <Edit className="mr-2 h-4 w-4" /> Edit Profile
                     </Link>
                 </Button>
                  <Button asChild variant="outline">
                     <Link href="/profile/settings">
-                        <Settings className="mr-2 h-4 w-4" /> Definições
+                        <Settings className="mr-2 h-4 w-4" /> Settings
                     </Link>
                 </Button>
             </div>
@@ -68,13 +68,13 @@ export default function ProfilePage() {
                 <Button asChild variant="ghost" className="w-full justify-start text-muted-foreground">
                     <Link href="/profile/verify">
                         <ShieldCheck className="mr-2 h-4 w-4" />
-                        Verificação
+                        Verification
                     </Link>
                 </Button>
                 <Button asChild variant="ghost" className="w-full justify-start text-muted-foreground">
                     <Link href="/profile/notifications">
                         <Bell className="mr-2 h-4 w-4" />
-                        Notificações
+                        Notifications
                     </Link>
                 </Button>
            </div>

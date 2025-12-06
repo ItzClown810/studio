@@ -8,11 +8,11 @@ import Logo from './Logo';
 import { Button } from './ui/button';
 
 const navItems = [
-  { href: '/discover', label: 'Descobrir', icon: Flame },
-  { href: '/matches', label: 'Explorar', icon: Compass },
-  { href: '/messages', label: 'Mensagens', icon: MessageSquare },
+  { href: '/discover', label: 'Discover', icon: Flame },
+  { href: '/matches', label: 'Explore', icon: Compass },
+  { href: '/messages', label: 'Messages', icon: MessageSquare },
   { href: '/premium', label: 'Premium', icon: Crown, premium: true },
-  { href: '/profile', label: 'Perfil', icon: User },
+  { href: '/profile', label: 'Profile', icon: User },
 ];
 
 export default function SideNav() {

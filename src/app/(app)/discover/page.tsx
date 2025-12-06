@@ -70,13 +70,13 @@ export function ProfileDetailView({ user, onClose }: { user: UserWithCompatibili
                         <Button asChild className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
                             <Link href={`/chat/${user.id}`}>
                                 <MessageSquare className="w-4 h-4 mr-2" />
-                                Conversa
+                                Chat
                             </Link>
                         </Button>
                     </div>
                     <p className="text-slate-200">{user.bio}</p>
                     <div>
-                        <h3 className="font-semibold text-lg mb-3">Interesses</h3>
+                        <h3 className="font-semibold text-lg mb-3">Interests</h3>
                         <div className="flex flex-wrap gap-2">
                             {user.interests.map(interest => (
                                 <Badge key={interest} variant="secondary" className="bg-white/20 text-white backdrop-blur-sm border-0">{interest}</Badge>
@@ -172,8 +172,8 @@ export default function DiscoverPage() {
   
   const handlePlayPreview = () => {
     toast({
-      title: "Funcionalidade em breve!",
-      description: "A pré-visualização de 30 segundos estará disponível em breve.",
+      title: "Feature coming soon!",
+      description: "The 30-second song preview will be available shortly.",
     });
   };
 
@@ -280,18 +280,18 @@ export default function DiscoverPage() {
             <div className="flex justify-center">
                 <Sparkles className="w-12 h-12 text-yellow-400" />
             </div>
-            <AlertDialogTitle className="text-center">Limite de Likes Atingido</AlertDialogTitle>
+            <AlertDialogTitle className="text-center">Like Limit Reached</AlertDialogTitle>
             <AlertDialogDescription className="text-center">
-                Atingiu o seu limite diário de likes. Faça o upgrade para o Ritmaz Premium para ter likes ilimitados!
+                You've hit your daily like limit. Upgrade to Ritmaz Premium for unlimited likes!
             </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className='flex-col gap-2'>
             <AlertDialogAction asChild>
                 <Link href="/premium" className={cn(buttonVariants({ size: 'lg' }), 'w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white')}>
-                    Fazer Upgrade Agora
+                    Upgrade Now
                 </Link>
             </AlertDialogAction>
-            <AlertDialogCancel>Talvez Mais Tarde</AlertDialogCancel>
+            <AlertDialogCancel>Maybe Later</AlertDialogCancel>
             </AlertDialogFooter>
         </AlertDialogContent>
     </AlertDialog>
@@ -302,13 +302,13 @@ export default function DiscoverPage() {
             <div className="flex justify-center">
                 <Tv className="w-12 h-12 text-muted-foreground" />
             </div>
-            <AlertDialogTitle className="text-center">Publicidade</AlertDialogTitle>
+            <AlertDialogTitle className="text-center">Advertisement</AlertDialogTitle>
             <AlertDialogDescription className="text-center">
-                Obrigado por usar a versão gratuita. A aplicação continuará após este anúncio.
+                Thanks for using the free version. The application will continue after this ad.
             </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-            <AlertDialogAction onClick={() => setShowAdModal(false)}>Fechar Anúncio</AlertDialogAction>
+            <AlertDialogAction onClick={() => setShowAdModal(false)}>Close Ad</AlertDialogAction>
             </AlertDialogFooter>
         </AlertDialogContent>
     </AlertDialog>
@@ -398,12 +398,12 @@ export default function DiscoverPage() {
                         <Music className="w-16 h-16 text-pink-500" />
                     </div>
                     <div className='space-y-2'>
-                        <h3 className="text-2xl font-semibold text-foreground">Sem mais perfis por agora</h3>
-                        <p className="max-w-xs">Tenta ajustar os teus filtros ou volta mais tarde!</p>
+                        <h3 className="text-2xl font-semibold text-foreground">No more profiles for now</h3>
+                        <p className="max-w-xs">Try adjusting your filters or check back later!</p>
                     </div>
                     <Button onClick={reloadUsers} size="lg" className="rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold">
                         <RefreshCw className="mr-2 h-4 w-4" />
-                        Procurar novamente
+                        Search Again
                     </Button>
                 </div>
             )}
