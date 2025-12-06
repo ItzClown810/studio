@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/discover', label: 'Descobrir', icon: Flame },
-  { href: '/matches', label: 'Matches', icon: MessageCircle },
+  { href: '/matches', label: 'Explorar', icon: MessageCircle },
   { href: '/premium', label: 'Premium', icon: Crown, premium: true },
   { href: '/profile', label: 'Perfil', icon: User },
 ];
@@ -19,7 +19,7 @@ export default function BottomNav() {
     <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border/80 shadow-t-lg z-50 md:hidden">
       <div className="flex justify-around items-center h-16">
         {navItems.map((item) => {
-          const isActive = pathname === item.href;
+          const isActive = pathname.startsWith(item.href);
           const Icon = item.icon;
           return (
             <Link href={item.href} key={item.label}>

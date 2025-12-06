@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Lock, Sparkles, Send, Music, Heart, Plus } from 'lucide-react';
+import { Lock, Sparkles, Send, Music, Heart, Plus, Users } from 'lucide-react';
 import { matches, chats, users as allUsers, moments as initialMoments, Moment } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -59,72 +59,17 @@ export default function MatchesPage() {
 
   return (
     <div className="container mx-auto px-0 md:px-4 py-8">
-      <div className="mb-8 px-4 md:px-0">
-        <h2 className="text-2xl font-bold mb-4 flex items-center">
-          <span className="relative flex h-3 w-3 mr-3">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-          </span>
-          Online Agora
-        </h2>
-        {onlineUsers.length > 0 ? (
-          <Carousel
-            opts={{
-              align: 'start',
-              loop: onlineUsers.length > 3,
-            }}
-            className="w-full"
-          >
-            <CarouselContent>
-              {onlineUsers.map((user) => (
-                <CarouselItem key={user.id} className="basis-1/3 md:basis-1/4 lg:basis-1/5">
-                  <Card className="overflow-hidden">
-                    <CardContent className="p-0 flex flex-col items-center text-center">
-                      <div className="relative w-full aspect-[3/4]">
-                         <Image
-                          src={user.images[0]}
-                          alt={user.name}
-                          fill
-                          className="object-cover"
-                          data-ai-hint={user.imageHints[0]}
-                        />
-                      </div>
-                      <div className='p-3 w-full'>
-                          <p className="font-semibold truncate">{user.name}</p>
-                          <Button
-                              size="sm"
-                              className="w-full mt-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white"
-                              onClick={() => handleChatRequest(user.name)}
-                          >
-                              <Send className="w-4 h-4 mr-2" />
-                              Conversar
-                          </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="ml-12 hidden sm:flex" />
-            <CarouselNext className="mr-12 hidden sm:flex" />
-          </Carousel>
-        ) : (
-            <div className="text-center text-foreground/80 flex flex-col items-center gap-6 py-8">
-                <div className="w-24 h-24 bg-pink-100 dark:bg-pink-500/10 rounded-full flex items-center justify-center">
-                    <Music className="w-12 h-12 text-pink-500" />
-                </div>
-                <div className='space-y-1'>
-                    <h3 className="text-xl font-semibold text-foreground">Ninguém online por perto</h3>
-                    <p className="max-w-xs text-sm">Tente ajustar os seus filtros para ver mais pessoas.</p>
-                </div>
-            </div>
-        )}
-      </div>
-
-      <h1 className="text-3xl font-bold mb-6 px-4 md:px-0">Matches</h1>
-      <Tabs defaultValue="messages" className="w-full">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="moments">Moments</TabsTrigger>
+       <h1 className="text-3xl font-bold mb-6 px-4 md:px-0">Explorar</h1>
+      <Tabs defaultValue="online" className="w-full">
+        <TabsList className="grid w-full grid-cols-5">
+            <TabsTrigger value="online">
+                <span className="relative flex h-2 w-2 mr-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                </span>
+                Online
+            </TabsTrigger>
+          <TabsTrigger value="moments">Momentos</TabsTrigger>
           <TabsTrigger value="messages">Mensagens</TabsTrigger>
           <TabsTrigger value="matches">Matches</TabsTrigger>
           <TabsTrigger value="likes">
@@ -132,6 +77,61 @@ export default function MatchesPage() {
             Likes
           </TabsTrigger>
         </TabsList>
+
+        <TabsContent value="online" className="mt-6 px-4 md:px-0">
+            {onlineUsers.length > 0 ? (
+            <Carousel
+                opts={{
+                align: 'start',
+                loop: onlineUsers.length > 3,
+                }}
+                className="w-full"
+            >
+                <CarouselContent>
+                {onlineUsers.map((user) => (
+                    <CarouselItem key={user.id} className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5">
+                    <Card className="overflow-hidden">
+                        <CardContent className="p-0 flex flex-col items-center text-center">
+                        <div className="relative w-full aspect-[3/4]">
+                            <Image
+                            src={user.images[0]}
+                            alt={user.name}
+                            fill
+                            className="object-cover"
+                            data-ai-hint={user.imageHints[0]}
+                            />
+                        </div>
+                        <div className='p-3 w-full'>
+                            <p className="font-semibold truncate">{user.name}</p>
+                            <Button
+                                size="sm"
+                                className="w-full mt-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white"
+                                onClick={() => handleChatRequest(user.name)}
+                            >
+                                <Send className="w-4 h-4 mr-2" />
+                                Conversar
+                            </Button>
+                        </div>
+                        </CardContent>
+                    </Card>
+                    </CarouselItem>
+                ))}
+                </CarouselContent>
+                <CarouselPrevious className="ml-12 hidden sm:flex" />
+                <CarouselNext className="mr-12 hidden sm:flex" />
+            </Carousel>
+            ) : (
+                <div className="text-center text-foreground/80 flex flex-col items-center gap-6 py-8">
+                    <div className="w-24 h-24 bg-pink-100 dark:bg-pink-500/10 rounded-full flex items-center justify-center">
+                        <Users className="w-12 h-12 text-pink-500" />
+                    </div>
+                    <div className='space-y-1'>
+                        <h3 className="text-xl font-semibold text-foreground">Ninguém online por perto</h3>
+                        <p className="max-w-xs text-sm">Tente ajustar os seus filtros para ver mais pessoas.</p>
+                    </div>
+                </div>
+            )}
+        </TabsContent>
         
         <TabsContent value="moments" className="mt-6 px-2 md:px-0">
           <div className="space-y-6 max-w-lg mx-auto">
