@@ -250,6 +250,12 @@ export const zh = {
         description: '您已解锁所有高级功能。尽情享受吧！',
       },
     },
+    boost: {
+        toast: {
+            title: "加速已激活！",
+            description: "在接下来的30分钟内，您的个人资料将向更多人展示。",
+        }
+    },
     cta: '升级'
   },
   profile: {
@@ -547,3 +553,5 @@ export const zh = {
     contact: '如果您对这些条款有任何疑问，请通过support@ritmaz.app与我们联系。',
   }
 };
+
+    

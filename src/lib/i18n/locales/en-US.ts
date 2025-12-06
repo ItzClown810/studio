@@ -250,6 +250,12 @@ export const enUS = {
         description: 'You\'ve unlocked all premium features. Enjoy!',
       },
     },
+    boost: {
+        toast: {
+            title: "Boost Activated!",
+            description: "Your profile will be shown to more people for the next 30 minutes.",
+        }
+    },
     cta: 'Upgrade'
   },
   profile: {
@@ -547,3 +553,5 @@ export const enUS = {
     contact: 'If you have any questions about these Terms, please contact us at support@ritmaz.app.',
   }
 };
+
+    

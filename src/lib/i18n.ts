@@ -23,3 +23,5 @@ export const translations: Record<Locale, Translation> = {
   'zh': zh,
   'ru': ru,
 };
+
+    

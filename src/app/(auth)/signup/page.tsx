@@ -37,6 +37,7 @@ import { TranslationProvider, useTranslation } from '@/lib/i18n/context';
 import { Locale } from '@/lib/i18n';
 import { Label } from '@/components/ui/label';
 import { useRouter } from 'next/navigation';
+import { countries } from '@/lib/countries';
 
 // Simulating a database of existing phone numbers
 const existingPhoneNumbers = ["+351912345678", "+15551234567"];
@@ -51,8 +52,11 @@ const formSchema = z.object({
     password: z.string().min(8, {
         message: 'Password must be at least 8 characters.',
     }),
-    phoneNumber: z.string().min(9, {
-        message: 'Phone number must be at least 9 digits.',
+    countryCode: z.string({
+        required_error: 'Please select a country code.'
+    }),
+    phoneNumber: z.string().min(5, {
+        message: 'Phone number seems too short.',
     }),
     dob: z.string().refine((date) => {
         const today = new Date();
@@ -119,6 +123,7 @@ function SignupPageContent() {
       name: '',
       email: '',
       password: '',
+      countryCode: '+351',
       phoneNumber: '',
       dob: '',
       gender: "",
@@ -131,8 +136,9 @@ function SignupPageContent() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
+    const fullPhoneNumber = `${values.countryCode}${values.phoneNumber}`;
     // Simulate checking if phone number exists
-    if (existingPhoneNumbers.includes(values.phoneNumber)) {
+    if (existingPhoneNumbers.includes(fullPhoneNumber)) {
         form.setError("phoneNumber", {
             type: "manual",
             message: t.signup.form.phone.inUse,
@@ -228,19 +234,41 @@ function SignupPageContent() {
                             </FormItem>
                             )}
                         />
-                        <FormField
-                            control={form.control}
-                            name="phoneNumber"
-                            render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>{t.signup.form.phone.label}</FormLabel>
-                                <FormControl>
-                                <Input type="tel" placeholder={t.signup.form.phone.placeholder} {...field} />
-                                </FormControl>
-                                <FormMessage />
-                            </FormItem>
-                            )}
-                        />
+                         <FormItem>
+                            <FormLabel>{t.signup.form.phone.label}</FormLabel>
+                            <div className="flex gap-2">
+                                <FormField
+                                    control={form.control}
+                                    name="countryCode"
+                                    render={({ field }) => (
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                        <FormControl>
+                                            <SelectTrigger className='w-1/3'>
+                                                <SelectValue placeholder="Code" />
+                                            </SelectTrigger>
+                                        </FormControl>
+                                        <SelectContent>
+                                            {countries.map(country => (
+                                                <SelectItem key={country.code} value={country.dial_code}>
+                                                    {country.code} ({country.dial_code})
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name="phoneNumber"
+                                    render={({ field }) => (
+                                    <FormControl>
+                                        <Input type="tel" placeholder={t.signup.form.phone.placeholder} {...field} />
+                                    </FormControl>
+                                    )}
+                                />
+                            </div>
+                            <FormMessage />
+                        </FormItem>
                         <FormField
                             control={form.control}
                             name="dob"
@@ -447,3 +475,5 @@ export default function SignupPage() {
         </TranslationProvider>
     )
 }
+
+    

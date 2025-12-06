@@ -250,6 +250,12 @@ export const fr = {
         description: 'Vous avez débloqué toutes les fonctionnalités premium. Profitez-en !',
       },
     },
+    boost: {
+        toast: {
+            title: "Boost activé !",
+            description: "Votre profil sera montré à plus de personnes pendant les 30 prochaines minutes.",
+        }
+    },
     cta: 'Mettre à niveau'
   },
   profile: {
@@ -547,3 +553,5 @@ export const fr = {
     contact: 'Si vous avez des questions concernant ces Conditions, veuillez nous contacter à support@ritmaz.app.',
   }
 };
+
+    

@@ -250,6 +250,12 @@ export const ptPT = {
         description: 'Você desbloqueou todas as funcionalidades premium. Aproveite!',
       },
     },
+    boost: {
+        toast: {
+            title: "Boost Ativado!",
+            description: "O seu perfil será mostrado a mais pessoas durante os próximos 30 minutos.",
+        }
+    },
     cta: 'Upgrade'
   },
   profile: {
@@ -547,3 +553,5 @@ export const ptPT = {
     contact: 'Se tiver alguma questão sobre estes Termos, por favor contacte-nos em support@ritmaz.app.',
   }
 };
+
+    
