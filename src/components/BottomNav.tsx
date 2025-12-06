@@ -2,12 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Flame, MessageCircle, Crown, User } from 'lucide-react';
+import { Flame, Compass, Crown, User, MessagesSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/discover', label: 'Descobrir', icon: Flame },
-  { href: '/matches', label: 'Explorar', icon: MessageCircle },
+  { href: '/matches', label: 'Explorar', icon: Compass },
   { href: '/premium', label: 'Premium', icon: Crown, premium: true },
   { href: '/profile', label: 'Perfil', icon: User },
 ];
@@ -29,13 +29,11 @@ export default function BottomNav() {
                    isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
-                {isActive && item.href === '/discover' ? (
-                   <div className="bg-gradient-to-r from-purple-600 to-pink-600 p-2 rounded-lg">
-                     <Icon className="h-6 w-6 text-white" fill="white" />
-                   </div>
-                ) : (
-                  <Icon className={cn("h-6 w-6", item.premium && 'text-yellow-400')} />
-                )}
+                <Icon className={cn(
+                    "h-6 w-6", 
+                    isActive && item.href === '/discover' && 'fill-current',
+                    item.premium && 'text-yellow-400'
+                )} />
                 <span className={cn("text-xs font-medium", isActive ? "text-primary" : "text-muted-foreground")}>{item.label}</span>
               </div>
             </Link>
