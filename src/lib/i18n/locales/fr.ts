@@ -25,11 +25,35 @@ export const fr = {
       },
       gender: {
         label: 'Genre',
-        placeholder: 'Sélectionnez un genre'
+        placeholder: 'Sélectionnez un genre',
+        options: {
+          man: 'Homme',
+          woman: 'Femme',
+          nonBinary: 'Non-binaire',
+        }
       },
       orientation: {
         label: 'Orientation sexuelle',
-        placeholder: 'Sélectionnez une orientation'
+        placeholder: 'Sélectionnez une orientation',
+        options: {
+            straight: 'Hétérosexuel(le)',
+            gay: 'Gay',
+            lesbian: 'Lesbienne',
+            bisexual: 'Bisexuel(le)',
+            asexual: 'Asexuel(le)',
+            pansexual: 'Pansexuel(le)',
+            preferNotToSay: 'Je préfère ne pas le dire',
+        }
+      },
+       relationship: {
+        label: 'Je cherche',
+        description: 'Sélectionnez jusqu\'à deux options.',
+        options: {
+            longTerm: 'Relation à long terme',
+            shortTerm: 'Relation à court terme',
+            friendship: 'Amitié',
+            casual: 'Quelque chose de décontracté',
+        }
       },
       playlist: {
         label: 'Playlist préférée',
@@ -98,6 +122,7 @@ export const fr = {
         chatButton: 'Discuter',
         interestsTitle: 'Intérêts',
         playlistsTitle: 'Playlists publiques',
+        lookingFor: 'Je cherche'
     }
   },
   explore: {
@@ -302,11 +327,35 @@ export const fr = {
     },
     gender: {
         label: 'Je cherche',
-        placeholder: 'Tous'
+        placeholder: 'Tous',
+        options: {
+            all: 'Tous',
+            woman: 'Femme',
+            man: 'Homme',
+            nonBinary: 'Non-binaire',
+        }
     },
     orientation: {
         label: 'Orientation',
-        placeholder: 'Toutes'
+        placeholder: 'Toutes',
+        options: {
+            all: 'Toutes',
+            straight: 'Hétérosexuel(le)',
+            gay: 'Gay',
+            lesbian: 'Lesbienne',
+            bisexual: 'Bisexuel(le)',
+            asexual: 'Asexuel(le)',
+            pansexual: 'Pansexuel(le)',
+        }
+    },
+    relationship: {
+        label: 'Je cherche',
+        options: {
+            longTerm: 'Relation à long terme',
+            shortTerm: 'Relation à court terme',
+            friendship: 'Amitié',
+            casual: 'Quelque chose de décontracté',
+        }
     },
     applyButton: 'Appliquer les filtres',
   },

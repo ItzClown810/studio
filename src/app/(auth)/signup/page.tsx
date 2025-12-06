@@ -22,7 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Input } from '@/components/ui/input';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Calendar } from '@/components/ui/calendar';
 import {
   Popover,
@@ -35,6 +35,14 @@ import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import Logo from '@/components/Logo';
 import { useTranslation } from '@/lib/i18n/context';
+
+const relationshipGoals = [
+  { id: 'long-term', label: 'Long-term relationship' },
+  { id: 'short-term', label: 'Short-term relationship' },
+  { id: 'friendship', label: 'Friendship' },
+  { id: 'casual', label: 'Something casual' },
+] as const;
+
 
 const formSchema = z.object({
     name: z.string().min(2, {
@@ -57,6 +65,11 @@ const formSchema = z.object({
     orientation: z.string({
         required_error: "Please select a sexual orientation."
     }),
+     relationshipGoals: z.array(z.string()).refine((value) => value.some((item) => item), {
+        message: "You have to select at least one item.",
+    }).refine((value) => value.length <= 2, {
+        message: "You can select up to two items.",
+    }),
     playlistUrl: z.string().url({ message: "Please enter a valid URL." }).refine(
         (url) => url.includes('spotify.com') || url.includes('music.youtube.com'),
         "URL must be from Spotify or YouTube Music."
@@ -70,12 +83,20 @@ export default function SignupPage() {
     const { toast } = useToast();
     const { t } = useTranslation();
 
+     const translatedRelationshipGoals = [
+        { id: 'long-term', label: t.signup.form.relationship.options.longTerm },
+        { id: 'short-term', label: t.signup.form.relationship.options.shortTerm },
+        { id: 'friendship', label: t.signup.form.relationship.options.friendship },
+        { id: 'casual', label: t.signup.form.relationship.options.casual },
+    ] as const;
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
       email: '',
       password: '',
+      relationshipGoals: [],
     },
   });
 
@@ -196,9 +217,9 @@ export default function SignupPage() {
                         </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                            <SelectItem value="man">Man</SelectItem>
-                            <SelectItem value="woman">Woman</SelectItem>
-                            <SelectItem value="non-binary">Non-binary</SelectItem>
+                            <SelectItem value="man">{t.signup.form.gender.options.man}</SelectItem>
+                            <SelectItem value="woman">{t.signup.form.gender.options.woman}</SelectItem>
+                            <SelectItem value="non-binary">{t.signup.form.gender.options.nonBinary}</SelectItem>
                         </SelectContent>
                     </Select>
                     <FormMessage />
@@ -218,15 +239,65 @@ export default function SignupPage() {
                         </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                            <SelectItem value="straight">Straight</SelectItem>
-                            <SelectItem value="gay">Gay</SelectItem>
-                            <SelectItem value="lesbian">Lesbian</SelectItem>
-                            <SelectItem value="bisexual">Bisexual</SelectItem>
-                            <SelectItem value="asexual">Asexual</SelectItem>
-                            <SelectItem value="pansexual">Pansexual</SelectItem>
-                            <SelectItem value="prefer-not-to-say">Prefer not to say</SelectItem>
+                            <SelectItem value="straight">{t.signup.form.orientation.options.straight}</SelectItem>
+                            <SelectItem value="gay">{t.signup.form.orientation.options.gay}</SelectItem>
+                            <SelectItem value="lesbian">{t.signup.form.orientation.options.lesbian}</SelectItem>
+                            <SelectItem value="bisexual">{t.signup.form.orientation.options.bisexual}</SelectItem>
+                            <SelectItem value="asexual">{t.signup.form.orientation.options.asexual}</SelectItem>
+                            <SelectItem value="pansexual">{t.signup.form.orientation.options.pansexual}</SelectItem>
+                            <SelectItem value="prefer-not-to-say">{t.signup.form.orientation.options.preferNotToSay}</SelectItem>
                         </SelectContent>
                     </Select>
+                    <FormMessage />
+                    </FormItem>
+                )}
+            />
+             <FormField
+                control={form.control}
+                name="relationshipGoals"
+                render={() => (
+                    <FormItem>
+                    <div className="mb-4">
+                        <FormLabel className="text-base">{t.signup.form.relationship.label}</FormLabel>
+                        <FormDescription>
+                        {t.signup.form.relationship.description}
+                        </FormDescription>
+                    </div>
+                    <div className='space-y-2'>
+                    {translatedRelationshipGoals.map((item) => (
+                        <FormField
+                        key={item.id}
+                        control={form.control}
+                        name="relationshipGoals"
+                        render={({ field }) => {
+                            return (
+                            <FormItem
+                                key={item.id}
+                                className="flex flex-row items-center space-x-3 space-y-0"
+                            >
+                                <FormControl>
+                                <Checkbox
+                                    checked={field.value?.includes(item.id)}
+                                    onCheckedChange={(checked) => {
+                                    return checked
+                                        ? field.onChange([...field.value, item.id])
+                                        : field.onChange(
+                                            field.value?.filter(
+                                            (value) => value !== item.id
+                                            )
+                                        )
+                                    }}
+                                />
+                                </FormControl>
+                                <FormLabel className="font-normal">
+                                {item.label}
+                                </FormLabel>
+                            </FormItem>
+                            )
+                        }}
+                        />
+                    ))}
+                    </div>
                     <FormMessage />
                     </FormItem>
                 )}

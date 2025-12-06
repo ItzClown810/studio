@@ -5,6 +5,7 @@ import { create } from 'zustand';
 type Unit = 'km' | 'mi';
 type Gender = 'all' | 'woman' | 'man' | 'non-binary';
 type Orientation = 'all' | 'straight' | 'gay' | 'lesbian' | 'bisexual' | 'asexual' | 'pansexual';
+type RelationshipGoal = 'long-term' | 'short-term' | 'friendship' | 'casual';
 
 type FilterState = {
   isOpen: boolean;
@@ -13,6 +14,7 @@ type FilterState = {
   unit: Unit;
   gender: Gender;
   orientation: Orientation;
+  relationshipGoals: RelationshipGoal[];
 };
 
 type FilterActions = {
@@ -23,6 +25,7 @@ type FilterActions = {
   setUnit: (unit: Unit) => void;
   setGender: (gender: Gender) => void;
   setOrientation: (orientation: Orientation) => void;
+  setRelationshipGoals: (goals: RelationshipGoal[]) => void;
 };
 
 export const useFilterStore = create<FilterState & FilterActions>((set) => ({
@@ -32,6 +35,7 @@ export const useFilterStore = create<FilterState & FilterActions>((set) => ({
   unit: 'km',
   gender: 'all',
   orientation: 'all',
+  relationshipGoals: [],
   onOpen: () => set({ isOpen: true }),
   onClose: () => set({ isOpen: false }),
   setDistance: (distance) => set({ distance }),
@@ -39,4 +43,5 @@ export const useFilterStore = create<FilterState & FilterActions>((set) => ({
   setUnit: (unit) => set({ unit }),
   setGender: (gender) => set({ gender }),
   setOrientation: (orientation) => set({ orientation }),
+  setRelationshipGoals: (goals) => set({ relationshipGoals: goals }),
 }));

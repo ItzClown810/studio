@@ -77,6 +77,14 @@ export function ProfileDetailView({ user, onClose }: { user: UserWithCompatibili
                         </Button>
                     </div>
                     <p className="text-slate-200">{user.bio}</p>
+                     <div>
+                        <h3 className="font-semibold text-lg mb-3">{t.discover.profile.lookingFor}</h3>
+                        <div className="flex flex-wrap gap-2">
+                            {user.relationshipGoals.map(goal => (
+                                <Badge key={goal} variant="secondary" className="bg-white/20 text-white backdrop-blur-sm border-0">{t.filters.relationship.options[goal as keyof typeof t.filters.relationship.options]}</Badge>
+                            ))}
+                        </div>
+                    </div>
                     <div>
                         <h3 className="font-semibold text-lg mb-3">{t.discover.profile.interestsTitle}</h3>
                         <div className="flex flex-wrap gap-2">
@@ -117,7 +125,7 @@ export function ProfileDetailView({ user, onClose }: { user: UserWithCompatibili
 export default function DiscoverPage() {
   const [swipeState, setSwipeState] = useState<'left' | 'right' | null>(null);
   const { toast } = useToast();
-  const { distance, ageRange, unit, gender, orientation } = useFilterStore();
+  const { distance, ageRange, unit, gender, orientation, relationshipGoals } = useFilterStore();
   const { isPremium, likes, useLike } = useUserStore();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [detailedViewUser, setDetailedViewUser] = useState<UserWithCompatibility | null>(null);
@@ -146,6 +154,8 @@ export default function DiscoverPage() {
         const isWithinAge = user.age >= ageRange[0] && user.age <= ageRange[1];
         const isMatchingGender = gender === 'all' || user.gender === gender;
         const isMatchingOrientation = orientation === 'all' || user.orientation === orientation;
+        const isMatchingGoals = relationshipGoals.length === 0 || user.relationshipGoals.some(goal => relationshipGoals.includes(goal));
+
 
         let displayDistance: string;
         if (unit === 'km') {
@@ -155,7 +165,7 @@ export default function DiscoverPage() {
             displayDistance = `${Math.round(distanceInMi)} miles ${t.discover.distance.away}`;
         }
 
-        if (isWithinDistance && isWithinAge && isMatchingGender && isMatchingOrientation) {
+        if (isWithinDistance && isWithinAge && isMatchingGender && isMatchingOrientation && isMatchingGoals) {
           return {
             ...user,
             distance: displayDistance,
@@ -166,7 +176,7 @@ export default function DiscoverPage() {
       })
       .filter((user): user is UserType & { compatibility: number } => user !== null)
       .sort((a, b) => b.compatibility - a.compatibility);
-  }, [distance, ageRange, unit, gender, orientation, t]);
+  }, [distance, ageRange, unit, gender, orientation, relationshipGoals, t]);
 
   const [displayedUsers, setDisplayedUsers] = useState<UserWithCompatibility[]>(sortedAndFilteredUsers);
 

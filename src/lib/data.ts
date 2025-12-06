@@ -15,6 +15,7 @@ export type User = {
   distance: string;
   gender: 'woman' | 'man' | 'non-binary';
   orientation: 'straight' | 'gay' | 'lesbian' | 'bisexual' | 'asexual' | 'pansexual';
+  relationshipGoals: ('long-term' | 'short-term' | 'friendship' | 'casual')[];
   favoriteSong: {
     title: string;
     artist: string;
@@ -32,6 +33,7 @@ export const currentUser = {
     playlists: [{ name: 'Focus Flow', url: '#' }, { name: 'Indie Jams', url: '#' }],
     gender: 'man' as const,
     orientation: 'straight' as const,
+    relationshipGoals: ['long-term' as const, 'friendship' as const],
     favoriteSong: { title: 'N.Y. State of Mind', artist: 'Nas' },
 };
 
@@ -48,6 +50,7 @@ export const users: User[] = [
     distance: '2 miles away',
     gender: 'man',
     orientation: 'bisexual',
+    relationshipGoals: ['long-term', 'casual'],
     favoriteSong: { title: 'New Slang', artist: 'The Shins' },
   },
   {
@@ -62,6 +65,7 @@ export const users: User[] = [
     distance: '5 miles away',
     gender: 'woman',
     orientation: 'straight',
+    relationshipGoals: ['long-term'],
     favoriteSong: { title: 'Affection', artist: 'Jinsang' },
   },
   {
@@ -76,6 +80,7 @@ export const users: User[] = [
     distance: '8 miles away',
     gender: 'man',
     orientation: 'gay',
+    relationshipGoals: ['casual', 'short-term'],
     favoriteSong: { title: 'Losing It', artist: 'FISHER' },
   },
   {
@@ -90,6 +95,7 @@ export const users: User[] = [
     distance: '1 mile away',
     gender: 'woman',
     orientation: 'straight',
+    relationshipGoals: ['long-term', 'friendship'],
     favoriteSong: { title: '...Baby One More Time', artist: 'Britney Spears' },
   },
   {
@@ -104,6 +110,7 @@ export const users: User[] = [
     distance: '3 miles away',
     gender: 'woman',
     orientation: 'pansexual',
+    relationshipGoals: ['short-term', 'friendship'],
     favoriteSong: { title: 'Danza Kuduro', artist: 'Don Omar' },
   },
   {
@@ -118,6 +125,7 @@ export const users: User[] = [
     distance: '6 miles away',
     gender: 'man',
     orientation: 'straight',
+    relationshipGoals: ['long-term'],
     favoriteSong: { title: 'Stairway to Heaven', artist: 'Led Zeppelin' },
   },
    {
@@ -132,6 +140,7 @@ export const users: User[] = [
     distance: '4 miles away',
     gender: 'non-binary',
     orientation: 'pansexual',
+    relationshipGoals: ['friendship', 'casual'],
     favoriteSong: { title: 'Pyramid Song', artist: 'Radiohead' },
   },
 ];

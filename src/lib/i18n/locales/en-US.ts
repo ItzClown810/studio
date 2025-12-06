@@ -25,11 +25,35 @@ export const enUS = {
       },
       gender: {
         label: 'Gender',
-        placeholder: 'Select a gender'
+        placeholder: 'Select a gender',
+        options: {
+            man: 'Man',
+            woman: 'Woman',
+            nonBinary: 'Non-binary',
+        }
       },
       orientation: {
         label: 'Sexual Orientation',
-        placeholder: 'Select an orientation'
+        placeholder: 'Select an orientation',
+        options: {
+            straight: 'Straight',
+            gay: 'Gay',
+            lesbian: 'Lesbian',
+            bisexual: 'Bisexual',
+            asexual: 'Asexual',
+            pansexual: 'Pansexual',
+            preferNotToSay: 'Prefer not to say',
+        }
+      },
+      relationship: {
+          label: 'Looking for',
+          description: 'Select up to two.',
+          options: {
+              longTerm: 'Long-term relationship',
+              shortTerm: 'Short-term relationship',
+              friendship: 'Friendship',
+              casual: 'Something casual',
+          }
       },
       playlist: {
         label: 'Favorite Playlist',
@@ -98,6 +122,7 @@ export const enUS = {
         chatButton: 'Chat',
         interestsTitle: 'Interests',
         playlistsTitle: 'Public Playlists',
+        lookingFor: 'Looking for'
     }
   },
   explore: {
@@ -302,11 +327,35 @@ export const enUS = {
     },
     gender: {
         label: 'I\'m looking for',
-        placeholder: 'All'
+        placeholder: 'All',
+        options: {
+            all: 'All',
+            woman: 'Woman',
+            man: 'Man',
+            nonBinary: 'Non-binary',
+        }
     },
     orientation: {
         label: 'Orientation',
-        placeholder: 'All'
+        placeholder: 'All',
+        options: {
+            all: 'All',
+            straight: 'Straight',
+            gay: 'Gay',
+            lesbian: 'Lesbian',
+            bisexual: 'Bisexual',
+            asexual: 'Asexual',
+            pansexual: 'Pansexual',
+        }
+    },
+    relationship: {
+        label: 'Looking For',
+        options: {
+            longTerm: 'Long-term relationship',
+            shortTerm: 'Short-term relationship',
+            friendship: 'Friendship',
+            casual: 'Something casual',
+        }
     },
     applyButton: 'Apply Filters',
   },

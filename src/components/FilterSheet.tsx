@@ -16,14 +16,29 @@ import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { MI_TO_KM } from '@/lib/utils';
 import { useTranslation } from '@/lib/i18n/context';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { Checkbox } from './ui/checkbox';
 
 export default function FilterSheet() {
-  const { isOpen, onClose, distance, setDistance, ageRange, setAgeRange, unit, setUnit, gender, setGender, orientation, setOrientation } = useFilterStore();
+  const { isOpen, onClose, distance, setDistance, ageRange, setAgeRange, unit, setUnit, gender, setGender, orientation, setOrientation, relationshipGoals, setRelationshipGoals } = useFilterStore();
   const { t } = useTranslation();
 
   const handleAgeChange = (newRange: number[]) => {
     const updatedRange = [Math.max(18, newRange[0]), newRange[1]];
     setAgeRange(updatedRange as [number, number]);
+  };
+
+   const relationshipGoalOptions = [
+    { id: 'long-term', label: t.filters.relationship.options.longTerm },
+    { id: 'short-term', label: t.filters.relationship.options.shortTerm },
+    { id: 'friendship', label: t.filters.relationship.options.friendship },
+    { id: 'casual', label: t.filters.relationship.options.casual },
+  ];
+
+  const handleRelationshipGoalChange = (goalId: string, checked: boolean) => {
+    const newGoals = checked
+      ? [...relationshipGoals, goalId]
+      : relationshipGoals.filter((g) => g !== goalId);
+    setRelationshipGoals(newGoals);
   };
 
   const maxDistance = unit === 'km' ? 100 : Math.round(100 / MI_TO_KM);
@@ -87,12 +102,27 @@ export default function FilterSheet() {
                     <SelectValue placeholder={t.filters.gender.placeholder} />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="all">All</SelectItem>
-                    <SelectItem value="woman">Woman</SelectItem>
-                    <SelectItem value="man">Man</SelectItem>
-                    <SelectItem value="non-binary">Non-binary</SelectItem>
+                    <SelectItem value="all">{t.filters.gender.options.all}</SelectItem>
+                    <SelectItem value="woman">{t.filters.gender.options.woman}</SelectItem>
+                    <SelectItem value="man">{t.filters.gender.options.man}</SelectItem>
+                    <SelectItem value="non-binary">{t.filters.gender.options.nonBinary}</SelectItem>
                 </SelectContent>
             </Select>
+          </div>
+           <div className="space-y-4">
+            <Label className="text-lg font-semibold">{t.filters.relationship.label}</Label>
+            <div className='space-y-2'>
+                {relationshipGoalOptions.map((goal) => (
+                    <div key={goal.id} className="flex items-center space-x-2">
+                        <Checkbox
+                            id={`goal-${goal.id}`}
+                            checked={relationshipGoals.includes(goal.id)}
+                            onCheckedChange={(checked) => handleRelationshipGoalChange(goal.id, !!checked)}
+                        />
+                        <Label htmlFor={`goal-${goal.id}`} className="font-normal">{goal.label}</Label>
+                    </div>
+                ))}
+            </div>
           </div>
           <div className="space-y-4">
             <Label htmlFor="orientation-filter" className="text-lg font-semibold">{t.filters.orientation.label}</Label>
@@ -101,13 +131,13 @@ export default function FilterSheet() {
                     <SelectValue placeholder={t.filters.orientation.placeholder} />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="all">All</SelectItem>
-                    <SelectItem value="straight">Straight</SelectItem>
-                    <SelectItem value="gay">Gay</SelectItem>
-                    <SelectItem value="lesbian">Lesbian</SelectItem>
-                    <SelectItem value="bisexual">Bisexual</SelectItem>
-                    <SelectItem value="asexual">Asexual</SelectItem>
-                    <SelectItem value="pansexual">Pansexual</SelectItem>
+                    <SelectItem value="all">{t.filters.orientation.options.all}</SelectItem>
+                    <SelectItem value="straight">{t.filters.orientation.options.straight}</SelectItem>
+                    <SelectItem value="gay">{t.filters.orientation.options.gay}</SelectItem>
+                    <SelectItem value="lesbian">{t.filters.orientation.options.lesbian}</SelectItem>
+                    <SelectItem value="bisexual">{t.filters.orientation.options.bisexual}</SelectItem>
+                    <SelectItem value="asexual">{t.filters.orientation.options.asexual}</SelectItem>
+                    <SelectItem value="pansexual">{t.filters.orientation.options.pansexual}</SelectItem>
                 </SelectContent>
             </Select>
           </div>

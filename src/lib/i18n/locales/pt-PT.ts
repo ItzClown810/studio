@@ -25,11 +25,35 @@ export const ptPT = {
       },
       gender: {
         label: 'Género',
-        placeholder: 'Selecione um género'
+        placeholder: 'Selecione um género',
+        options: {
+          man: 'Homem',
+          woman: 'Mulher',
+          nonBinary: 'Não-binário',
+        }
       },
       orientation: {
         label: 'Orientação Sexual',
-        placeholder: 'Selecione uma orientação'
+        placeholder: 'Selecione uma orientação',
+        options: {
+            straight: 'Heterossexual',
+            gay: 'Gay',
+            lesbian: 'Lésbica',
+            bisexual: 'Bissexual',
+            asexual: 'Assexual',
+            pansexual: 'Pansexual',
+            preferNotToSay: 'Prefiro não dizer',
+        }
+      },
+      relationship: {
+        label: 'Procuro por',
+        description: 'Selecione até dois.',
+        options: {
+            longTerm: 'Relacionamento sério',
+            shortTerm: 'Relacionamento curto',
+            friendship: 'Amizade',
+            casual: 'Algo casual',
+        }
       },
       playlist: {
         label: 'Playlist Favorita',
@@ -98,6 +122,7 @@ export const ptPT = {
         chatButton: 'Conversar',
         interestsTitle: 'Interesses',
         playlistsTitle: 'Playlists Públicas',
+        lookingFor: 'À procura de'
     }
   },
   explore: {
@@ -302,11 +327,35 @@ export const ptPT = {
     },
     gender: {
         label: 'Procuro por',
-        placeholder: 'Todos'
+        placeholder: 'Todos',
+        options: {
+            all: 'Todos',
+            woman: 'Mulher',
+            man: 'Homem',
+            nonBinary: 'Não-binário',
+        }
     },
     orientation: {
         label: 'Orientação',
-        placeholder: 'Todas'
+        placeholder: 'Todas',
+        options: {
+            all: 'Todas',
+            straight: 'Heterossexual',
+            gay: 'Gay',
+            lesbian: 'Lésbica',
+            bisexual: 'Bissexual',
+            asexual: 'Assexual',
+            pansexual: 'Pansexual',
+        }
+    },
+    relationship: {
+        label: 'Procuro por',
+        options: {
+            longTerm: 'Relacionamento sério',
+            shortTerm: 'Relacionamento curto',
+            friendship: 'Amizade',
+            casual: 'Algo casual',
+        }
     },
     applyButton: 'Aplicar Filtros',
   },
