@@ -12,7 +12,9 @@ import Link from 'next/link';
 import { useFilterStore } from '@/hooks/use-filter-store';
 
 const parseDistance = (distance: string) => {
-  return parseFloat(distance.split(' ')[0]);
+  if (typeof distance !== 'string') return Infinity;
+  const match = distance.match(/(\d+(\.\d+)?)/);
+  return match ? parseFloat(match[1]) : Infinity;
 };
 
 export default function DiscoverPage() {
