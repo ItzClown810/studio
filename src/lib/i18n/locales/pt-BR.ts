@@ -493,4 +493,52 @@ export const ptBR = {
         content: 'O Ritmaz é uma plataforma que conecta pessoas através do amor pela música. No entanto, não somos responsáveis pelas ações, comportamento ou conteúdo compartilhado pelos usuários na plataforma. Não realizamos verificações de antecedentes criminais de nossos usuários. Você é o único responsável por suas interações com outros usuários. Encorajamos você a ter cautela e usar seu bom senso ao interagir com outras pessoas, tanto online quanto offline. Fique seguro e tome decisões inteligentes.',
     },
   },
+  terms: {
+    title: 'Termos de Serviço',
+    lastUpdated: 'Última atualização: 6 de dezembro de 2025',
+    introduction: 'Bem-vindo ao Ritmaz! Estes Termos de Serviço ("Termos") regem seu acesso e uso de nosso aplicativo de namoro e serviços. Ao acessar ou usar o Ritmaz, você concorda em ficar vinculado por estes Termos.',
+    sections: {
+      eligibility: {
+        title: '1. Elegibilidade',
+        content: 'Você deve ter pelo menos 18 anos de idade para usar o Ritmaz. Ao usar o aplicativo, você declara e garante que tem o direito, autoridade e capacidade para celebrar este contrato e cumprir todos os termos e condições.',
+      },
+      userAccounts: {
+        title: '2. Contas de Usuário',
+        content: 'Você é responsável por manter a confidencialidade de suas credenciais de login e é o único responsável por todas as atividades que ocorrem em sua conta. Você concorda em nos notificar imediatamente sobre qualquer uso não autorizado de sua conta.',
+      },
+      userConduct: {
+        title: '3. Conduta do Usuário',
+        content: 'Você concorda em usar o Ritmaz de maneira responsável e respeitosa. Você não usará o aplicativo para assediar, abusar, ameaçar ou postar conteúdo que seja odioso, difamatório ou de outra forma questionável. Você não pode se passar por nenhuma pessoa ou entidade.',
+      },
+      contentOwnership: {
+        title: '4. Propriedade do Conteúdo',
+        content: 'Você retém todos os direitos de propriedade sobre as fotos, informações de perfil e outro conteúdo que você posta no Ritmaz ("Seu Conteúdo"). No entanto, você nos concede uma licença mundial e isenta de royalties para usar, distribuir, reproduzir e exibir Seu Conteúdo em conexão com a operação do serviço.',
+      },
+      privacy: {
+        title: '5. Privacidade',
+        content: 'Sua privacidade é importante para nós. Nossa Política de Privacidade explica como coletamos, usamos e compartilhamos suas informações pessoais. Incentivamos você a lê-la com atenção.',
+      },
+      termination: {
+        title: '6. Rescisão',
+        content: 'Podemos rescindir ou suspender sua conta ou acesso ao aplicativo a qualquer momento, sem aviso prévio, por qualquer conduta que acreditamos violar estes Termos. Você pode rescindir sua conta a qualquer momento seguindo as instruções no aplicativo.',
+      },
+      disclaimers: {
+        title: '7. Isenção de Responsabilidade',
+        content: 'O Ritmaz é fornecido "como está", sem quaisquer garantias de qualquer tipo. Não garantimos que o aplicativo será sempre seguro, protegido ou livre de erros, ou que o aplicativo sempre funcionará sem interrupções, atrasos ou imperfeições.',
+      },
+      limitationOfLiability: {
+        title: '8. Limitação de Responsabilidade',
+        content: 'Em nenhuma circunstância o Ritmaz será responsável por quaisquer danos indiretos, incidentais, especiais, consequenciais ou punitivos decorrentes de ou relacionados ao seu acesso ou uso do aplicativo.',
+      },
+      governingLaw: {
+        title: '9. Lei Aplicável',
+        content: 'Estes Termos serão regidos pelas leis da jurisdição em que nossa empresa está registrada, sem levar em conta suas disposições sobre conflitos de leis.',
+      },
+      changesToTerms: {
+        title: '10. Alterações nos Termos',
+        content: 'Podemos modificar estes Termos de tempos em tempos. Se fizermos alterações materiais, forneceremos um aviso a você. Seu uso continuado do aplicativo após a data de vigência dos Termos revisados constitui sua aceitação das alterações.',
+      },
+    },
+    contact: 'Se você tiver alguma dúvida sobre estes Termos, entre em contato conosco em support@ritmaz.app.',
+  }
 };

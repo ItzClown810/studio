@@ -493,4 +493,52 @@ export const enUS = {
         content: 'Ritmaz is a platform that connects people through their love of music. However, we are not responsible for the actions, behavior, or content shared by users on the platform. We do not conduct criminal background checks on our users. You are solely responsible for your interactions with other users. We encourage you to use caution and exercise your best judgment when interacting with others, both online and offline. Be safe and make smart choices.',
     },
   },
+  terms: {
+    title: 'Terms of Service',
+    lastUpdated: 'Last Updated: December 6, 2025',
+    introduction: 'Welcome to Ritmaz! These Terms of Service ("Terms") govern your access to and use of our dating app and services. By accessing or using Ritmaz, you agree to be bound by these Terms.',
+    sections: {
+      eligibility: {
+        title: '1. Eligibility',
+        content: 'You must be at least 18 years old to use Ritmaz. By using the app, you represent and warrant that you have the right, authority, and capacity to enter into this agreement and to abide by all of the terms and conditions.',
+      },
+      userAccounts: {
+        title: '2. User Accounts',
+        content: 'You are responsible for maintaining the confidentiality of your login credentials, and you are solely responsible for all activities that occur under your account. You agree to immediately notify us of any unauthorized use of your account.',
+      },
+      userConduct: {
+        title: '3. User Conduct',
+        content: 'You agree to use Ritmaz in a responsible and respectful manner. You will not use the app to harass, abuse, threaten, or post content that is hateful, defamatory, or otherwise objectionable. You may not impersonate any person or entity.',
+      },
+      contentOwnership: {
+        title: '4. Content Ownership',
+        content: 'You retain all ownership rights to the photos, profile information, and other content you post on Ritmaz ("Your Content"). However, you grant us a worldwide, royalty-free license to use, distribute, reproduce, and display Your Content in connection with operating the service.',
+      },
+      privacy: {
+        title: '5. Privacy',
+        content: 'Your privacy is important to us. Our Privacy Policy explains how we collect, use, and share your personal information. We encourage you to read it carefully.',
+      },
+      termination: {
+        title: '6. Termination',
+        content: 'We may terminate or suspend your account or access to the app at any time, without notice, for any conduct that we believe violates these Terms. You may terminate your account at any time by following the instructions in the app.',
+      },
+      disclaimers: {
+        title: '7. Disclaimers',
+        content: 'Ritmaz is provided "as is" without any warranties of any kind. We do not guarantee that the app will always be safe, secure, or error-free, or that the app will always function without disruptions, delays, or imperfections.',
+      },
+      limitationOfLiability: {
+        title: '8. Limitation of Liability',
+        content: 'In no event shall Ritmaz be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or related to your access to or use of the app.',
+      },
+      governingLaw: {
+        title: '9. Governing Law',
+        content: 'These Terms shall be governed by the laws of the jurisdiction in which our company is registered, without regard to its conflict of law provisions.',
+      },
+      changesToTerms: {
+        title: '10. Changes to Terms',
+        content: 'We may modify these Terms from time to time. If we make material changes, we will provide you with notice. Your continued use of the app after the effective date of the revised Terms constitutes your acceptance of the changes.',
+      },
+    },
+    contact: 'If you have any questions about these Terms, please contact us at support@ritmaz.app.',
+  }
 };

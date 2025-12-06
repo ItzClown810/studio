@@ -159,7 +159,6 @@ function SignupPageContent() {
                     <Link href="/" className='inline-block'>
                        <div className="flex items-center gap-2">
                            <Logo className="h-10 w-10" />
-                           <span className="text-3xl font-bold tracking-tighter">Ritmaz</span>
                        </div>
                     </Link>
                     <h1 className="text-4xl font-bold tracking-tight mt-4">{t.signup.title}</h1>
@@ -399,7 +398,7 @@ function SignupPageContent() {
                                     </FormLabel>
                                     <FormDescription>
                                         {t.signup.form.terms.description}{' '}
-                                        <Link href="/faq" className='underline' target='_blank'>{t.signup.form.terms.link}</Link>.
+                                        <Link href="/terms" className='underline' target='_blank'>{t.signup.form.terms.link}</Link>.
                                     </FormDescription>
                                      <FormMessage />
                                 </div>

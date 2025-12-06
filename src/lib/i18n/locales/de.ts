@@ -493,4 +493,52 @@ export const de = {
         content: 'Ritmaz ist eine Plattform, die Menschen durch ihre Liebe zur Musik verbindet. Wir sind jedoch nicht verantwortlich für die Handlungen, das Verhalten oder den Inhalt, den Benutzer auf der Plattform teilen. Wir führen keine kriminellen Hintergrundüberprüfungen unserer Benutzer durch. Sie sind allein verantwortlich für Ihre Interaktionen mit anderen Benutzern. Wir empfehlen Ihnen, Vorsicht walten zu lassen und Ihr bestes Urteilsvermögen bei der Interaktion mit anderen sowohl online als auch offline zu verwenden. Seien Sie sicher und treffen Sie kluge Entscheidungen.',
     },
   },
+  terms: {
+    title: 'Nutzungsbedingungen',
+    lastUpdated: 'Zuletzt aktualisiert: 6. Dezember 2025',
+    introduction: 'Willkommen bei Ritmaz! Diese Nutzungsbedingungen ("Bedingungen") regeln Ihren Zugriff auf und Ihre Nutzung unserer Dating-App und Dienste. Indem Sie auf Ritmaz zugreifen oder es nutzen, stimmen Sie zu, an diese Bedingungen gebunden zu sein.',
+    sections: {
+      eligibility: {
+        title: '1. Teilnahmeberechtigung',
+        content: 'Sie müssen mindestens 18 Jahre alt sein, um Ritmaz zu nutzen. Durch die Nutzung der App versichern und garantieren Sie, dass Sie das Recht, die Befugnis und die Fähigkeit haben, diesen Vertrag einzugehen und alle Bedingungen einzuhalten.',
+      },
+      userAccounts: {
+        title: '2. Benutzerkonten',
+        content: 'Sie sind dafür verantwortlich, die Vertraulichkeit Ihrer Anmeldeinformationen zu wahren, und Sie sind allein verantwortlich für alle Aktivitäten, die unter Ihrem Konto stattfinden. Sie stimmen zu, uns unverzüglich über jede unbefugte Nutzung Ihres Kontos zu informieren.',
+      },
+      userConduct: {
+        title: '3. Benutzerverhalten',
+        content: 'Sie stimmen zu, Ritmaz verantwortungsbewusst und respektvoll zu nutzen. Sie werden die App nicht nutzen, um Inhalte zu belästigen, zu missbrauchen, zu bedrohen oder zu veröffentlichen, die hasserfüllt, verleumderisch oder anderweitig anstößig sind. Sie dürfen sich nicht als eine andere Person oder Organisation ausgeben.',
+      },
+      contentOwnership: {
+        title: '4. Inhaltseigentum',
+        content: 'Sie behalten alle Eigentumsrechte an den Fotos, Profilinformationen und anderen Inhalten, die Sie auf Ritmaz veröffentlichen ("Ihr Inhalt"). Sie gewähren uns jedoch eine weltweite, gebührenfreie Lizenz zur Nutzung, Verteilung, Reproduktion und Anzeige Ihres Inhalts im Zusammenhang mit dem Betrieb des Dienstes.',
+      },
+      privacy: {
+        title: '5. Datenschutz',
+        content: 'Ihre Privatsphäre ist uns wichtig. Unsere Datenschutzrichtlinie erläutert, wie wir Ihre persönlichen Daten erfassen, verwenden und weitergeben. Wir empfehlen Ihnen, sie sorgfältig zu lesen.',
+      },
+      termination: {
+        title: '6. Kündigung',
+        content: 'Wir können Ihr Konto oder Ihren Zugang zur App jederzeit ohne Vorankündigung kündigen oder sperren, wenn Sie gegen diese Bedingungen verstoßen. Sie können Ihr Konto jederzeit kündigen, indem Sie den Anweisungen in der App folgen.',
+      },
+      disclaimers: {
+        title: '7. Haftungsausschlüsse',
+        content: 'Ritmaz wird "wie besehen" ohne jegliche Gewährleistung zur Verfügung gestellt. Wir garantieren nicht, dass die App immer sicher, geschützt oder fehlerfrei ist oder dass die App immer ohne Unterbrechungen, Verzögerungen oder Mängel funktioniert.',
+      },
+      limitationOfLiability: {
+        title: '8. Haftungsbeschränkung',
+        content: 'In keinem Fall haftet Ritmaz für indirekte, zufällige, besondere, Folge- oder Strafschadensersatzansprüche, die sich aus oder im Zusammenhang mit Ihrem Zugang zu oder Ihrer Nutzung der App ergeben.',
+      },
+      governingLaw: {
+        title: '9. Geltendes Recht',
+        content: 'Diese Bedingungen unterliegen den Gesetzen der Gerichtsbarkeit, in der unser Unternehmen registriert ist, ohne Rücksicht auf seine Kollisionsnormen.',
+      },
+      changesToTerms: {
+        title: '10. Änderungen der Bedingungen',
+        content: 'Wir können diese Bedingungen von Zeit zu Zeit ändern. Wenn wir wesentliche Änderungen vornehmen, werden wir Sie benachrichtigen. Ihre fortgesetzte Nutzung der App nach dem Datum des Inkrafttretens der überarbeiteten Bedingungen stellt Ihre Zustimmung zu den Änderungen dar.',
+      },
+    },
+    contact: 'Wenn Sie Fragen zu diesen Bedingungen haben, kontaktieren Sie uns bitte unter support@ritmaz.app.',
+  }
 };
