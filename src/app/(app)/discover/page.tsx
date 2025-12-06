@@ -186,13 +186,16 @@ export default function DiscoverPage() {
       resetCardPosition();
     }
     setIsDragging(false);
-    setDragOffset(0);
+    // Do not reset dragOffset here to check it in handleClick
   };
   
   const handleClick = () => {
+    // Only open detail view if not dragging and card has barely moved
     if (!isDragging && Math.abs(dragOffset) < 5) {
       setDetailedViewUser(currentUser);
     }
+    // Reset drag offset after click/drag end is fully processed
+    setDragOffset(0);
   };
 
   const reloadUsers = () => {
@@ -306,3 +309,5 @@ export default function DiscoverPage() {
     </>
   );
 }
+
+    
