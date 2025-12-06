@@ -1,14 +1,43 @@
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, Send, Mic } from 'lucide-react';
-import { chats, matches } from '@/lib/data';
+import { ChevronLeft, Send, Mic, Sparkles } from 'lucide-react';
+import { chats, matches, currentUser } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import { getIcebreaker } from '@/ai/flows/icebreaker-flow';
+import { useToast } from '@/hooks/use-toast';
+
 
 export default function ChatPage({ params }: { params: { id: string } }) {
+  const { toast } = useToast();
   const matchInfo = matches.find(m => m.id === params.id || `match-${m.id.split('-')[1]}` === params.id) || matches[0];
   const chatHistory = chats[params.id] || [];
+  const [message, setMessage] = useState('');
+  const [loadingIcebreaker, setLoadingIcebreaker] = useState(false);
+
+  const handleGetIcebreaker = async () => {
+    setLoadingIcebreaker(true);
+    try {
+      const icebreakerMessage = await getIcebreaker({
+        user1: { name: currentUser.name, interests: currentUser.interests, bio: currentUser.bio },
+        user2: { name: matchInfo.name, interests: matchInfo.interests, bio: matchInfo.bio },
+      });
+      setMessage(icebreakerMessage);
+    } catch (error) {
+      console.error('Error fetching icebreaker:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Erro ao gerar quebra-gelo',
+        description: 'Não foi possível obter uma sugestão. Tente novamente.',
+      });
+    } finally {
+      setLoadingIcebreaker(false);
+    }
+  };
 
   return (
     <div className="h-screen flex flex-col bg-background">
@@ -53,8 +82,16 @@ export default function ChatPage({ params }: { params: { id: string } }) {
       {/* Input */}
       <footer className="sticky bottom-0 bg-card p-3 border-t">
         <div className="relative">
-          <Input placeholder="Type a message..." className="pr-20 h-12 rounded-full" />
+          <Input 
+            placeholder="Type a message..." 
+            className="pr-28 h-12 rounded-full"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)} 
+          />
           <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+             <Button variant="ghost" size="icon" className="rounded-full" onClick={handleGetIcebreaker} disabled={loadingIcebreaker}>
+                <Sparkles className={cn("w-5 h-5 text-yellow-400", loadingIcebreaker && "animate-spin")} />
+            </Button>
             <Button variant="ghost" size="icon" className="rounded-full">
                 <Mic className="w-5 h-5 text-muted-foreground" />
             </Button>
