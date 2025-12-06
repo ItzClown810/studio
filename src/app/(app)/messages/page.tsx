@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { chats, matches, User } from '@/lib/data';
+import { chats, matches, User, users } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { MessageSquareText, Lock, Sparkles, Archive } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -64,6 +64,8 @@ export default function MessagesPage() {
           setShowArchivePremiumModal(true);
       }
   }
+
+  const usersWhoLiked = useMemo(() => users.slice(0, 4), []);
 
 
   return (
@@ -174,39 +176,61 @@ export default function MessagesPage() {
             </div>
           </TabsContent>
           <TabsContent value="likes" className="mt-6 px-4 md:px-0">
-            <Card className="relative p-8 overflow-hidden text-center">
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 blur-md select-none">
-                {matches.map((match, index) => (
-                  <div key={index} className="relative aspect-[3/4]">
-                    <Image
-                      src={match.images[0]}
-                      alt="Blurred user"
-                      fill
-                      className="rounded-lg object-cover"
-                      data-ai-hint={match.imageHints[0]}
-                    />
-                  </div>
-                ))}
-              </div>
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 p-4">
-                <Lock className="w-12 h-12 text-yellow-400" />
-                <h3 className="text-xl font-bold mt-4 text-white">
-                  {t.inbox.likes.title}
-                </h3>
-                <p className="text-muted-foreground mt-2">
-                  {t.inbox.likes.description}
-                </p>
-                <Button
-                  asChild
-                  className="mt-6 bg-gradient-to-r from-accent to-primary text-white"
-                >
-                  <Link href="/premium">
-                    <Sparkles className="w-4 h-4 mr-2" />
-                    {t.inbox.likes.unlockButton}
-                  </Link>
-                </Button>
-              </div>
-            </Card>
+             {isPremium ? (
+                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                    {usersWhoLiked.map((user) => (
+                        <div key={user.id} onClick={() => handleOpenProfile(user)} className="cursor-pointer">
+                            <div className="relative aspect-[3/4] group">
+                                <Image
+                                    src={user.images[0]}
+                                    alt={user.name}
+                                    fill
+                                    className="rounded-lg object-cover"
+                                    data-ai-hint={user.imageHints[0]}
+                                />
+                                <div className="absolute inset-0 bg-black/40 rounded-lg group-hover:bg-black/20 transition-colors" />
+                                <p className="absolute bottom-2 left-2 text-white font-bold">
+                                    {user.name}
+                                </p>
+                            </div>
+                        </div>
+                    ))}
+                 </div>
+            ) : (
+                <Card className="relative p-8 overflow-hidden text-center">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 blur-md select-none">
+                        {usersWhoLiked.map((user, index) => (
+                        <div key={index} className="relative aspect-[3/4]">
+                            <Image
+                            src={user.images[0]}
+                            alt="Blurred user"
+                            fill
+                            className="rounded-lg object-cover"
+                            data-ai-hint={user.imageHints[0]}
+                            />
+                        </div>
+                        ))}
+                    </div>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 p-4">
+                        <Lock className="w-12 h-12 text-yellow-400" />
+                        <h3 className="text-xl font-bold mt-4 text-white">
+                        {t.inbox.likes.title}
+                        </h3>
+                        <p className="text-muted-foreground mt-2">
+                        {t.inbox.likes.description}
+                        </p>
+                        <Button
+                        asChild
+                        className="mt-6 bg-gradient-to-r from-accent to-primary text-white"
+                        >
+                        <Link href="/premium">
+                            <Sparkles className="w-4 h-4 mr-2" />
+                            {t.inbox.likes.unlockButton}
+                        </Link>
+                        </Button>
+                    </div>
+                </Card>
+            )}
           </TabsContent>
 
           <TabsContent value="archived" className="mt-6">
