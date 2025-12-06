@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Lock, Sparkles, Send, Music, Heart, Plus, Users } from 'lucide-react';
+import { Send, Plus, Users, Heart } from 'lucide-react';
 import { matches, users as allUsers, moments as initialMoments, Moment } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -60,7 +60,7 @@ export default function MatchesPage() {
     <div className="container mx-auto px-0 md:px-4 py-8">
        <h1 className="text-3xl font-bold mb-6 px-4 md:px-0">Explorar</h1>
       <Tabs defaultValue="online" className="w-full">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="online">
                 <span className="relative flex h-2 w-2 mr-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
@@ -69,11 +69,6 @@ export default function MatchesPage() {
                 Online
             </TabsTrigger>
           <TabsTrigger value="moments">Momentos</TabsTrigger>
-          <TabsTrigger value="matches">Matches</TabsTrigger>
-          <TabsTrigger value="likes">
-            <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
-            Likes
-          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="online" className="mt-6 px-4 md:px-0">
@@ -177,63 +172,6 @@ export default function MatchesPage() {
               </Card>
             ))}
           </div>
-        </TabsContent>
-
-        <TabsContent value="matches" className="mt-6 px-4 md:px-0">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            {matches.map((match) => (
-              <Link href={`/chat/${match.id}`} key={match.id}>
-                <div className="relative aspect-[3/4] group">
-                  <Image
-                    src={match.images[0]}
-                    alt={match.name}
-                    fill
-                    className="rounded-lg object-cover"
-                    data-ai-hint={match.imageHints[0]}
-                  />
-                  <div className="absolute inset-0 bg-black/40 rounded-lg group-hover:bg-black/20 transition-colors" />
-                  <p className="absolute bottom-2 left-2 text-white font-bold">
-                    {match.name}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </TabsContent>
-        <TabsContent value="likes" className="mt-6 px-4 md:px-0">
-          <Card className="relative p-8 overflow-hidden text-center">
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 blur-md select-none">
-              {matches.map((match, index) => (
-                <div key={index} className="relative aspect-[3/4]">
-                  <Image
-                    src={match.images[0]}
-                    alt="Blurred user"
-                    fill
-                    className="rounded-lg object-cover"
-                    data-ai-hint={match.imageHints[0]}
-                  />
-                </div>
-              ))}
-            </div>
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 p-4">
-              <Lock className="w-12 h-12 text-yellow-400" />
-              <h3 className="text-xl font-bold mt-4 text-white">
-                Veja quem gostou de si
-              </h3>
-              <p className="text-muted-foreground mt-2">
-                Atualize para Premium para ver todos que deslizaram para a direita em si.
-              </p>
-              <Button
-                asChild
-                className="mt-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white"
-              >
-                <Link href="/premium">
-                  <Sparkles className="w-4 h-4 mr-2" />
-                  Desbloquear Premium
-                </Link>
-              </Button>
-            </div>
-          </Card>
         </TabsContent>
       </Tabs>
     </div>
