@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { chats, matches, User, users } from '@/lib/data';
@@ -30,16 +30,11 @@ export default function MessagesPage() {
   const [detailedViewUser, setDetailedViewUser] = useState<UserWithCompatibility | null>(null);
   const [showArchivePremiumModal, setShowArchivePremiumModal] = useState(false);
   const { isPremium } = useUserStore();
-
-  const handleOpenProfile = (user: User) => {
-    const userWithCompatibility = {
-        ...user,
-        compatibility: calculateMusicCompatibility(user),
-    };
-    setDetailedViewUser(userWithCompatibility);
-  };
   
-  const { activeChats, archivedChats } = useMemo(() => {
+  const [activeChats, setActiveChats] = useState<[string, any][]>([]);
+  const [archivedChats, setArchivedChats] = useState<[string, any][]>([]);
+
+  useEffect(() => {
     const now = new Date();
     const active: [string, any][] = [];
     const archived: [string, any][] = [];
@@ -53,8 +48,17 @@ export default function MessagesPage() {
       }
     });
 
-    return { activeChats: active, archivedChats: archived };
+    setActiveChats(active);
+    setArchivedChats(archived);
   }, []);
+
+  const handleOpenProfile = (user: User) => {
+    const userWithCompatibility = {
+        ...user,
+        compatibility: calculateMusicCompatibility(user),
+    };
+    setDetailedViewUser(userWithCompatibility);
+  };
 
   const hasChats = activeChats.length > 0;
 
