@@ -23,12 +23,6 @@ import {
 } from "@/components/ui/select"
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Calendar } from '@/components/ui/calendar';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
 import {
   Accordion,
   AccordionContent,
@@ -36,8 +30,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { cn } from '@/lib/utils';
-import { CalendarIcon, Languages } from 'lucide-react';
-import { format } from 'date-fns';
+import { Languages } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Logo from '@/components/Logo';
 import { TranslationProvider, useTranslation } from '@/lib/i18n/context';
@@ -54,10 +47,10 @@ const formSchema = z.object({
     password: z.string().min(8, {
         message: 'Password must be at least 8 characters.',
     }),
-    dob: z.date().refine((date) => {
+    dob: z.string().refine((date) => {
         const today = new Date();
         const eighteenYearsAgo = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
-        return date <= eighteenYearsAgo;
+        return new Date(date) <= eighteenYearsAgo;
     }, { message: 'You must be at least 18 years old.' }),
     gender: z.string({
         required_error: "Please select a gender."
@@ -118,6 +111,7 @@ function SignupPageContent() {
       name: '',
       email: '',
       password: '',
+      dob: '',
       relationshipGoals: [],
       acceptTerms: false,
     },
@@ -215,42 +209,14 @@ function SignupPageContent() {
                             control={form.control}
                             name="dob"
                             render={({ field }) => (
-                            <FormItem className="flex flex-col">
+                            <FormItem>
                                 <FormLabel>{t.signup.form.dob.label}</FormLabel>
-                                <Popover>
-                                    <PopoverTrigger asChild>
-                                        <FormControl>
-                                        <Button
-                                            variant={"outline"}
-                                            className={cn(
-                                            "w-full pl-3 text-left font-normal",
-                                            !field.value && "text-muted-foreground"
-                                            )}
-                                        >
-                                            {field.value ? (
-                                            format(field.value, "PPP")
-                                            ) : (
-                                            <span>{t.signup.form.dob.placeholder}</span>
-                                            )}
-                                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                                        </Button>
-                                        </FormControl>
-                                    </PopoverTrigger>
-                                    <PopoverContent className="w-auto p-0" align="start">
-                                        <Calendar
-                                        mode="single"
-                                        selected={field.value}
-                                        onSelect={field.onChange}
-                                        disabled={(date) =>
-                                            date > new Date() || date < new Date("1900-01-01")
-                                        }
-                                        initialFocus
-                                        captionLayout="dropdown-buttons"
-                                        fromYear={1960}
-                                        toYear={new Date().getFullYear()}
-                                        />
-                                    </PopoverContent>
-                                </Popover>
+                                <FormControl>
+                                    <Input type="date" {...field} />
+                                </FormControl>
+                                <FormDescription>
+                                    YYYY-MM-DD
+                                </FormDescription>
                                 <FormMessage />
                             </FormItem>
                             )}
@@ -445,3 +411,5 @@ export default function SignupPage() {
         </TranslationProvider>
     )
 }
+
+    
