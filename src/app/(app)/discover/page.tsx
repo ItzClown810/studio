@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { Heart, X, Music, Rewind, RefreshCw, Info, XCircle, Sparkles, Tv } from 'lucide-react';
+import { Heart, X, Music, Rewind, RefreshCw, Info, XCircle, Sparkles, Tv, PlayCircle } from 'lucide-react';
 import { users as initialUsers, User as UserType } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -141,6 +141,13 @@ export default function DiscoverPage() {
     setDisplayedUsers(sortedAndFilteredUsers);
     setCurrentIndex(0);
   }, [sortedAndFilteredUsers]);
+  
+  const handlePlayPreview = () => {
+    toast({
+      title: "Funcionalidade em breve!",
+      description: "A pré-visualização de 30 segundos estará disponível em breve.",
+    });
+  };
 
   const handleSwipe = (direction: 'left' | 'right') => {
     if (currentIndex >= displayedUsers.length) return;
@@ -270,7 +277,7 @@ export default function DiscoverPage() {
             <AlertDialogTitle className="text-center">Publicidade</AlertDialogTitle>
             <AlertDialogDescription className="text-center">
                 Obrigado por usar a versão gratuita. A aplicação continuará após este anúncio.
-            </AlertDialogDescription>
+            </Aler tDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
             <AlertDialogAction onClick={() => setShowAdModal(false)}>Fechar Anúncio</AlertDialogAction>
@@ -311,7 +318,9 @@ export default function DiscoverPage() {
                             data-ai-hint={currentUser.imageHints[0]}
                             priority
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/10 to-transparent" />
+
 
                         {(swipeState === 'right' || (isDragging && dragOffset > 0)) && (
                             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform -rotate-12" style={{opacity: Math.abs(dragOffset) / (cardRef.current?.offsetWidth ?? 1 / 3)}}>
@@ -333,9 +342,24 @@ export default function DiscoverPage() {
                             <div className="text-white text-xs uppercase tracking-wider">Music Score</div>
                         </div>
 
-                        <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                            <h2 className="text-3xl font-bold">{currentUser.name}, {currentUser.age}</h2>
-                            <p className="text-md text-slate-300 mt-1">{currentUser.distance}</p>
+                        <div className="absolute bottom-0 left-0 right-0 p-6 text-white space-y-4">
+                            <div>
+                                <h2 className="text-3xl font-bold">{currentUser.name}, {currentUser.age}</h2>
+                                <p className="text-md text-slate-300 mt-1">{currentUser.distance}</p>
+                            </div>
+                            
+                            {currentUser.favoriteSong && (
+                            <div className="bg-white/10 backdrop-blur-md p-3 rounded-lg flex items-center gap-3">
+                                <Button variant="ghost" size="icon" className="h-10 w-10 shrink-0" onClick={handlePlayPreview}>
+                                    <PlayCircle className="w-8 h-8" />
+                                </Button>
+                                <div>
+                                    <p className="font-semibold text-sm leading-tight">{currentUser.favoriteSong.title}</p>
+                                    <p className="text-xs text-slate-300">{currentUser.favoriteSong.artist}</p>
+                                </div>
+                            </div>
+                            )}
+
                             <p className="mt-2 text-slate-200 line-clamp-2">{currentUser.bio}</p>
                         </div>
                     </div>
@@ -379,5 +403,3 @@ export default function DiscoverPage() {
     </>
   );
 }
-
-    

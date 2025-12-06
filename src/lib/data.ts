@@ -13,6 +13,10 @@ export type User = {
   interests: string[];
   playlists: Playlist[];
   distance: string;
+  favoriteSong: {
+    title: string;
+    artist: string;
+  };
 };
 
 export const currentUser = {
@@ -24,6 +28,7 @@ export const currentUser = {
     imageHints: ['man piano'],
     interests: ['Hip-Hop', 'Electronic', 'Coding', 'Coffee', 'Indie'],
     playlists: [{ name: 'Focus Flow', url: '#' }, { name: 'Indie Jams', url: '#' }],
+    favoriteSong: { title: 'N.Y. State of Mind', artist: 'Nas' },
 };
 
 export const users: User[] = [
@@ -37,6 +42,7 @@ export const users: User[] = [
     interests: ['Indie', 'Songwriting', 'Live Gigs', 'Vinyl Collecting'],
     playlists: [{ name: 'Indie Jams', url: '#' }],
     distance: '2 miles away',
+    favoriteSong: { title: 'New Slang', artist: 'The Shins' },
   },
   {
     id: 'user-4',
@@ -48,6 +54,7 @@ export const users: User[] = [
     interests: ['Lo-fi', 'R&B', 'Music Production', 'Art Galleries', 'Hip-Hop'],
     playlists: [{ name: 'Late Night Beats', url: '#' }, { name: 'Focus Flow', url: '#' }],
     distance: '5 miles away',
+    favoriteSong: { title: 'Affection', artist: 'Jinsang' },
   },
   {
     id: 'user-5',
@@ -59,6 +66,7 @@ export const users: User[] = [
     interests: ['Techno', 'House', 'DJing', 'Festivals', 'Electronic'],
     playlists: [{ name: 'Deep House Vibes', url: '#' }],
     distance: '8 miles away',
+    favoriteSong: { title: 'Losing It', artist: 'FISHER' },
   },
   {
     id: 'user-1',
@@ -70,6 +78,7 @@ export const users: User[] = [
     interests: ['Pop', '90s Rock', 'Karaoke', 'Concerts'],
     playlists: [{ name: 'Feel-Good Pop', url: '#' }],
     distance: '1 mile away',
+    favoriteSong: { title: '...Baby One More Time', artist: 'Britney Spears' },
   },
   {
     id: 'user-8',
@@ -81,6 +90,7 @@ export const users: User[] = [
     interests: ['Electronic', 'Salsa', 'Dance', 'Travel'],
     playlists: [{ name: 'Dance All Night', url: '#' }],
     distance: '3 miles away',
+    favoriteSong: { title: 'Danza Kuduro', artist: 'Don Omar' },
   },
   {
     id: 'user-7',
@@ -92,6 +102,7 @@ export const users: User[] = [
     interests: ['Classic Rock', 'Blues', 'Live Music', 'Whiskey Bars'],
     playlists: [{ name: 'Rock Classics', url: '#' }],
     distance: '6 miles away',
+    favoriteSong: { title: 'Stairway to Heaven', artist: 'Led Zeppelin' },
   },
 ];
 
