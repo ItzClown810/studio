@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { Heart, X, Music, Rewind, RefreshCw } from 'lucide-react';
+import { Heart, X, Music, Rewind, RefreshCw, Info, XCircle } from 'lucide-react';
 import { users as initialUsers, User as UserType } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -10,14 +10,94 @@ import { cn, parseDistance, calculateMusicCompatibility } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useFilterStore } from '@/hooks/use-filter-store';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 type UserWithCompatibility = UserType & { compatibility: number };
+
+function ProfileDetailView({ user, onClose }: { user: UserWithCompatibility, onClose: () => void }) {
+    const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
+
+    return (
+        <div 
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center animate-in fade-in-0"
+            onClick={onClose}
+        >
+            <div 
+                className="bg-card w-full max-w-md h-[90vh] rounded-2xl overflow-y-auto relative"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <Button variant="ghost" size="icon" className="absolute top-2 right-2 z-20 bg-black/50 hover:bg-black/70 rounded-full text-white" onClick={onClose}>
+                    <X className="w-5 h-5" />
+                </Button>
+
+                <Carousel className="w-full">
+                    <CarouselContent>
+                        {user.images.map((img, index) => (
+                            <CarouselItem key={index}>
+                                <div className="relative w-full h-[60vh] cursor-pointer" onClick={() => setFullscreenImage(img)}>
+                                    <Image src={img} alt={`${user.name}'s photo ${index + 1}`} fill className="object-cover" data-ai-hint={user.imageHints[index]} />
+                                    <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/50 to-transparent" />
+                                </div>
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                     {user.images.length > 1 && (
+                        <>
+                            <CarouselPrevious className="left-4" />
+                            <CarouselNext className="right-4" />
+                        </>
+                    )}
+                </Carousel>
+                
+                <div className="p-6 space-y-4">
+                    <div>
+                        <h2 className="text-3xl font-bold">{user.name}, {user.age}</h2>
+                        <p className="text-md text-slate-300 mt-1">{user.distance}</p>
+                    </div>
+                    <p className="text-slate-200">{user.bio}</p>
+                    <div>
+                        <h3 className="font-semibold text-lg mb-3">Interesses</h3>
+                        <div className="flex flex-wrap gap-2">
+                            {user.interests.map(interest => (
+                                <Badge key={interest} variant="secondary" className="bg-white/20 text-white backdrop-blur-sm border-0">{interest}</Badge>
+                            ))}
+                        </div>
+                    </div>
+                    <div>
+                        <h3 className="font-semibold text-lg mb-3">Playlists</h3>
+                        {user.playlists.map((playlist) => (
+                            <a key={playlist.name} href={playlist.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors mt-2">
+                                <Music className="w-5 h-5 text-primary"/>
+                                <span className="font-medium">{playlist.name}</span>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            </div>
+
+            {fullscreenImage && (
+                <div 
+                    className="fixed inset-0 bg-black/90 z-[60] flex items-center justify-center animate-in fade-in-0"
+                    onClick={() => setFullscreenImage(null)}
+                >
+                    <Button variant="ghost" size="icon" className="absolute top-4 right-4 z-20 text-white" onClick={() => setFullscreenImage(null)}>
+                        <XCircle className="w-8 h-8" />
+                    </Button>
+                    <div className="relative w-full h-full">
+                        <Image src={fullscreenImage} alt="Fullscreen" fill className="object-contain" />
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+}
 
 export default function DiscoverPage() {
   const [swipeState, setSwipeState] = useState<'left' | 'right' | null>(null);
   const { toast } = useToast();
   const { distance, ageRange } = useFilterStore();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [detailedViewUser, setDetailedViewUser] = useState<UserWithCompatibility | null>(null);
 
   // Swipe gesture states
   const cardRef = useRef<HTMLDivElement>(null);
@@ -77,11 +157,11 @@ export default function DiscoverPage() {
   };
 
   const handleDragStart = (e: React.MouseEvent | React.TouchEvent) => {
-    if (!cardRef.current) return;
+    if (!cardRef.current || detailedViewUser) return;
     setIsDragging(true);
     const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
     setStartX(clientX);
-    cardRef.current.style.transition = 'none';
+    if(cardRef.current) cardRef.current.style.transition = 'none';
   };
 
   const handleDragMove = (e: React.MouseEvent | React.TouchEvent) => {
@@ -108,6 +188,12 @@ export default function DiscoverPage() {
     setIsDragging(false);
     setDragOffset(0);
   };
+  
+  const handleClick = () => {
+    if (!isDragging && Math.abs(dragOffset) < 5) {
+      setDetailedViewUser(currentUser);
+    }
+  };
 
   const reloadUsers = () => {
     setDisplayedUsers(sortedAndFilteredUsers);
@@ -119,6 +205,7 @@ export default function DiscoverPage() {
   const cardStyle = swipeState ? {} : { transform: `translateX(${dragOffset}px) rotate(${dragOffset/20}deg)`, transition: isDragging ? 'none' : 'transform 0.3s ease-out' };
 
   return (
+    <>
     <div 
         className={cn("flex flex-col h-screen overflow-hidden", currentUser ? "bg-black" : "bg-gradient-to-b from-rose-50 to-white dark:from-rose-950/20 dark:to-background")}
         onMouseMove={handleDragMove}
@@ -132,13 +219,14 @@ export default function DiscoverPage() {
                  <div
                     ref={cardRef}
                     className={cn(
-                        "w-full max-w-sm h-[80vh] max-h-[700px] relative cursor-grab",
+                        "w-full max-w-sm h-[80vh] max-h-[700px] relative cursor-pointer",
                         isDragging && "cursor-grabbing",
                         swipeState === 'right' && 'animate-swipe-out-right',
                         swipeState === 'left' && 'animate-swipe-out-left',
                     )}
                     onMouseDown={handleDragStart}
                     onTouchStart={handleDragStart}
+                    onClick={handleClick}
                     style={cardStyle}
                  >
                     <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl bg-card">
@@ -176,17 +264,6 @@ export default function DiscoverPage() {
                             <h2 className="text-3xl font-bold">{currentUser.name}, {currentUser.age}</h2>
                             <p className="text-md text-slate-300 mt-1">{currentUser.distance}</p>
                             <p className="mt-2 text-slate-200 line-clamp-2">{currentUser.bio}</p>
-                            <div className="flex flex-wrap gap-2 mt-4">
-                                {currentUser.interests.map(interest => (
-                                    <Badge key={interest} variant="secondary" className="bg-white/20 text-white backdrop-blur-sm border-0">{interest}</Badge>
-                                ))}
-                            </div>
-                             {currentUser.playlists.map((playlist) => (
-                                <a key={playlist.name} href={playlist.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 mt-4 text-pink-400 font-semibold hover:text-pink-300 transition-colors">
-                                    <Music className="w-5 h-5"/>
-                                    <span>{playlist.name}</span>
-                                </a>
-                            ))}
                         </div>
                     </div>
                 </div>
@@ -218,10 +295,14 @@ export default function DiscoverPage() {
                 <Button onClick={() => handleSwipe('right')} variant="outline" size="icon" className="w-20 h-20 rounded-full bg-card/80 border-green-500/50 hover:bg-card text-green-500" disabled={!currentUser || isDragging}>
                     <Heart className="w-10 h-10" />
                 </Button>
-                <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-card/80 border-purple-500/50 hover:bg-card text-purple-500" disabled={!currentUser || isDragging}>
-                    <span className="font-bold text-lg">i</span>
+                <Button onClick={() => setDetailedViewUser(currentUser)} variant="outline" size="icon" className="w-16 h-16 rounded-full bg-card/80 border-purple-500/50 hover:bg-card text-purple-500" disabled={!currentUser || isDragging}>
+                    <Info className="w-7 h-7" />
                 </Button>
             </div>
         )}
     </div>
+
+    {detailedViewUser && <ProfileDetailView user={detailedViewUser} onClose={() => setDetailedViewUser(null)} />}
+    </>
   );
+}

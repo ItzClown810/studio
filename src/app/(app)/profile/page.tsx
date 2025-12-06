@@ -9,32 +9,36 @@ import Link from 'next/link';
 export default function ProfilePage() {
   return (
     <div className="container mx-auto max-w-2xl px-4 py-8">
-      <div className="relative h-48 w-full">
-        <Image
-          src={currentUser.images[0]}
-          alt={currentUser.name}
-          fill
-          className="object-cover rounded-t-lg"
-          data-ai-hint={currentUser.imageHints[0]}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-        <div className="absolute bottom-4 right-4">
-          <Button asChild size="sm">
-            <Link href="/profile/edit">
-              <Edit className="mr-2 h-4 w-4" /> Edit Profile
-            </Link>
-          </Button>
-        </div>
-      </div>
-      <Card className="rounded-t-none border-t-0">
-        <CardHeader className="pt-8">
-            <div className="flex items-center gap-2">
+      <Card>
+        <CardHeader className="text-center">
+            <div className="relative h-32 w-32 mx-auto rounded-full overflow-hidden border-4 border-primary">
+                <Image
+                src={currentUser.images[0]}
+                alt={currentUser.name}
+                fill
+                className="object-cover"
+                data-ai-hint={currentUser.imageHints[0]}
+                />
+            </div>
+            <div className="flex items-center gap-2 justify-center pt-4">
                 <CardTitle className="text-3xl font-bold">{currentUser.name}, {currentUser.age}</CardTitle>
                  <ShieldCheck className="h-7 w-7 text-blue-500" /> 
             </div>
           <p className="text-muted-foreground pt-2">{currentUser.bio}</p>
         </CardHeader>
         <CardContent className="space-y-6">
+            <div className="flex justify-center gap-2">
+                <Button asChild>
+                    <Link href="/profile/edit">
+                    <Edit className="mr-2 h-4 w-4" /> Editar Perfil
+                    </Link>
+                </Button>
+                 <Button asChild variant="outline">
+                    <Link href="/profile/settings">
+                        <Settings className="mr-2 h-4 w-4" /> Definições
+                    </Link>
+                </Button>
+            </div>
           <div>
             <h3 className="font-semibold text-lg mb-3">My Interests</h3>
             <div className="flex flex-wrap gap-2">
@@ -72,10 +76,6 @@ export default function ProfilePage() {
                         <Bell className="mr-2 h-4 w-4" />
                         Notificações
                     </Link>
-                </Button>
-                <Button variant="ghost" className="w-full justify-start text-muted-foreground">
-                    <Settings className="mr-2 h-4 w-4" />
-                    Definições e Preferências
                 </Button>
            </div>
         </CardContent>
