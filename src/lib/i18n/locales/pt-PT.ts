@@ -5,6 +5,27 @@ export const ptPT = {
     loginButton: 'Iniciar Sessão',
     footer: 'Todos os direitos reservados.',
   },
+  login: {
+    title: 'Bem-vindo de Volta',
+    description: 'Inicie sessão para continuar a sua jornada musical.',
+    form: {
+      emailOrPhone: {
+        label: 'Email ou Telemóvel',
+        placeholder: 'Introduza o seu email ou telemóvel'
+      },
+      password: {
+        label: 'Palavra-passe'
+      }
+    },
+    toast: {
+        title: 'Sessão Iniciada!',
+        description: 'Bem-vindo de volta à Ritmaz.',
+    },
+    signupPrompt: {
+      text: 'Não tem uma conta?',
+      link: 'Registe-se aqui',
+    },
+  },
   signup: {
     title: 'Encontre o Seu Ritmo',
     description: 'Crie uma conta para começar a conhecer pessoas que partilham a sua vibe musical.',
@@ -18,6 +39,9 @@ export const ptPT = {
       },
       password: {
         label: 'Palavra-passe',
+      },
+      confirmPassword: {
+        label: 'Confirmar Palavra-passe'
       },
       phone: {
         label: 'Número de Telemóvel',
@@ -235,6 +259,18 @@ export const ptPT = {
         title: 'Rewinds Ilimitados',
         description: 'Volte atrás e mude o seu último deslize.',
       },
+      profileBoost: {
+        title: 'Boost Mensal de Perfil',
+        description: 'Seja um dos perfis de topo na sua área por 30 minutos.'
+      },
+      noAds: {
+        title: 'Experiência Sem Anúncios',
+        description: 'Desfrute do Ritmaz sem interrupções.'
+      },
+       archivedChats: {
+        title: 'Aceder a Conversas Arquivadas',
+        description: 'Leia e responda às suas conversas antigas.'
+      }
     },
     payment: {
         card: 'Pagar com Cartão',
@@ -256,7 +292,27 @@ export const ptPT = {
             description: "O seu perfil será mostrado a mais pessoas durante os próximos 30 minutos.",
         }
     },
-    cta: 'Upgrade'
+    cta: 'Upgrade',
+    comparison: {
+      title: 'Comparar Planos',
+      feature: 'Funcionalidade',
+      free: 'Grátis',
+      premium: 'Premium',
+      likes: 'Gostos',
+      likes_free: 'Limitados Diariamente',
+      likes_premium: 'Ilimitados',
+      rewinds: 'Rewinds',
+      rewinds_free: 'Nenhum',
+      rewinds_premium: 'Ilimitados',
+      see_likes: 'Ver Quem Gostou de Si',
+      boost: 'Boost de Perfil',
+      boost_free: 'Não disponível',
+      boost_premium: '1 por mês',
+      ads: 'Anúncios',
+      ads_free: 'Sim',
+      ads_premium: 'Não',
+      archived: 'Conversas Arquivadas'
+    }
   },
   profile: {
     editButton: 'Editar Perfil',

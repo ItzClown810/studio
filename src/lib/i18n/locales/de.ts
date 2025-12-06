@@ -609,3 +609,5 @@ export const de = {
     contact: 'Wenn Sie Fragen zu diesen Bedingungen haben, kontaktieren Sie uns bitte unter support@ritmaz.app.',
   }
 };
+
+    

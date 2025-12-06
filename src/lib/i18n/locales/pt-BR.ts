@@ -5,6 +5,27 @@ export const ptBR = {
     loginButton: 'Entrar',
     footer: 'Todos os direitos reservados.',
   },
+  login: {
+    title: 'Bem-vindo de Volta',
+    description: 'Faça login para continuar sua jornada musical.',
+    form: {
+      emailOrPhone: {
+        label: 'Email ou Telefone',
+        placeholder: 'Digite seu email ou telefone'
+      },
+      password: {
+        label: 'Senha'
+      }
+    },
+    toast: {
+        title: 'Logado!',
+        description: 'Bem-vindo de volta ao Ritmaz.',
+    },
+    signupPrompt: {
+      text: 'Não tem uma conta?',
+      link: 'Cadastre-se aqui',
+    },
+  },
   signup: {
     title: 'Encontre Seu Ritmo',
     description: 'Crie uma conta para começar a conhecer pessoas que compartilham sua vibe musical.',
@@ -18,6 +39,9 @@ export const ptBR = {
       },
       password: {
         label: 'Senha',
+      },
+      confirmPassword: {
+        label: 'Confirmar Senha'
       },
       phone: {
         label: 'Número de Telefone',
@@ -46,7 +70,7 @@ export const ptBR = {
             lesbian: 'Lésbica',
             bisexual: 'Bissexual',
             asexual: 'Assexual',
-            pansexual: 'Pansexual',
+            pansexual: 'Panssexual',
             preferNotToSay: 'Prefiro não dizer',
         }
       },
@@ -235,6 +259,18 @@ export const ptBR = {
         title: 'Rewinds Ilimitados',
         description: 'Volte e mude seu último deslize.',
       },
+      profileBoost: {
+        title: 'Boost Mensal de Perfil',
+        description: 'Seja um dos perfis principais da sua área por 30 minutos.'
+      },
+      noAds: {
+        title: 'Experiência Sem Anúncios',
+        description: 'Aproveite o Ritmaz sem interrupções.'
+      },
+       archivedChats: {
+        title: 'Acessar Conversas Arquivadas',
+        description: 'Leia e responda às suas conversas antigas.'
+      }
     },
     payment: {
         card: 'Pagar com Cartão',
@@ -256,7 +292,27 @@ export const ptBR = {
             description: "Seu perfil será mostrado para mais pessoas nos próximos 30 minutos.",
         }
     },
-    cta: 'Upgrade'
+    cta: 'Upgrade',
+    comparison: {
+      title: 'Comparar Planos',
+      feature: 'Recurso',
+      free: 'Grátis',
+      premium: 'Premium',
+      likes: 'Likes',
+      likes_free: 'Limitados Diariamente',
+      likes_premium: 'Ilimitados',
+      rewinds: 'Rewinds',
+      rewinds_free: 'Nenhum',
+      rewinds_premium: 'Ilimitados',
+      see_likes: 'Ver Quem Curtiu Você',
+      boost: 'Boost de Perfil',
+      boost_free: 'Não disponível',
+      boost_premium: '1 por mês',
+      ads: 'Anúncios',
+      ads_free: 'Sim',
+      ads_premium: 'Não',
+      archived: 'Conversas Arquivadas'
+    }
   },
   profile: {
     editButton: 'Editar Perfil',
@@ -455,7 +511,7 @@ export const ptBR = {
             lesbian: 'Lésbica',
             bisexual: 'Bissexual',
             asexual: 'Assexual',
-            pansexual: 'Pansexual',
+            pansexual: 'Panssexual',
         }
     },
     relationship: {
