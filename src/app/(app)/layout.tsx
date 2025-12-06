@@ -1,4 +1,5 @@
 import BottomNav from "@/components/BottomNav";
+import DiscoverHeader from "@/components/DiscoverHeader";
 
 export default function AppLayout({
   children,
@@ -7,6 +8,7 @@ export default function AppLayout({
 }) {
   return (
     <div className="min-h-screen bg-background">
+      <DiscoverHeader />
       <main className="pb-20 md:pb-0">{children}</main>
       <BottomNav />
     </div>

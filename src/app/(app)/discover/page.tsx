@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Heart, X, Music, User, Info, Rewind } from 'lucide-react';
+import { Heart, X, Music, User, Info, Rewind, RefreshCw } from 'lucide-react';
 import { users as initialUsers, User as UserType } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -35,11 +35,15 @@ export default function DiscoverPage() {
       setSwipeState(null);
     }, 500);
   };
+
+  const reloadUsers = () => {
+    setUsers(initialUsers);
+  }
   
   const currentUser = users[0];
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden bg-black">
+    <div className={cn("flex flex-col h-screen overflow-hidden", currentUser ? "bg-black" : "bg-gradient-to-b from-rose-50 to-white dark:from-rose-950/20 dark:to-background")}>
         <div className="flex-grow flex items-center justify-center p-4 relative">
             {currentUser ? (
                  <div
@@ -76,27 +80,38 @@ export default function DiscoverPage() {
                     </div>
                 </div>
             ) : (
-                <div className="text-center text-muted-foreground">
-                    <h3 className="text-2xl font-semibold text-white">That's everyone for now!</h3>
-                    <p className="mt-2">Check back later for new profiles.</p>
+                <div className="text-center text-foreground/80 flex flex-col items-center gap-6">
+                    <div className="w-32 h-32 bg-pink-100 dark:bg-pink-500/10 rounded-full flex items-center justify-center">
+                        <Music className="w-16 h-16 text-pink-500" />
+                    </div>
+                    <div className='space-y-2'>
+                        <h3 className="text-2xl font-semibold text-foreground">Sem mais perfis por agora</h3>
+                        <p className="max-w-xs">Volta mais tarde para descobrir novas pessoas com a tua vibe musical!</p>
+                    </div>
+                    <Button onClick={reloadUsers} size="lg" className="rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold">
+                        <RefreshCw className="mr-2 h-4 w-4" />
+                        Atualizar
+                    </Button>
                 </div>
             )}
         </div>
       
-        <div className="pb-24 md:pb-4 flex justify-center items-center gap-4">
-            <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-card/80 border-yellow-500/50 hover:bg-card text-yellow-500" disabled={!currentUser}>
-                <Rewind className="w-7 h-7" />
-            </Button>
-            <Button onClick={() => handleSwipe('left')} variant="outline" size="icon" className="w-20 h-20 rounded-full bg-card/80 border-red-500/50 hover:bg-card text-red-500" disabled={!currentUser}>
-                <X className="w-10 h-10" />
-            </Button>
-            <Button onClick={() => handleSwipe('right')} variant="outline" size="icon" className="w-20 h-20 rounded-full bg-card/80 border-green-500/50 hover:bg-card text-green-500" disabled={!currentUser}>
-                <Heart className="w-10 h-10" />
-            </Button>
-            <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-card/80 border-purple-500/50 hover:bg-card text-purple-500" disabled={!currentUser}>
-                <Info className="w-7 h-7" />
-            </Button>
-        </div>
+        {currentUser && (
+            <div className="pb-24 md:pb-4 flex justify-center items-center gap-4">
+                <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-card/80 border-yellow-500/50 hover:bg-card text-yellow-500" disabled={!currentUser}>
+                    <Rewind className="w-7 h-7" />
+                </Button>
+                <Button onClick={() => handleSwipe('left')} variant="outline" size="icon" className="w-20 h-20 rounded-full bg-card/80 border-red-500/50 hover:bg-card text-red-500" disabled={!currentUser}>
+                    <X className="w-10 h-10" />
+                </Button>
+                <Button onClick={() => handleSwipe('right')} variant="outline" size="icon" className="w-20 h-20 rounded-full bg-card/80 border-green-500/50 hover:bg-card text-green-500" disabled={!currentUser}>
+                    <Heart className="w-10 h-10" />
+                </Button>
+                <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-card/80 border-purple-500/50 hover:bg-card text-purple-500" disabled={!currentUser}>
+                    <Info className="w-7 h-7" />
+                </Button>
+            </div>
+        )}
     </div>
   );
 }
