@@ -81,6 +81,7 @@ export const ptPT = {
     messages: 'Caixa de Entrada',
     premium: 'Premium',
     profile: 'Perfil',
+    faq: 'FAQ',
   },
   discover: {
     musicScore: 'Pontuação Musical',
@@ -367,5 +368,31 @@ export const ptPT = {
         selectLabel: 'Selecionar Idioma',
         selectPlaceholder: 'Selecionar idioma',
     }
-  }
+  },
+  faq: {
+    title: 'Perguntas Frequentes',
+    description: 'Respostas às suas perguntas sobre o Ritmaz.',
+    questions: {
+        q1: {
+            question: 'Como funciona a Pontuação Musical?',
+            answer: 'A sua pontuação musical é calculada comparando os seus interesses musicais e playlists públicas com os de outros utilizadores. Uma pontuação mais alta significa maior compatibilidade musical!',
+        },
+        q2: {
+            question: 'O que acontece quando atinjo o meu limite diário de likes?',
+            answer: 'Os utilizadores padrão têm um limite diário de "Gostos". Para obter gostos ilimitados, pode fazer um upgrade para o Ritmaz Premium.',
+        },
+        q3: {
+            question: 'Como funcionam as conversas arquivadas?',
+            answer: 'Conversas que estiveram inativas por mais de 24 horas são automaticamente arquivadas. Apenas os utilizadores Premium podem aceder e responder às suas conversas arquivadas.',
+        },
+        q4: {
+            question: 'Como verifico o meu perfil?',
+            answer: 'Vá ao seu perfil e toque em "Verificar Perfil". Ser-lhe-á pedido que imite uma pose simples para confirmar que é uma pessoa real. Os perfis verificados recebem um selo.',
+        },
+    },
+    disclaimer: {
+        title: 'Aviso Legal',
+        content: 'O Ritmaz é uma plataforma que conecta pessoas através do amor pela música. No entanto, não somos responsáveis pelas ações, comportamento ou conteúdo partilhado pelos utilizadores na plataforma. Não realizamos verificações de antecedentes criminais dos nossos utilizadores. Você é o único responsável pelas suas interações com outros utilizadores. Encorajamo-lo a ter cautela e a usar o seu bom senso ao interagir com outros, tanto online como offline. Esteja seguro e tome decisões inteligentes.',
+    },
+  },
 };

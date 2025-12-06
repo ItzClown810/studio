@@ -81,6 +81,7 @@ export const de = {
     messages: 'Posteingang',
     premium: 'Premium',
     profile: 'Profil',
+    faq: 'FAQ',
   },
   discover: {
     musicScore: 'Musik-Score',
@@ -367,5 +368,31 @@ export const de = {
         selectLabel: 'Sprache auswählen',
         selectPlaceholder: 'Sprache auswählen',
     }
-  }
+  },
+  faq: {
+    title: 'Häufig gestellte Fragen',
+    description: 'Antworten auf Ihre Fragen zu Ritmaz.',
+    questions: {
+        q1: {
+            question: 'Wie funktioniert der Musik-Score?',
+            answer: 'Ihr Musik-Score wird berechnet, indem Ihre Musikinteressen und öffentlichen Playlists mit denen anderer Benutzer verglichen werden. Ein höherer Score bedeutet eine höhere musikalische Kompatibilität!',
+        },
+        q2: {
+            question: 'Was passiert, wenn ich mein tägliches Like-Limit erreiche?',
+            answer: 'Standardbenutzer haben ein tägliches Limit an "Likes". Um unbegrenzte Likes zu erhalten, können Sie auf Ritmaz Premium upgraden.',
+        },
+        q3: {
+            question: 'Wie funktionieren archivierte Chats?',
+            answer: 'Chats, die länger als 24 Stunden inaktiv waren, werden automatisch archiviert. Nur Premium-Benutzer können auf ihre archivierten Chats zugreifen und diese fortsetzen.',
+        },
+        q4: {
+            question: 'Wie verifiziere ich mein Profil?',
+            answer: 'Gehen Sie zu Ihrem Profil und tippen Sie auf "Profil verifizieren". Sie werden aufgefordert, eine einfache Pose nachzuahmen, um zu bestätigen, dass Sie eine echte Person sind. Verifizierte Profile erhalten ein Abzeichen.',
+        },
+    },
+    disclaimer: {
+        title: 'Haftungsausschluss',
+        content: 'Ritmaz ist eine Plattform, die Menschen durch ihre Liebe zur Musik verbindet. Wir sind jedoch nicht verantwortlich für die Handlungen, das Verhalten oder den Inhalt, den Benutzer auf der Plattform teilen. Wir führen keine kriminellen Hintergrundüberprüfungen unserer Benutzer durch. Sie sind allein verantwortlich für Ihre Interaktionen mit anderen Benutzern. Wir empfehlen Ihnen, Vorsicht walten zu lassen und Ihr bestes Urteilsvermögen bei der Interaktion mit anderen sowohl online als auch offline zu verwenden. Seien Sie sicher und treffen Sie kluge Entscheidungen.',
+    },
+  },
 };

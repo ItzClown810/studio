@@ -23,6 +23,7 @@ export default function Header() {
     if (pathname.startsWith('/profile/edit')) return t.profile.editButton;
     if (pathname.startsWith('/profile')) return t.nav.profile;
     if (pathname.startsWith('/chat')) return t.chat.title;
+    if (pathname.startsWith('/faq')) return t.nav.faq;
     return 'Ritmaz';
   };
 

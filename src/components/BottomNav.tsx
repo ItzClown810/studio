@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Flame, Compass, Crown, User, MessageSquare } from 'lucide-react';
+import { Flame, Compass, Crown, User, MessageSquare, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/lib/i18n/context';
 
@@ -16,6 +16,7 @@ export default function BottomNav() {
     { href: '/messages', label: t.nav.messages, icon: MessageSquare },
     { href: '/premium', label: t.nav.premium, icon: Crown, premium: true },
     { href: '/profile', label: t.nav.profile, icon: User },
+    { href: '/faq', label: t.nav.faq, icon: Info },
   ];
 
   return (
@@ -37,7 +38,7 @@ export default function BottomNav() {
                     isActive && (item.href === '/discover' || item.href === '/messages') && 'fill-current',
                     item.premium && 'text-yellow-400'
                 )} />
-                <span className={cn("text-xs font-medium", isActive ? "text-primary" : "text-muted-foreground")}>{item.label}</span>
+                <span className={cn("text-xs font-medium text-center", isActive ? "text-primary" : "text-muted-foreground")}>{item.label}</span>
               </div>
             </Link>
           );

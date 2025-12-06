@@ -81,6 +81,7 @@ export const enUS = {
     messages: 'Inbox',
     premium: 'Premium',
     profile: 'Profile',
+    faq: 'FAQ',
   },
   discover: {
     musicScore: 'Music Score',
@@ -367,5 +368,31 @@ export const enUS = {
         selectLabel: 'Select Language',
         selectPlaceholder: 'Select language',
     }
-  }
+  },
+  faq: {
+    title: 'Frequently Asked Questions',
+    description: 'Answers to your questions about Ritmaz.',
+    questions: {
+        q1: {
+            question: 'How does the Music Score work?',
+            answer: 'Your music score is calculated by comparing your music interests and public playlists with other users. A higher score means higher musical compatibility!',
+        },
+        q2: {
+            question: 'What happens when I run out of daily likes?',
+            answer: 'Standard users have a daily limit on "Likes". To get unlimited likes, you can upgrade to Ritmaz Premium.',
+        },
+        q3: {
+            question: 'How do archived chats work?',
+            answer: 'Chats that have been inactive for more than 24 hours are automatically archived. Only Premium users can access and reply to their archived chats.',
+        },
+        q4: {
+            question: 'How do I verify my profile?',
+            answer: 'Go to your profile and tap "Verify Profile". You\'ll be asked to mimic a simple pose to confirm you are a real person. Verified profiles get a badge.',
+        },
+    },
+    disclaimer: {
+        title: 'Disclaimer',
+        content: 'Ritmaz is a platform that connects people through their love of music. However, we are not responsible for the actions, behavior, or content shared by users on the platform. We do not conduct criminal background checks on our users. You are solely responsible for your interactions with other users. We encourage you to use caution and exercise your best judgment when interacting with others, both online and offline. Be safe and make smart choices.',
+    },
+  },
 };

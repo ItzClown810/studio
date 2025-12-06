@@ -81,6 +81,7 @@ export const fr = {
     messages: 'Boîte de réception',
     premium: 'Premium',
     profile: 'Profil',
+    faq: 'FAQ',
   },
   discover: {
     musicScore: 'Score musical',
@@ -367,5 +368,31 @@ export const fr = {
         selectLabel: 'Sélectionner la langue',
         selectPlaceholder: 'Sélectionner la langue',
     }
-  }
+  },
+  faq: {
+    title: 'Questions fréquemment posées',
+    description: 'Réponses à vos questions sur Ritmaz.',
+    questions: {
+        q1: {
+            question: 'Comment fonctionne le score musical ?',
+            answer: 'Votre score musical est calculé en comparant vos intérêts musicaux et vos playlists publiques avec ceux des autres utilisateurs. Un score plus élevé signifie une plus grande compatibilité musicale !',
+        },
+        q2: {
+            question: 'Que se passe-t-il lorsque j\'atteins ma limite de likes quotidiens ?',
+            answer: 'Les utilisateurs standard ont une limite quotidienne de "Likes". Pour obtenir des likes illimités, vous pouvez passer à Ritmaz Premium.',
+        },
+        q3: {
+            question: 'Comment fonctionnent les discussions archivées ?',
+            answer: 'Les discussions inactives depuis plus de 24 heures sont automatiquement archivées. Seuls les utilisateurs Premium peuvent accéder à leurs discussions archivées et y répondre.',
+        },
+        q4: {
+            question: 'Comment puis-je vérifier mon profil ?',
+            answer: 'Allez sur votre profil et appuyez sur "Vérifier le profil". Il vous sera demandé d\'imiter une pose simple pour confirmer que vous êtes une personne réelle. Les profils vérifiés obtiennent un badge.',
+        },
+    },
+    disclaimer: {
+        title: 'Avis de non-responsabilité',
+        content: 'Ritmaz est une plateforme qui met en relation des personnes grâce à leur amour de la musique. Cependant, nous ne sommes pas responsables des actions, du comportement ou du contenu partagé par les utilisateurs sur la plateforme. Nous ne procédons pas à des vérifications d\'antécédents criminels de nos utilisateurs. Vous êtes seul responsable de vos interactions avec les autres utilisateurs. Nous vous encourageons à faire preuve de prudence et à exercer votre meilleur jugement lors de vos interactions avec autrui, en ligne et hors ligne. Soyez prudent et prenez des décisions intelligentes.',
+    },
+  },
 };

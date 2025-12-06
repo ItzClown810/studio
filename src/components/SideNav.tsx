@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Flame, Compass, Crown, User, MessageSquare } from 'lucide-react';
+import { Flame, Compass, Crown, User, MessageSquare, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Logo from './Logo';
 import { Button } from './ui/button';
@@ -18,6 +18,7 @@ export default function SideNav() {
     { href: '/messages', label: t.nav.messages, icon: MessageSquare },
     { href: '/premium', label: t.nav.premium, icon: Crown, premium: true },
     { href: '/profile', label: t.nav.profile, icon: User },
+    { href: '/faq', label: t.nav.faq, icon: Info },
   ];
 
   return (

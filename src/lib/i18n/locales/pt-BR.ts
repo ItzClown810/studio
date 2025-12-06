@@ -81,6 +81,7 @@ export const ptBR = {
     messages: 'Caixa de Entrada',
     premium: 'Premium',
     profile: 'Perfil',
+    faq: 'FAQ',
   },
   discover: {
     musicScore: 'Pontuação Musical',
@@ -367,5 +368,31 @@ export const ptBR = {
         selectLabel: 'Selecionar Idioma',
         selectPlaceholder: 'Selecionar idioma',
     }
-  }
+  },
+  faq: {
+    title: 'Perguntas Frequentes',
+    description: 'Respostas para suas perguntas sobre o Ritmaz.',
+    questions: {
+        q1: {
+            question: 'Como funciona a Pontuação Musical?',
+            answer: 'Sua pontuação musical é calculada comparando seus interesses musicais e playlists públicas com os de outros usuários. Uma pontuação mais alta significa maior compatibilidade musical!',
+        },
+        q2: {
+            question: 'O que acontece quando eu atinjo meu limite diário de likes?',
+            answer: 'Usuários padrão têm um limite diário de "Likes". Para obter likes ilimitados, você pode fazer um upgrade para o Ritmaz Premium.',
+        },
+        q3: {
+            question: 'Como funcionam as conversas arquivadas?',
+            answer: 'Conversas que estão inativas por mais de 24 horas são automaticamente arquivadas. Apenas usuários Premium podem acessar e responder às suas conversas arquivadas.',
+        },
+        q4: {
+            question: 'Como eu verifico meu perfil?',
+            answer: 'Vá para o seu perfil e toque em "Verificar Perfil". Você será solicitado a imitar uma pose simples para confirmar que você é uma pessoa real. Perfis verificados recebem um selo.',
+        },
+    },
+    disclaimer: {
+        title: 'Aviso Legal',
+        content: 'O Ritmaz é uma plataforma que conecta pessoas através do amor pela música. No entanto, não somos responsáveis pelas ações, comportamento ou conteúdo compartilhado pelos usuários na plataforma. Não realizamos verificações de antecedentes criminais de nossos usuários. Você é o único responsável por suas interações com outros usuários. Encorajamos você a ter cautela e usar seu bom senso ao interagir com outras pessoas, tanto online quanto offline. Fique seguro e tome decisões inteligentes.',
+    },
+  },
 };

@@ -155,8 +155,9 @@ export type Message = {
   id: string;
   senderId: string;
   text: string;
-  timestamp: string; // Used for display
-  date: Date; // Used for logic
+  timestamp: string;
+  date: Date;
+  read?: boolean;
 };
 
 export type ChatThread = {
@@ -169,15 +170,16 @@ export const chats: Record<string, ChatThread> = {
   'match-1': {
     lastMessageAt: new Date(new Date().setHours(new Date().getHours() - 1)),
     messages: [
-      { id: 'msg-1-1', senderId: 'current-user', text: 'Hey Chloe! Love your taste in music. That lo-fi playlist is fire.', timestamp: '10:30 AM', date: new Date(new Date().setHours(10, 30, 0)) },
+      { id: 'msg-1-1', senderId: 'current-user', text: 'Hey Chloe! Love your taste in music. That lo-fi playlist is fire.', timestamp: '10:30 AM', date: new Date(new Date().setHours(10, 30, 0)), read: true },
       { id: 'msg-1-2', senderId: 'match-1', text: 'Hey! Thanks so much! Glad you like it :) You\'ve got some great indie picks on yours!', timestamp: '10:32 AM', date: new Date(new Date().setHours(10, 32, 0)) },
+      { id: 'msg-1-3', senderId: 'current-user', text: 'For sure! We should trade some more recommendations.', timestamp: '10:35 AM', date: new Date(new Date().setHours(10, 35, 0)), read: false },
     ],
   },
   'match-2': {
     lastMessageAt: new Date(new Date().setDate(new Date().getDate() - 2)),
      messages: [
        { id: 'msg-2-1', senderId: 'match-2', text: 'A fellow DJ! We should spin together sometime.', timestamp: '2 days ago', date: new Date(new Date().setDate(new Date().getDate() - 2)) },
-       { id: 'msg-2-2', senderId: 'current-user', text: 'For sure! I\'m always down for a b2b session.', timestamp: '2 days ago', date: new Date(new Date().setDate(new Date().getDate() - 2)) },
+       { id: 'msg-2-2', senderId: 'current-user', text: 'For sure! I\'m always down for a b2b session.', timestamp: '2 days ago', date: new Date(new Date().setDate(new Date().getDate() - 2)), read: true },
     ],
   },
   'match-3': {

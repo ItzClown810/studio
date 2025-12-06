@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, Send, Mic, Sparkles } from 'lucide-react';
+import { ChevronLeft, Send, Mic, Sparkles, Check, CheckCheck } from 'lucide-react';
 import { chats, matches, currentUser } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -11,12 +11,14 @@ import { cn } from '@/lib/utils';
 import { getIcebreaker } from '@/ai/flows/icebreaker-flow';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/lib/i18n/context';
+import { useUserStore } from '@/hooks/use-user-store';
 
 
 export default function ChatPage({ params }: { params: { id: string } }) {
   const { id } = params;
   const { toast } = useToast();
   const { t } = useTranslation();
+  const { isPremium } = useUserStore();
   const matchInfo = matches.find(m => m.id === id || `match-${m.id.split('-')[1]}` === id) || matches[0];
   const chatHistory = chats[id]?.messages || [];
   const [message, setMessage] = useState('');
@@ -41,6 +43,13 @@ export default function ChatPage({ params }: { params: { id: string } }) {
       setLoadingIcebreaker(false);
     }
   };
+  
+  const ReadReceipt = ({ isRead }: { isRead?: boolean }) => {
+    if (isPremium) {
+      return isRead ? <CheckCheck className="h-4 w-4 text-blue-500" /> : <Check className="h-4 w-4 text-muted-foreground" />;
+    }
+    return <Check className="h-4 w-4 text-muted-foreground" />;
+  };
 
   return (
     <div className="h-screen flex flex-col bg-background">
@@ -59,7 +68,7 @@ export default function ChatPage({ params }: { params: { id: string } }) {
       </header>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-6">
+      <div className="flex-1 overflow-y-auto p-4 space-y-2">
         {chatHistory.map((message) => (
           <div
             key={message.id}
@@ -77,6 +86,15 @@ export default function ChatPage({ params }: { params: { id: string } }) {
               )}
             >
               <p>{message.text}</p>
+                 <div className="flex items-center justify-end gap-1.5 mt-1.5">
+                    <span className={cn(
+                        "text-xs",
+                         message.senderId === 'current-user' ? 'text-primary-foreground/70' : 'text-muted-foreground'
+                    )}>
+                        {message.timestamp}
+                    </span>
+                    {message.senderId === 'current-user' && <ReadReceipt isRead={message.read} />}
+                </div>
             </div>
           </div>
         ))}
