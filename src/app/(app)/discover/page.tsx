@@ -117,7 +117,7 @@ export function ProfileDetailView({ user, onClose }: { user: UserWithCompatibili
 export default function DiscoverPage() {
   const [swipeState, setSwipeState] = useState<'left' | 'right' | null>(null);
   const { toast } = useToast();
-  const { distance, ageRange, unit } = useFilterStore();
+  const { distance, ageRange, unit, gender, orientation } = useFilterStore();
   const { isPremium, likes, useLike } = useUserStore();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [detailedViewUser, setDetailedViewUser] = useState<UserWithCompatibility | null>(null);
@@ -144,7 +144,9 @@ export default function DiscoverPage() {
 
         const isWithinDistance = distanceInKm <= maxDistanceInKm;
         const isWithinAge = user.age >= ageRange[0] && user.age <= ageRange[1];
-        
+        const isMatchingGender = gender === 'all' || user.gender === gender;
+        const isMatchingOrientation = orientation === 'all' || user.orientation === orientation;
+
         let displayDistance: string;
         if (unit === 'km') {
             displayDistance = `${Math.round(distanceInKm)} km ${t.discover.distance.away}`;
@@ -153,7 +155,7 @@ export default function DiscoverPage() {
             displayDistance = `${Math.round(distanceInMi)} miles ${t.discover.distance.away}`;
         }
 
-        if (isWithinDistance && isWithinAge) {
+        if (isWithinDistance && isWithinAge && isMatchingGender && isMatchingOrientation) {
           return {
             ...user,
             distance: displayDistance,
@@ -164,7 +166,7 @@ export default function DiscoverPage() {
       })
       .filter((user): user is UserType & { compatibility: number } => user !== null)
       .sort((a, b) => b.compatibility - a.compatibility);
-  }, [distance, ageRange, unit, t]);
+  }, [distance, ageRange, unit, gender, orientation, t]);
 
   const [displayedUsers, setDisplayedUsers] = useState<UserWithCompatibility[]>(sortedAndFilteredUsers);
 

@@ -13,6 +13,8 @@ export type User = {
   interests: string[];
   playlists: Playlist[];
   distance: string;
+  gender: 'woman' | 'man' | 'non-binary';
+  orientation: 'straight' | 'gay' | 'lesbian' | 'bisexual' | 'asexual' | 'pansexual';
   favoriteSong: {
     title: string;
     artist: string;
@@ -28,6 +30,8 @@ export const currentUser = {
     imageHints: ['man piano'],
     interests: ['Hip-Hop', 'Electronic', 'Coding', 'Coffee', 'Indie'],
     playlists: [{ name: 'Focus Flow', url: '#' }, { name: 'Indie Jams', url: '#' }],
+    gender: 'man' as const,
+    orientation: 'straight' as const,
     favoriteSong: { title: 'N.Y. State of Mind', artist: 'Nas' },
 };
 
@@ -42,6 +46,8 @@ export const users: User[] = [
     interests: ['Indie', 'Songwriting', 'Live Gigs', 'Vinyl Collecting'],
     playlists: [{ name: 'Indie Jams', url: '#' }],
     distance: '2 miles away',
+    gender: 'man',
+    orientation: 'bisexual',
     favoriteSong: { title: 'New Slang', artist: 'The Shins' },
   },
   {
@@ -54,6 +60,8 @@ export const users: User[] = [
     interests: ['Lo-fi', 'R&B', 'Music Production', 'Art Galleries', 'Hip-Hop'],
     playlists: [{ name: 'Late Night Beats', url: '#' }, { name: 'Focus Flow', url: '#' }],
     distance: '5 miles away',
+    gender: 'woman',
+    orientation: 'straight',
     favoriteSong: { title: 'Affection', artist: 'Jinsang' },
   },
   {
@@ -66,6 +74,8 @@ export const users: User[] = [
     interests: ['Techno', 'House', 'DJing', 'Festivals', 'Electronic'],
     playlists: [{ name: 'Deep House Vibes', url: '#' }],
     distance: '8 miles away',
+    gender: 'man',
+    orientation: 'gay',
     favoriteSong: { title: 'Losing It', artist: 'FISHER' },
   },
   {
@@ -78,6 +88,8 @@ export const users: User[] = [
     interests: ['Pop', '90s Rock', 'Karaoke', 'Concerts'],
     playlists: [{ name: 'Feel-Good Pop', url: '#' }],
     distance: '1 mile away',
+    gender: 'woman',
+    orientation: 'straight',
     favoriteSong: { title: '...Baby One More Time', artist: 'Britney Spears' },
   },
   {
@@ -90,6 +102,8 @@ export const users: User[] = [
     interests: ['Electronic', 'Salsa', 'Dance', 'Travel'],
     playlists: [{ name: 'Dance All Night', url: '#' }],
     distance: '3 miles away',
+    gender: 'woman',
+    orientation: 'pansexual',
     favoriteSong: { title: 'Danza Kuduro', artist: 'Don Omar' },
   },
   {
@@ -102,7 +116,23 @@ export const users: User[] = [
     interests: ['Classic Rock', 'Blues', 'Live Music', 'Whiskey Bars'],
     playlists: [{ name: 'Rock Classics', url: '#' }],
     distance: '6 miles away',
+    gender: 'man',
+    orientation: 'straight',
     favoriteSong: { title: 'Stairway to Heaven', artist: 'Led Zeppelin' },
+  },
+   {
+    id: 'user-9',
+    name: 'Kai',
+    age: 24,
+    bio: 'Exploring identity through art and music. Non-binary and pansexual. Let\'s talk about weird music and deep thoughts.',
+    images: ['https://picsum.photos/seed/user9/800/1200'],
+    imageHints: ['person painting'],
+    interests: ['Experimental', 'Art', 'Philosophy', 'Indie'],
+    playlists: [{ name: 'Mind-Benders', url: '#' }],
+    distance: '4 miles away',
+    gender: 'non-binary',
+    orientation: 'pansexual',
+    favoriteSong: { title: 'Pyramid Song', artist: 'Radiohead' },
   },
 ];
 

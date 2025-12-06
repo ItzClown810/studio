@@ -23,6 +23,14 @@ export const ptBR = {
         label: 'Data de Nascimento',
         placeholder: 'Selecione uma data',
       },
+      gender: {
+        label: 'Gênero',
+        placeholder: 'Selecione um gênero'
+      },
+      orientation: {
+        label: 'Orientação Sexual',
+        placeholder: 'Selecione uma orientação'
+      },
       playlist: {
         label: 'Playlist Favorita',
         description: 'Compartilhe um link para sua playlist favorita no Spotify ou YouTube Music.',
@@ -291,6 +299,14 @@ export const ptBR = {
     },
     ageRange: {
       label: 'Faixa Etária',
+    },
+    gender: {
+        label: 'Gênero',
+        placeholder: 'Todos'
+    },
+    orientation: {
+        label: 'Orientação',
+        placeholder: 'Todas'
     },
     applyButton: 'Aplicar Filtros',
   },

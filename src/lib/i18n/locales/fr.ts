@@ -23,6 +23,14 @@ export const fr = {
         label: 'Date de naissance',
         placeholder: 'Sélectionnez une date',
       },
+      gender: {
+        label: 'Genre',
+        placeholder: 'Sélectionnez un genre'
+      },
+      orientation: {
+        label: 'Orientation sexuelle',
+        placeholder: 'Sélectionnez une orientation'
+      },
       playlist: {
         label: 'Playlist préférée',
         description: 'Partagez un lien vers votre playlist préférée sur Spotify ou YouTube Music.',
@@ -291,6 +299,14 @@ export const fr = {
     },
     ageRange: {
       label: 'Tranche d\'âge',
+    },
+    gender: {
+        label: 'Genre',
+        placeholder: 'Tous'
+    },
+    orientation: {
+        label: 'Orientation',
+        placeholder: 'Toutes'
     },
     applyButton: 'Appliquer les filtres',
   },

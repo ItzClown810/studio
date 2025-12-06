@@ -23,6 +23,14 @@ export const ptPT = {
         label: 'Data de Nascimento',
         placeholder: 'Selecione uma data',
       },
+      gender: {
+        label: 'Género',
+        placeholder: 'Selecione um género'
+      },
+      orientation: {
+        label: 'Orientação Sexual',
+        placeholder: 'Selecione uma orientação'
+      },
       playlist: {
         label: 'Playlist Favorita',
         description: 'Partilhe um link para a sua playlist favorita no Spotify ou YouTube Music.',
@@ -291,6 +299,14 @@ export const ptPT = {
     },
     ageRange: {
       label: 'Faixa Etária',
+    },
+    gender: {
+        label: 'Género',
+        placeholder: 'Todos'
+    },
+    orientation: {
+        label: 'Orientação',
+        placeholder: 'Todas'
     },
     applyButton: 'Aplicar Filtros',
   },

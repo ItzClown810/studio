@@ -15,9 +15,10 @@ import { useFilterStore } from '@/hooks/use-filter-store';
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { MI_TO_KM } from '@/lib/utils';
 import { useTranslation } from '@/lib/i18n/context';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 
 export default function FilterSheet() {
-  const { isOpen, onClose, distance, setDistance, ageRange, setAgeRange, unit, setUnit } = useFilterStore();
+  const { isOpen, onClose, distance, setDistance, ageRange, setAgeRange, unit, setUnit, gender, setGender, orientation, setOrientation } = useFilterStore();
   const { t } = useTranslation();
 
   const handleAgeChange = (newRange: number[]) => {
@@ -30,7 +31,7 @@ export default function FilterSheet() {
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent>
+      <SheetContent className="overflow-y-auto">
         <SheetHeader>
           <SheetTitle>{t.filters.title}</SheetTitle>
           <SheetDescription>
@@ -78,6 +79,37 @@ export default function FilterSheet() {
               value={ageRange}
               onValueChange={handleAgeChange}
             />
+          </div>
+          <div className="space-y-4">
+            <Label htmlFor="gender-filter" className="text-lg font-semibold">{t.filters.gender.label}</Label>
+            <Select value={gender} onValueChange={setGender}>
+                <SelectTrigger id="gender-filter">
+                    <SelectValue placeholder={t.filters.gender.placeholder} />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="all">All</SelectItem>
+                    <SelectItem value="woman">Woman</SelectItem>
+                    <SelectItem value="man">Man</SelectItem>
+                    <SelectItem value="non-binary">Non-binary</SelectItem>
+                </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-4">
+            <Label htmlFor="orientation-filter" className="text-lg font-semibold">{t.filters.orientation.label}</Label>
+            <Select value={orientation} onValueChange={setOrientation}>
+                <SelectTrigger id="orientation-filter">
+                    <SelectValue placeholder={t.filters.orientation.placeholder} />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="all">All</SelectItem>
+                    <SelectItem value="straight">Straight</SelectItem>
+                    <SelectItem value="gay">Gay</SelectItem>
+                    <SelectItem value="lesbian">Lesbian</SelectItem>
+                    <SelectItem value="bisexual">Bisexual</SelectItem>
+                    <SelectItem value="asexual">Asexual</SelectItem>
+                    <SelectItem value="pansexual">Pansexual</SelectItem>
+                </SelectContent>
+            </Select>
           </div>
         </div>
         <SheetFooter>

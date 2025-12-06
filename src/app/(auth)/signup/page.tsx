@@ -14,6 +14,13 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { Input } from '@/components/ui/input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Calendar } from '@/components/ui/calendar';
@@ -44,6 +51,12 @@ const formSchema = z.object({
         const eighteenYearsAgo = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
         return date <= eighteenYearsAgo;
     }, { message: 'You must be at least 18 years old.' }),
+    gender: z.string({
+        required_error: "Please select a gender."
+    }),
+    orientation: z.string({
+        required_error: "Please select a sexual orientation."
+    }),
     playlistUrl: z.string().url({ message: "Please enter a valid URL." }).refine(
         (url) => url.includes('spotify.com') || url.includes('music.youtube.com'),
         "URL must be from Spotify or YouTube Music."
@@ -168,6 +181,54 @@ export default function SignupPage() {
                     </Popover>
                     <FormMessage />
                 </FormItem>
+                )}
+            />
+             <FormField
+                control={form.control}
+                name="gender"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>{t.signup.form.gender.label}</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                        <SelectTrigger>
+                            <SelectValue placeholder={t.signup.form.gender.placeholder} />
+                        </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            <SelectItem value="man">Man</SelectItem>
+                            <SelectItem value="woman">Woman</SelectItem>
+                            <SelectItem value="non-binary">Non-binary</SelectItem>
+                        </SelectContent>
+                    </Select>
+                    <FormMessage />
+                    </FormItem>
+                )}
+            />
+            <FormField
+                control={form.control}
+                name="orientation"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>{t.signup.form.orientation.label}</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                        <SelectTrigger>
+                            <SelectValue placeholder={t.signup.form.orientation.placeholder} />
+                        </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            <SelectItem value="straight">Straight</SelectItem>
+                            <SelectItem value="gay">Gay</SelectItem>
+                            <SelectItem value="lesbian">Lesbian</SelectItem>
+                            <SelectItem value="bisexual">Bisexual</SelectItem>
+                            <SelectItem value="asexual">Asexual</SelectItem>
+                            <SelectItem value="pansexual">Pansexual</SelectItem>
+                            <SelectItem value="prefer-not-to-say">Prefer not to say</SelectItem>
+                        </SelectContent>
+                    </Select>
+                    <FormMessage />
+                    </FormItem>
                 )}
             />
             <FormField
