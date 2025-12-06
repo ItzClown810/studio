@@ -5,6 +5,27 @@ export const hi = {
     loginButton: 'लॉग इन करें',
     footer: 'सभी अधिकार सुरक्षित।',
   },
+  login: {
+    title: 'वापस स्वागत है',
+    description: 'अपनी संगीत यात्रा जारी रखने के लिए लॉग इन करें।',
+    form: {
+      emailOrPhone: {
+        label: 'ईमेल या फोन',
+        placeholder: 'अपना ईमेल या फोन नंबर दर्ज करें'
+      },
+      password: {
+        label: 'पासवर्ड'
+      }
+    },
+    toast: {
+        title: 'लॉग इन किया!',
+        description: 'Ritmaz में वापस स्वागत है।',
+    },
+    signupPrompt: {
+      text: 'खाता नहीं है?',
+      link: 'यहां साइन अप करें',
+    },
+  },
   signup: {
     title: 'अपनी लय खोजें',
     description: 'अपनी संगीत की भावना साझा करने वाले लोगों से मिलना शुरू करने के लिए एक खाता बनाएं।',
@@ -18,6 +39,9 @@ export const hi = {
       },
       password: {
         label: 'पासवर्ड',
+      },
+      confirmPassword: {
+        label: 'पासवर्ड की पुष्टि कीजिये'
       },
       phone: {
         label: 'फोन नंबर',
@@ -235,6 +259,18 @@ export const hi = {
         title: 'असीमित रिवाइंड',
         description: 'वापस जाएं और अपना अंतिम स्वाइप बदलें।',
       },
+      profileBoost: {
+        title: 'मासिक प्रोफ़ाइल बूस्ट',
+        description: '30 मिनट के लिए अपने क्षेत्र के शीर्ष प्रोफाइल में से एक बनें।'
+      },
+      noAds: {
+        title: 'विज्ञापन-मुक्त अनुभव',
+        description: 'बिना किसी रुकावट के Ritmaz का आनंद लें।'
+      },
+       archivedChats: {
+        title: 'संग्रहीत चैट तक पहुंचें',
+        description: 'अपनी पुरानी बातचीत पढ़ें और उनका जवाब दें।'
+      }
     },
     payment: {
         card: 'कार्ड से भुगतान करें',
@@ -256,7 +292,27 @@ export const hi = {
             description: "अगले 30 मिनट के लिए आपका प्रोफ़ाइल अधिक लोगों को दिखाया जाएगा।",
         }
     },
-    cta: 'अपग्रेड'
+    cta: 'अपग्रेड',
+    comparison: {
+      title: 'योजनाओं की तुलना करें',
+      feature: 'सुविधा',
+      free: 'निःशुल्क',
+      premium: 'प्रीमियम',
+      likes: 'लाइक',
+      likes_free: 'दैनिक सीमित',
+      likes_premium: 'असीमित',
+      rewinds: 'रिवाइंड',
+      rewinds_free: 'कोई नहीं',
+      rewinds_premium: 'असीमित',
+      see_likes: 'देखें कि आपको कौन पसंद करता है',
+      boost: 'प्रोफ़ाइल बूस्ट',
+      boost_free: 'उपलब्ध नहीं है',
+      boost_premium: 'प्रति माह 1',
+      ads: 'विज्ञापन',
+      ads_free: 'हाँ',
+      ads_premium: 'कोई नहीं',
+      archived: 'संग्रहीत चैट'
+    }
   },
   profile: {
     editButton: 'प्रोफ़ाइल संपादित करें',
@@ -553,5 +609,3 @@ export const hi = {
     contact: 'यदि इन शर्तों के बारे में आपके कोई प्रश्न हैं, तो कृपया support@ritmaz.app पर हमसे संपर्क करें।',
   }
 };
-
-    

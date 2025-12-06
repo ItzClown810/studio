@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
-import { Check, Sparkles, Heart, Rewind, Star, CreditCard } from 'lucide-react';
+import { Check, Sparkles, X } from 'lucide-react';
 import { useUserStore } from '@/hooks/use-user-store';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/lib/i18n/context';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 const GooglePayIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -24,28 +25,42 @@ const ApplePayIcon = () => (
     </svg>
 );
 
-
 export default function PremiumPage() {
     const { isPremium, setPremium } = useUserStore();
     const { toast } = useToast();
     const { t } = useTranslation();
 
-    const premiumFeatures = [
+    const comparisonFeatures = [
         {
-            icon: Heart,
-            title: t.premium.features.unlimitedLikes.title,
-            description: t.premium.features.unlimitedLikes.description,
+            feature: t.premium.comparison.likes,
+            free: t.premium.comparison.likes_free,
+            premium: t.premium.comparison.likes_premium
         },
         {
-            icon: Star,
-            title: t.premium.features.seeWhoLikesYou.title,
-            description: t.premium.features.seeWhoLikesYou.description,
+            feature: t.premium.comparison.see_likes,
+            free: <X className="w-5 h-5 text-red-500 mx-auto" />,
+            premium: <Check className="w-5 h-5 text-green-500 mx-auto" />
         },
         {
-            icon: Rewind,
-            title: t.premium.features.unlimitedRewinds.title,
-            description: t.premium.features.unlimitedRewinds.description,
+            feature: t.premium.comparison.rewinds,
+            free: t.premium.comparison.rewinds_free,
+            premium: t.premium.comparison.rewinds_premium
         },
+        {
+            feature: t.premium.comparison.archived,
+            free: <X className="w-5 h-5 text-red-500 mx-auto" />,
+            premium: <Check className="w-5 h-5 text-green-500 mx-auto" />
+        },
+        {
+            feature: t.premium.comparison.boost,
+            free: t.premium.comparison.boost_free,
+            premium: t.premium.comparison.boost_premium
+        },
+        {
+            feature: t.premium.comparison.ads,
+            free: t.premium.comparison.ads_free,
+            premium: t.premium.comparison.ads_premium
+        }
     ];
 
     const handleSubscribe = () => {
@@ -56,83 +71,83 @@ export default function PremiumPage() {
         });
     };
 
-
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen container mx-auto px-4 py-8">
-        <div className="text-center mb-8">
+    <div className="flex flex-col min-h-screen container mx-auto px-4 py-8">
+        <div className="text-center mb-12">
             <div className="inline-block mb-4">
                 <Sparkles className="w-16 h-16 text-yellow-400"/>
             </div>
             <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
                 {t.premium.title}
             </h1>
-            <p className="text-muted-foreground mt-2 max-w-md mx-auto">
+            <p className="text-muted-foreground mt-2 max-w-lg mx-auto">
                 {t.premium.description}
             </p>
         </div>
 
-        <Card className="w-full max-w-md shadow-2xl">
-            <CardHeader>
-                <CardTitle>{t.premium.card.title}</CardTitle>
-                <CardDescription>{t.premium.card.description}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-                <ul className="space-y-4">
-                    {premiumFeatures.map((feature, index) => {
-                        const Icon = feature.icon
-                        return (
-                            <li key={index} className="flex items-start gap-4">
-                                <div className="p-2 bg-primary/10 rounded-full">
-                                    <Icon className="w-5 h-5 text-primary" />
-                                </div>
-                                <div>
-                                    <h4 className="font-semibold">{feature.title}</h4>
-                                    <p className="text-sm text-muted-foreground">{feature.description}</p>
-                                </div>
-                            </li>
-                        )
-                    })}
-                </ul>
-            </CardContent>
-            <CardFooter className="flex-col gap-4">
-                 {isPremium ? (
-                    <div className="text-center text-green-500 font-bold flex items-center gap-2">
-                        <Check className="w-5 h-5" />
-                        <span>{t.premium.alreadyMember}</span>
-                    </div>
-                ) : (
-                    <>
+        <div className="w-full max-w-4xl mx-auto space-y-12">
+            <Card>
+                <CardHeader>
+                    <CardTitle className='text-center'>{t.premium.comparison.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead className='text-lg'>{t.premium.comparison.feature}</TableHead>
+                                <TableHead className="text-center text-lg">{t.premium.comparison.free}</TableHead>
+                                <TableHead className="text-center text-lg">{t.premium.comparison.premium}</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {comparisonFeatures.map((item, index) => (
+                                <TableRow key={index}>
+                                    <TableCell className='font-semibold'>{item.feature}</TableCell>
+                                    <TableCell className="text-center text-muted-foreground">{item.free}</TableCell>
+                                    <TableCell className="text-center font-bold text-primary">{item.premium}</TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </CardContent>
+            </Card>
+
+            <Card className="w-full max-w-md mx-auto shadow-2xl">
+                <CardHeader className='text-center'>
+                    <CardTitle>{t.premium.cta}</CardTitle>
+                    <CardDescription>{t.premium.card.description}</CardDescription>
+                </CardHeader>
+                <CardFooter className="flex-col gap-4">
+                    {isPremium ? (
+                        <div className="text-center text-green-500 font-bold flex items-center gap-2">
+                            <Check className="w-5 h-5" />
+                            <span>{t.premium.alreadyMember}</span>
+                        </div>
+                    ) : (
                         <div className="w-full space-y-3">
                             <Button 
                                 size="lg" 
-                                className="w-full font-bold bg-gray-800 text-white hover:bg-gray-700"
+                                className="w-full font-bold bg-gray-800 text-white hover:bg-gray-700 flex items-center gap-2"
                                 onClick={handleSubscribe}
                             >
-                                <CreditCard className="mr-2 h-5 w-5" /> {t.premium.payment.card}
+                                <GooglePayIcon /> <span>{t.premium.payment.google}</span>
                             </Button>
-                             <Button 
+                            <Button 
                                 size="lg" 
-                                className="w-full font-bold bg-black text-white border border-white/20 hover:bg-gray-900"
+                                className="w-full font-bold bg-black text-white border border-white/20 hover:bg-gray-900 flex items-center gap-2"
                                 onClick={handleSubscribe}
                             >
-                                <GooglePayIcon /> <span className="ml-2">{t.premium.payment.google}</span>
-                            </Button>
-                             <Button 
-                                size="lg" 
-                                className="w-full font-bold bg-white text-black hover:bg-gray-200"
-                                onClick={handleSubscribe}
-                            >
-                                <ApplePayIcon /> <span className="ml-1">{t.premium.payment.apple}</span>
+                                <ApplePayIcon /> <span>{t.premium.payment.apple}</span>
                             </Button>
                         </div>
-                        <p className="text-xs text-muted-foreground pt-3">{t.premium.terms}</p>
-                    </>
-                )}
-                 <Link href="/discover" className={cn(buttonVariants({ variant: 'link' }), 'mt-2')}>
-                    {t.premium.backButton}
-                </Link>
-            </CardFooter>
-        </Card>
+                    )}
+                    <p className="text-xs text-muted-foreground pt-3 text-center">{t.premium.terms}</p>
+                    <Link href="/discover" className={cn(buttonVariants({ variant: 'link' }), 'mt-2')}>
+                        {t.premium.backButton}
+                    </Link>
+                </CardFooter>
+            </Card>
+        </div>
     </div>
   );
 }

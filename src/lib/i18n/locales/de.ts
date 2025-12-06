@@ -5,6 +5,27 @@ export const de = {
     loginButton: 'Anmelden',
     footer: 'Alle Rechte vorbehalten.',
   },
+  login: {
+    title: 'Willkommen zurück',
+    description: 'Melden Sie sich an, um Ihre musikalische Reise fortzusetzen.',
+    form: {
+      emailOrPhone: {
+        label: 'E-Mail oder Telefon',
+        placeholder: 'Geben Sie Ihre E-Mail oder Telefonnummer ein'
+      },
+      password: {
+        label: 'Passwort'
+      }
+    },
+    toast: {
+        title: 'Angemeldet!',
+        description: 'Willkommen zurück bei Ritmaz.',
+    },
+    signupPrompt: {
+      text: "Haben Sie noch kein Konto?",
+      link: 'Registrieren Sie sich hier',
+    },
+  },
   signup: {
     title: 'Finden Sie Ihren Rhythmus',
     description: 'Erstellen Sie ein Konto, um Leute zu treffen, die Ihre musikalische Stimmung teilen.',
@@ -18,6 +39,9 @@ export const de = {
       },
       password: {
         label: 'Passwort',
+      },
+      confirmPassword: {
+        label: 'Passwort bestätigen'
       },
       phone: {
         label: 'Telefonnummer',
@@ -235,6 +259,18 @@ export const de = {
         title: 'Unbegrenzte Rückspulungen',
         description: 'Gehen Sie zurück und ändern Sie Ihren letzten Swipe.',
       },
+      profileBoost: {
+        title: 'Monatlicher Profil-Boost',
+        description: 'Seien Sie 30 Minuten lang eines der Top-Profile in Ihrer Nähe.'
+      },
+      noAds: {
+        title: 'Werbefreies Erlebnis',
+        description: 'Genießen Sie Ritmaz ohne Unterbrechungen.'
+      },
+       archivedChats: {
+        title: 'Zugriff auf archivierte Chats',
+        description: 'Lesen und beantworten Sie Ihre alten Gespräche.'
+      }
     },
     payment: {
         card: 'Mit Karte bezahlen',
@@ -256,7 +292,27 @@ export const de = {
             description: "Ihr Profil wird für die nächsten 30 Minuten mehr Leuten gezeigt.",
         }
     },
-    cta: 'Upgrade'
+    cta: 'Upgrade',
+    comparison: {
+      title: 'Pläne vergleichen',
+      feature: 'Funktion',
+      free: 'Kostenlos',
+      premium: 'Premium',
+      likes: 'Likes',
+      likes_free: 'Täglich begrenzt',
+      likes_premium: 'Unbegrenzt',
+      rewinds: 'Rückspulungen',
+      rewinds_free: 'Keine',
+      rewinds_premium: 'Unbegrenzt',
+      see_likes: 'Sehen, wer Sie mag',
+      boost: 'Profil-Boost',
+      boost_free: 'Nicht verfügbar',
+      boost_premium: '1 pro Monat',
+      ads: 'Werbung',
+      ads_free: 'Ja',
+      ads_premium: 'Keine',
+      archived: 'Archivierte Chats'
+    }
   },
   profile: {
     editButton: 'Profil bearbeiten',
@@ -553,5 +609,3 @@ export const de = {
     contact: 'Wenn Sie Fragen zu diesen Bedingungen haben, kontaktieren Sie uns bitte unter support@ritmaz.app.',
   }
 };
-
-    

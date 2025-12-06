@@ -29,7 +29,7 @@ function HomePageContent() {
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <Link href="/discover">{t.landing.loginButton}</Link>
+            <Link href="/login">{t.landing.loginButton}</Link>
           </Button>
         </div>
       </div>

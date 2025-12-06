@@ -52,6 +52,9 @@ const formSchema = z.object({
     password: z.string().min(8, {
         message: 'Password must be at least 8 characters.',
     }),
+    confirmPassword: z.string().min(8, {
+        message: 'Password must be at least 8 characters.',
+    }),
     countryCode: z.string({
         required_error: 'Please select a country code.'
     }),
@@ -84,6 +87,9 @@ const formSchema = z.object({
     acceptTerms: z.boolean().refine((val) => val === true, {
         message: 'You must accept the terms and conditions.',
     }),
+}).refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ["confirmPassword"],
 });
 
 function SignupPageContent() {
@@ -123,6 +129,7 @@ function SignupPageContent() {
       name: '',
       email: '',
       password: '',
+      confirmPassword: '',
       countryCode: '+351',
       phoneNumber: '',
       dob: '',
@@ -227,6 +234,19 @@ function SignupPageContent() {
                             render={({ field }) => (
                             <FormItem>
                                 <FormLabel>{t.signup.form.password.label}</FormLabel>
+                                <FormControl>
+                                <Input type="password" placeholder="********" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name="confirmPassword"
+                            render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>{t.signup.form.confirmPassword.label}</FormLabel>
                                 <FormControl>
                                 <Input type="password" placeholder="********" {...field} />
                                 </FormControl>
@@ -442,7 +462,7 @@ function SignupPageContent() {
                         <Button type="submit" size="lg" className="w-full bg-gradient-to-r from-accent to-primary text-white">{t.signup.submitButton}</Button>
                         <div className="text-center text-sm text-muted-foreground">
                             {t.signup.loginPrompt.text}{' '}
-                            <Link href="/discover" className="underline hover:text-primary">
+                            <Link href="/login" className="underline hover:text-primary">
                                 {t.signup.loginPrompt.link}
                             </Link>
                         </div>

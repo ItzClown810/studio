@@ -5,6 +5,27 @@ export const zh = {
     loginButton: '登录',
     footer: '版权所有。',
   },
+  login: {
+    title: '欢迎回来',
+    description: '登录以继续您的音乐之旅。',
+    form: {
+      emailOrPhone: {
+        label: '电子邮件或电话',
+        placeholder: '输入您的电子邮件或电话号码'
+      },
+      password: {
+        label: '密码'
+      }
+    },
+    toast: {
+        title: '已登录！',
+        description: '欢迎回到Ritmaz。',
+    },
+    signupPrompt: {
+      text: '没有账户？',
+      link: '在此注册',
+    },
+  },
   signup: {
     title: '找到你的节奏',
     description: '创建一个帐户，开始与分享你音乐氛围的人见面。',
@@ -18,6 +39,9 @@ export const zh = {
       },
       password: {
         label: '密码',
+      },
+      confirmPassword: {
+        label: '确认密码'
       },
       phone: {
         label: '电话号码',
@@ -235,6 +259,18 @@ export const zh = {
         title: '无限倒带',
         description: '返回并更改您的上一次滑动。',
       },
+      profileBoost: {
+        title: '每月个人资料加速',
+        description: '在30分钟内成为您所在地区的顶尖个人资料之一。'
+      },
+      noAds: {
+        title: '无广告体验',
+        description: '不受任何干扰地享受Ritmaz。'
+      },
+       archivedChats: {
+        title: '访问已存档的聊天',
+        description: '阅读并回复您的旧对话。'
+      }
     },
     payment: {
         card: '用卡支付',
@@ -256,7 +292,27 @@ export const zh = {
             description: "在接下来的30分钟内，您的个人资料将向更多人展示。",
         }
     },
-    cta: '升级'
+    cta: '升级',
+    comparison: {
+      title: '比较计划',
+      feature: '功能',
+      free: '免费',
+      premium: '高级版',
+      likes: '喜欢',
+      likes_free: '每日有限',
+      likes_premium: '无限',
+      rewinds: '倒带',
+      rewinds_free: '无',
+      rewinds_premium: '无限',
+      see_likes: '查看谁喜欢你',
+      boost: '个人资料加速',
+      boost_free: '不可用',
+      boost_premium: '每月1次',
+      ads: '广告',
+      ads_free: '有',
+      ads_premium: '无',
+      archived: '已存档的聊天'
+    }
   },
   profile: {
     editButton: '编辑个人资料',
@@ -553,5 +609,3 @@ export const zh = {
     contact: '如果您对这些条款有任何疑问，请通过support@ritmaz.app与我们联系。',
   }
 };
-
-    

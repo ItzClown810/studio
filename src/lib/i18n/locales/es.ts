@@ -5,6 +5,27 @@ export const es = {
     loginButton: 'Iniciar sesión',
     footer: 'Todos los derechos reservados.',
   },
+  login: {
+    title: 'Bienvenido/a de nuevo',
+    description: 'Inicia sesión para continuar tu viaje musical.',
+    form: {
+      emailOrPhone: {
+        label: 'Correo electrónico o Teléfono',
+        placeholder: 'Introduce tu correo electrónico o teléfono'
+      },
+      password: {
+        label: 'Contraseña'
+      }
+    },
+    toast: {
+        title: '¡Sesión iniciada!',
+        description: 'Bienvenido/a de nuevo a Ritmaz.',
+    },
+    signupPrompt: {
+      text: '¿No tienes una cuenta?',
+      link: 'Regístrate aquí',
+    },
+  },
   signup: {
     title: 'Encuentra tu ritmo',
     description: 'Crea una cuenta para empezar a conocer a gente que comparte tu rollo musical.',
@@ -18,6 +39,9 @@ export const es = {
       },
       password: {
         label: 'Contraseña',
+      },
+      confirmPassword: {
+        label: 'Confirmar contraseña'
       },
       phone: {
         label: 'Número de teléfono',
@@ -235,6 +259,18 @@ export const es = {
         title: 'Rewinds ilimitados',
         description: 'Vuelve atrás y cambia tu último deslizamiento.',
       },
+      profileBoost: {
+        title: 'Boost mensual del perfil',
+        description: 'Sé uno de los perfiles principales de tu zona durante 30 minutos.'
+      },
+      noAds: {
+        title: 'Experiencia sin anuncios',
+        description: 'Disfruta de Ritmaz sin interrupciones.'
+      },
+       archivedChats: {
+        title: 'Acceder a chats archivados',
+        description: 'Lee y responde a tus conversaciones antiguas.'
+      }
     },
     payment: {
         card: 'Pagar con tarjeta',
@@ -256,7 +292,27 @@ export const es = {
             description: "Tu perfil se mostrará a más personas durante los próximos 30 minutos.",
         }
     },
-    cta: 'Mejorar'
+    cta: 'Mejorar',
+    comparison: {
+      title: 'Comparar planes',
+      feature: 'Característica',
+      free: 'Gratis',
+      premium: 'Premium',
+      likes: 'Likes',
+      likes_free: 'Limitados diariamente',
+      likes_premium: 'Ilimitados',
+      rewinds: 'Rewinds',
+      rewinds_free: 'Ninguno',
+      rewinds_premium: 'Ilimitados',
+      see_likes: 'Ver a quién le gustas',
+      boost: 'Boost de perfil',
+      boost_free: 'No disponible',
+      boost_premium: '1 al mes',
+      ads: 'Anuncios',
+      ads_free: 'Sí',
+      ads_premium: 'No',
+      archived: 'Chats archivados'
+    }
   },
   profile: {
     editButton: 'Editar perfil',
@@ -553,5 +609,3 @@ export const es = {
     contact: 'Si tienes alguna pregunta sobre estos Términos, por favor contáctanos en support@ritmaz.app.',
   }
 };
-
-    
