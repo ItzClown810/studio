@@ -64,6 +64,11 @@ export const ptPT = {
         placeholder: 'Qual é a sua música de eleição?',
         description: 'Aquela música que consegue ouvir em loop.',
       },
+      terms: {
+        label: 'Aceitar os Termos e Condições',
+        description: 'Ao continuar, concorda com os nossos',
+        link: 'Termos de Serviço'
+      }
     },
     submitButton: 'Criar Conta',
     loginPrompt: {

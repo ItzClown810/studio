@@ -64,6 +64,11 @@ export const ptBR = {
         placeholder: 'Qual é a sua música preferida?',
         description: 'Aquela que você pode ouvir sem parar.',
       },
+      terms: {
+        label: 'Aceitar Termos e Condições',
+        description: 'Ao continuar, você concorda com nossos',
+        link: 'Termos de Serviço'
+      }
     },
     submitButton: 'Criar Conta',
     loginPrompt: {

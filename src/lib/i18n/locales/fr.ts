@@ -64,6 +64,11 @@ export const fr = {
         placeholder: 'Quelle est votre chanson fétiche ?',
         description: 'La chanson que vous pouvez écouter en boucle.',
       },
+      terms: {
+        label: 'Accepter les conditions d\'utilisation',
+        description: 'En continuant, vous acceptez nos',
+        link: 'Conditions d\'utilisation'
+      }
     },
     submitButton: 'Créer un compte',
     loginPrompt: {

@@ -64,6 +64,11 @@ export const de = {
         placeholder: 'Was ist Ihr Lieblingslied?',
         description: 'Das Lied, das Sie immer wieder hören können.',
       },
+      terms: {
+        label: 'Nutzungsbedingungen akzeptieren',
+        description: 'Indem Sie fortfahren, stimmen Sie unseren zu',
+        link: 'Nutzungsbedingungen'
+      }
     },
     submitButton: 'Konto erstellen',
     loginPrompt: {

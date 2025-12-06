@@ -64,6 +64,11 @@ export const enUS = {
         placeholder: 'What is your go-to song?',
         description: 'The one song you can listen to on repeat.',
       },
+      terms: {
+        label: 'Accept Terms & Conditions',
+        description: 'By continuing, you agree to our',
+        link: 'Terms of Service'
+      }
     },
     submitButton: 'Create Account',
     loginPrompt: {
