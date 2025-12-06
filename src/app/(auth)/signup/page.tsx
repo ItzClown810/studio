@@ -65,10 +65,10 @@ const formSchema = z.object({
     }, { message: 'You must be at least 18 years old.' }),
     gender: z.string({
         required_error: "Please select a gender."
-    }),
+    }).min(1, "Please select a gender."),
     orientation: z.string({
         required_error: "Please select a sexual orientation."
-    }),
+    }).min(1, "Please select an orientation."),
      relationshipGoals: z.array(z.string()).refine((value) => value.some((item) => item), {
         message: "You have to select at least one item.",
     }).refine((value) => value.length <= 2, {
@@ -77,10 +77,10 @@ const formSchema = z.object({
     playlistUrl: z.string().url({ message: "Please enter a valid URL." }).refine(
         (url) => url.includes('spotify.com') || url.includes('music.youtube.com'),
         "URL must be from Spotify or YouTube Music."
-    ),
+    ).or(z.literal("")),
     favoriteSong: z.string().min(2, {
         message: "Please enter your favorite song."
-    }),
+    }).or(z.literal("")),
     acceptTerms: z.boolean().refine((val) => val === true, {
         message: 'You must accept the terms and conditions.',
     }),
@@ -249,7 +249,7 @@ function SignupPageContent() {
                                         </FormControl>
                                         <SelectContent>
                                             {countries.map(country => (
-                                                <SelectItem key={country.code} value={country.dial_code}>
+                                                <SelectItem key={`${country.code}-${country.dial_code}`} value={country.dial_code}>
                                                     {country.code} ({country.dial_code})
                                                 </SelectItem>
                                             ))}
@@ -267,7 +267,7 @@ function SignupPageContent() {
                                     )}
                                 />
                             </div>
-                            <FormMessage />
+                             <FormMessage>{form.formState.errors.phoneNumber?.message}</FormMessage>
                         </FormItem>
                         <FormField
                             control={form.control}
@@ -475,5 +475,3 @@ export default function SignupPage() {
         </TranslationProvider>
     )
 }
-
-    
