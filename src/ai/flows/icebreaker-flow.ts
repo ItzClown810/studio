@@ -15,7 +15,7 @@ const UserProfileSchema = z.object({
   bio: z.string().describe('The user\'s biography.'),
 });
 
-export const IcebreakerInputSchema = z.object({
+const IcebreakerInputSchema = z.object({
   user1: UserProfileSchema.describe('The profile of the first user.'),
   user2: UserProfileSchema.describe('The profile of the second user.'),
 });
