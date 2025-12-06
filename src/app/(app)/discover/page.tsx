@@ -2,10 +2,10 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { Heart, X, Music, Rewind, RefreshCw, Info, XCircle, Sparkles } from 'lucide-react';
+import { Heart, X, Music, Rewind, RefreshCw, Info, XCircle, Sparkles, Tv } from 'lucide-react';
 import { users as initialUsers, User as UserType } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { cn, parseDistance, calculateMusicCompatibility } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -112,6 +112,7 @@ export default function DiscoverPage() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [detailedViewUser, setDetailedViewUser] = useState<UserWithCompatibility | null>(null);
   const [showLikeLimitModal, setShowLikeLimitModal] = useState(false);
+  const [showAdModal, setShowAdModal] = useState(false);
 
   // Swipe gesture states
   const cardRef = useRef<HTMLDivElement>(null);
@@ -145,12 +146,17 @@ export default function DiscoverPage() {
     if (currentIndex >= displayedUsers.length) return;
 
     if (direction === 'right') {
-      if (!isPremium && likes >= 40) {
-        setShowLikeLimitModal(true);
-        resetCardPosition();
-        return;
-      }
-      useLike();
+        if (!isPremium && likes >= 40) {
+            setShowLikeLimitModal(true);
+            resetCardPosition();
+            return;
+        }
+        
+        if (!isPremium && (likes + 1) % 10 === 0 && likes > 0) {
+            setShowAdModal(true);
+        }
+
+        useLike();
     }
 
     setSwipeState(direction);
@@ -251,6 +257,23 @@ export default function DiscoverPage() {
                 </Link>
             </AlertDialogAction>
             <AlertDialogCancel>Talvez Mais Tarde</AlertDialogCancel>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+    </AlertDialog>
+
+    <AlertDialog open={showAdModal} onOpenChange={setShowAdModal}>
+        <AlertDialogContent>
+            <AlertDialogHeader>
+            <div className="flex justify-center">
+                <Tv className="w-12 h-12 text-muted-foreground" />
+            </div>
+            <AlertDialogTitle className="text-center">Publicidade</AlertDialogTitle>
+            <AlertDialogDescription className="text-center">
+                Obrigado por usar a versão gratuita. A aplicação continuará após este anúncio.
+            </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+            <AlertDialogAction onClick={() => setShowAdModal(false)}>Fechar Anúncio</AlertDialogAction>
             </AlertDialogFooter>
         </AlertDialogContent>
     </AlertDialog>
@@ -356,7 +379,5 @@ export default function DiscoverPage() {
     </>
   );
 }
-
-    
 
     
