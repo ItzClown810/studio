@@ -81,7 +81,7 @@ export default function MessagesPage() {
             </AlertDialogHeader>
             <AlertDialogFooter className='flex-col gap-2'>
             <AlertDialogAction asChild>
-                <Link href="/premium" className={cn(buttonVariants({ size: 'lg' }), 'w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white')}>
+                <Link href="/premium" className={cn(buttonVariants({ size: 'lg' }), 'w-full bg-gradient-to-r from-accent to-primary text-white')}>
                     {t.inbox.archiveModal.upgradeButton}
                 </Link>
             </AlertDialogAction>
@@ -141,8 +141,8 @@ export default function MessagesPage() {
               </div>
             ) : (
               <div className="text-center text-foreground/80 flex flex-col items-center gap-6 py-16">
-                  <div className="w-24 h-24 bg-pink-100 dark:bg-pink-500/10 rounded-full flex items-center justify-center">
-                      <MessageSquareText className="w-12 h-12 text-pink-500" />
+                  <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center">
+                      <MessageSquareText className="w-12 h-12 text-primary" />
                   </div>
                   <div className='space-y-1'>
                       <h3 className="text-xl font-semibold text-foreground">{t.inbox.noMessages.title}</h3>
@@ -198,7 +198,7 @@ export default function MessagesPage() {
                 </p>
                 <Button
                   asChild
-                  className="mt-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white"
+                  className="mt-6 bg-gradient-to-r from-accent to-primary text-white"
                 >
                   <Link href="/premium">
                     <Sparkles className="w-4 h-4 mr-2" />

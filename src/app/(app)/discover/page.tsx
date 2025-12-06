@@ -69,7 +69,7 @@ export function ProfileDetailView({ user, onClose }: { user: UserWithCompatibili
                             <h2 className="text-3xl font-bold">{user.name}, {user.age}</h2>
                             <p className="text-md text-slate-300 mt-1">{user.distance}</p>
                         </div>
-                        <Button asChild className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                        <Button asChild className="bg-gradient-to-r from-accent to-primary text-white">
                             <Link href={`/chat/${user.id}`}>
                                 <MessageSquare className="w-4 h-4 mr-2" />
                                 {t.discover.profile.chatButton}
@@ -302,7 +302,7 @@ export default function DiscoverPage() {
             </AlertDialogHeader>
             <AlertDialogFooter className='flex-col gap-2'>
             <AlertDialogAction asChild>
-                <Link href="/premium" className={cn(buttonVariants({ size: 'lg' }), 'w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white')}>
+                <Link href="/premium" className={cn(buttonVariants({ size: 'lg' }), 'w-full bg-gradient-to-r from-accent to-primary text-white')}>
                     {t.discover.likeLimitModal.upgradeButton}
                 </Link>
             </AlertDialogAction>
@@ -330,7 +330,7 @@ export default function DiscoverPage() {
 
 
     <div 
-        className={cn("flex flex-col h-screen overflow-hidden", currentUser ? "bg-[#4F4F4F]" : "bg-gradient-to-b from-rose-50 to-white dark:from-rose-950/20 dark:to-background")}
+        className={cn("flex flex-col h-screen overflow-hidden", currentUser ? "bg-background" : "bg-gradient-to-b from-rose-50 to-white dark:from-rose-950/20 dark:to-background")}
         onMouseMove={handleDragMove}
         onMouseUp={handleDragEnd}
         onMouseLeave={handleDragEnd}
@@ -409,14 +409,14 @@ export default function DiscoverPage() {
                 </div>
             ) : (
                 <div className="text-center text-foreground/80 flex flex-col items-center gap-6">
-                    <div className="w-32 h-32 bg-pink-100 dark:bg-pink-500/10 rounded-full flex items-center justify-center">
-                        <Music className="w-16 h-16 text-pink-500" />
+                    <div className="w-32 h-32 bg-primary/10 rounded-full flex items-center justify-center">
+                        <Music className="w-16 h-16 text-primary" />
                     </div>
                     <div className='space-y-2'>
                         <h3 className="text-2xl font-semibold text-foreground">{t.discover.noMoreProfiles.title}</h3>
                         <p className="max-w-xs">{t.discover.noMoreProfiles.description}</p>
                     </div>
-                    <Button onClick={reloadUsers} size="lg" className="rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold">
+                    <Button onClick={reloadUsers} size="lg" className="rounded-full bg-gradient-to-r from-accent to-primary text-white font-bold">
                         <RefreshCw className="mr-2 h-4 w-4" />
                         {t.discover.noMoreProfiles.searchAgainButton}
                     </Button>

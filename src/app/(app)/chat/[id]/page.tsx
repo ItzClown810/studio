@@ -116,7 +116,7 @@ export default function ChatPage({ params }: { params: { id: string } }) {
             <Button variant="ghost" size="icon" className="rounded-full">
                 <Mic className="w-5 h-5 text-muted-foreground" />
             </Button>
-            <Button size="icon" className="rounded-full bg-gradient-to-r from-purple-600 to-pink-600">
+            <Button size="icon" className="rounded-full bg-gradient-to-r from-accent to-primary">
               <Send className="w-5 h-5" />
             </Button>
           </div>

@@ -63,7 +63,7 @@ export default function PremiumPage() {
             <div className="inline-block mb-4">
                 <Sparkles className="w-16 h-16 text-yellow-400"/>
             </div>
-            <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-400 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
                 {t.premium.title}
             </h1>
             <p className="text-muted-foreground mt-2 max-w-md mx-auto">

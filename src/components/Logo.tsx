@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 export default function Logo({ className }: { className?: string }) {
   return (
-    <div className={cn("inline-block p-1 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-lg", className)}>
+    <div className={cn("inline-block p-1 bg-gradient-to-br from-accent to-primary rounded-lg", className)}>
         <svg
             className="h-full w-full text-white"
             viewBox="0 0 24 24"

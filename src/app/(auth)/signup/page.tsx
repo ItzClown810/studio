@@ -334,7 +334,7 @@ export default function SignupPage() {
                 </FormItem>
                 )}
             />
-            <Button type="submit" size="lg" className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white">{t.signup.submitButton}</Button>
+            <Button type="submit" size="lg" className="w-full bg-gradient-to-r from-accent to-primary text-white">{t.signup.submitButton}</Button>
             <div className="text-center text-sm text-muted-foreground">
                 {t.signup.loginPrompt.text}{' '}
                 <Link href="/discover" className="underline hover:text-primary">

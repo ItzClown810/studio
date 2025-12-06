@@ -20,7 +20,7 @@ export default function DiscoverHeader() {
         <div className="flex items-center gap-2">
             <div className="flex items-center gap-2">
                 <Logo className="h-8 w-8"/>
-                <span className="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Ritmaz</span>
+                <span className="text-xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Ritmaz</span>
             </div>
         </div>
       </Link>

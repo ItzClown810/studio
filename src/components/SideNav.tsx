@@ -26,7 +26,7 @@ export default function SideNav() {
         <div className="px-2 pb-6">
             <Link href="/discover" className="flex items-center gap-2">
                 <Logo className="h-10 w-10" />
-                <span className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Ritmaz</span>
+                <span className="text-2xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Ritmaz</span>
             </Link>
         </div>
         <nav className="flex flex-col gap-2">

@@ -8,34 +8,34 @@ body {
 
 @layer base {
   :root {
-    --background: 0 0% 13%; /* Dark background */
-    --foreground: 0 0% 98%; /* Light text */
+    --background: 240 10% 3.9%; /* Deep black */
+    --foreground: 0 0% 98%;
 
-    --card: 0 0% 17%; /* Slightly lighter cards */
+    --card: 240 10% 3.9%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 17%;
+    --popover: 240 10% 3.9%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 300 81% 60%;
+    --primary: 330 100% 71%; /* Vibrant pink */
     --primary-foreground: 0 0% 98%;
 
-    --secondary: 0 0% 22%; /* Darker secondary elements */
+    --secondary: 240 3.7% 15.9%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 22%;
-    --muted-foreground: 0 0% 63%; /* Lighter muted text */
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
 
-    --accent: 330 100% 71%;
+    --accent: 270 90% 65%; /* Vibrant purple */
     --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 63% 31%;
+    --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 22%;
-    --input: 0 0% 22%;
-    --ring: 300 81% 60%;
-
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 330 100% 71%;
+    
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;

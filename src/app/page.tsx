@@ -15,7 +15,7 @@ function HomePageContent() {
           <Logo />
         </div>
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-4">
-          <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-accent via-primary to-pink-400 bg-clip-text text-transparent">
             Ritmaz
           </span>
         </h1>
@@ -23,7 +23,7 @@ function HomePageContent() {
           {t.landing.tagline}
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
-          <Button asChild size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold hover:scale-105 transition-transform duration-200">
+          <Button asChild size="lg" className="bg-gradient-to-r from-accent to-primary text-white font-semibold hover:scale-105 transition-transform duration-200">
             <Link href="/signup">
               <Music className="mr-2 h-5 w-5" /> {t.landing.createAccountButton}
             </Link>

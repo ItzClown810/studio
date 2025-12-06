@@ -90,7 +90,7 @@ export default function MatchesPage() {
 
     if (isMatch || requestStatus === 'accepted') {
       return (
-        <Button asChild size="sm" className="w-full mt-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+        <Button asChild size="sm" className="w-full mt-2 bg-gradient-to-r from-accent to-primary text-white">
           <Link href={`/chat/${user.id}`}>
             <Send className="w-4 h-4 mr-2" />
             {t.explore.online.chatButton}
@@ -178,8 +178,8 @@ export default function MatchesPage() {
             </Carousel>
             ) : (
                 <div className="text-center text-foreground/80 flex flex-col items-center gap-6 py-8">
-                    <div className="w-24 h-24 bg-pink-100 dark:bg-pink-500/10 rounded-full flex items-center justify-center">
-                        <Users className="w-12 h-12 text-pink-500" />
+                    <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center">
+                        <Users className="w-12 h-12 text-primary" />
                     </div>
                     <div className='space-y-1'>
                         <h3 className="text-xl font-semibold text-foreground">{t.explore.noOneOnline.title}</h3>
