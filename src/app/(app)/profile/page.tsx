@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Edit, Music, Settings, Bell, ShieldCheck, MapPin, Briefcase, Cigarette, Dumbbell, Users, House, Mountain, Eye } from 'lucide-react';
+import { Edit, Music, Settings, Bell, ShieldCheck, MapPin, Briefcase, Cigarette, Dumbbell, Users, House, Mountain, Eye, Crown } from 'lucide-react';
 import { currentUser } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -10,7 +10,8 @@ import Link from 'next/link';
 import { useTranslation } from '@/lib/i18n/context';
 import { useState } from 'react';
 import { ProfileDetailView, UserWithCompatibility } from '@/app/(app)/discover/page';
-import { calculateMusicCompatibility } from '@/lib/utils';
+import { calculateMusicCompatibility, cn } from '@/lib/utils';
+import { useUserStore } from '@/hooks/use-user-store';
 
 const lifestyleIcons = {
     smoking: Cigarette,
@@ -21,6 +22,7 @@ const lifestyleIcons = {
 export default function ProfilePage() {
     const { t } = useTranslation();
     const [isPreviewing, setIsPreviewing] = useState(false);
+    const { isPremium } = useUserStore();
 
     const userWithCompatibility: UserWithCompatibility = {
         ...currentUser,
@@ -63,7 +65,8 @@ export default function ProfilePage() {
             </div>
             <div className="flex items-center gap-2 justify-center pt-4">
                 <CardTitle className="text-3xl font-bold">{currentUser.name}, {currentUser.age}</CardTitle>
-                 <ShieldCheck className="h-7 w-7 text-blue-500" /> 
+                 <ShieldCheck className="h-7 w-7 text-blue-500" />
+                 {isPremium && <Crown className="h-7 w-7 text-yellow-400" />}
             </div>
             <div className='flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground pt-2'>
                 <div className='flex items-center gap-1.5'>
