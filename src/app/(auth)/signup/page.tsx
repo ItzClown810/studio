@@ -268,9 +268,9 @@ function SignupPageContent() {
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            {countries.map(country => (
-                                                <SelectItem key={country.code} value={country.dial_code}>
-                                                    {country.code} ({country.dial_code})
+                                            {countries.map((country, index) => (
+                                                <SelectItem key={index} value={country.dial_code}>
+                                                    {country.name} ({country.dial_code})
                                                 </SelectItem>
                                             ))}
                                         </SelectContent>
