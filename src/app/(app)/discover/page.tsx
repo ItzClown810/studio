@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { Heart, X, Music, Rewind, RefreshCw } from 'lucide-react';
 import { users as initialUsers, User as UserType } from '@/lib/data';
@@ -18,6 +18,12 @@ export default function DiscoverPage() {
   const { toast } = useToast();
   const { distance, ageRange } = useFilterStore();
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  // Swipe gesture states
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
 
   const sortedAndFilteredUsers = useMemo(() => {
     return initialUsers
@@ -45,7 +51,6 @@ export default function DiscoverPage() {
     if (currentIndex >= displayedUsers.length) return;
     setSwipeState(direction);
 
-    // It's a match with Chloe!
     if (displayedUsers[currentIndex].name === 'Chloe' && direction === 'right') {
         setTimeout(() => {
              toast({
@@ -61,6 +66,48 @@ export default function DiscoverPage() {
       setSwipeState(null);
     }, 500);
   };
+  
+  const resetCardPosition = () => {
+    setIsDragging(false);
+    setDragOffset(0);
+    if(cardRef.current) {
+      cardRef.current.style.transition = 'transform 0.3s ease-out';
+      cardRef.current.style.transform = `translateX(0px) rotate(0deg)`;
+    }
+  };
+
+  const handleDragStart = (e: React.MouseEvent | React.TouchEvent) => {
+    if (!cardRef.current) return;
+    setIsDragging(true);
+    const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+    setStartX(clientX);
+    cardRef.current.style.transition = 'none';
+  };
+
+  const handleDragMove = (e: React.MouseEvent | React.TouchEvent) => {
+    if (!isDragging || !cardRef.current) return;
+    const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+    const offset = clientX - startX;
+    setDragOffset(offset);
+    const rotation = offset / 20; // rotation effect
+    cardRef.current.style.transform = `translateX(${offset}px) rotate(${rotation}deg)`;
+  };
+
+  const handleDragEnd = () => {
+    if (!isDragging || !cardRef.current) return;
+    
+    const swipeThreshold = cardRef.current.offsetWidth / 3;
+
+    if (dragOffset > swipeThreshold) {
+      handleSwipe('right');
+    } else if (dragOffset < -swipeThreshold) {
+      handleSwipe('left');
+    } else {
+      resetCardPosition();
+    }
+    setIsDragging(false);
+    setDragOffset(0);
+  };
 
   const reloadUsers = () => {
     setDisplayedUsers(sortedAndFilteredUsers);
@@ -69,37 +116,51 @@ export default function DiscoverPage() {
   
   const currentUser = displayedUsers[currentIndex];
 
+  const cardStyle = swipeState ? {} : { transform: `translateX(${dragOffset}px) rotate(${dragOffset/20}deg)`, transition: isDragging ? 'none' : 'transform 0.3s ease-out' };
+
   return (
-    <div className={cn("flex flex-col h-screen overflow-hidden", currentUser ? "bg-black" : "bg-gradient-to-b from-rose-50 to-white dark:from-rose-950/20 dark:to-background")}>
-        <div className="flex-grow flex items-center justify-center p-4 relative">
+    <div 
+        className={cn("flex flex-col h-screen overflow-hidden", currentUser ? "bg-black" : "bg-gradient-to-b from-rose-50 to-white dark:from-rose-950/20 dark:to-background")}
+        onMouseMove={handleDragMove}
+        onMouseUp={handleDragEnd}
+        onMouseLeave={handleDragEnd}
+        onTouchMove={handleDragMove}
+        onTouchEnd={handleDragEnd}
+    >
+        <div className="flex-grow flex items-center justify-center p-4 relative select-none">
             {currentUser ? (
                  <div
+                    ref={cardRef}
                     className={cn(
-                        "w-full max-w-sm h-[80vh] max-h-[700px] relative transition-all duration-500 ease-out",
+                        "w-full max-w-sm h-[80vh] max-h-[700px] relative cursor-grab",
+                        isDragging && "cursor-grabbing",
                         swipeState === 'right' && 'animate-swipe-out-right',
                         swipeState === 'left' && 'animate-swipe-out-left',
                     )}
+                    onMouseDown={handleDragStart}
+                    onTouchStart={handleDragStart}
+                    style={cardStyle}
                  >
                     <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl bg-card">
                         <Image
                             src={currentUser.images[0]}
                             alt={currentUser.name}
                             fill
-                            className="object-cover"
+                            className="object-cover pointer-events-none"
                             data-ai-hint={currentUser.imageHints[0]}
                             priority
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
-                        {swipeState === 'right' && (
-                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform -rotate-12">
+                        {(swipeState === 'right' || (isDragging && dragOffset > 0)) && (
+                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform -rotate-12" style={{opacity: Math.abs(dragOffset) / (cardRef.current?.offsetWidth ?? 1 / 3)}}>
                                 <div className="border-4 border-green-400 text-green-400 rounded-lg p-4">
                                     <h2 className="text-4xl font-bold uppercase tracking-widest">Like</h2>
                                 </div>
                             </div>
                         )}
-                        {swipeState === 'left' && (
-                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform rotate-12">
+                        {(swipeState === 'left' || (isDragging && dragOffset < 0)) && (
+                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform rotate-12" style={{opacity: Math.abs(dragOffset) / (cardRef.current?.offsetWidth ?? 1 / 3)}}>
                                 <div className="border-4 border-red-500 text-red-500 rounded-lg p-4">
                                     <h2 className="text-4xl font-bold uppercase tracking-widest">Nope</h2>
                                 </div>
@@ -148,20 +209,19 @@ export default function DiscoverPage() {
       
         {currentUser && (
             <div className="pb-24 md:pb-4 flex justify-center items-center gap-4">
-                <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-card/80 border-yellow-500/50 hover:bg-card text-yellow-500" disabled={!currentUser}>
+                <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-card/80 border-yellow-500/50 hover:bg-card text-yellow-500" disabled={!currentUser || isDragging}>
                     <Rewind className="w-7 h-7" />
                 </Button>
-                <Button onClick={() => handleSwipe('left')} variant="outline" size="icon" className="w-20 h-20 rounded-full bg-card/80 border-red-500/50 hover:bg-card text-red-500" disabled={!currentUser}>
+                <Button onClick={() => handleSwipe('left')} variant="outline" size="icon" className="w-20 h-20 rounded-full bg-card/80 border-red-500/50 hover:bg-card text-red-500" disabled={!currentUser || isDragging}>
                     <X className="w-10 h-10" />
                 </Button>
-                <Button onClick={() => handleSwipe('right')} variant="outline" size="icon" className="w-20 h-20 rounded-full bg-card/80 border-green-500/50 hover:bg-card text-green-500" disabled={!currentUser}>
+                <Button onClick={() => handleSwipe('right')} variant="outline" size="icon" className="w-20 h-20 rounded-full bg-card/80 border-green-500/50 hover:bg-card text-green-500" disabled={!currentUser || isDragging}>
                     <Heart className="w-10 h-10" />
                 </Button>
-                <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-card/80 border-purple-500/50 hover:bg-card text-purple-500" disabled={!currentUser}>
+                <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-card/80 border-purple-500/50 hover:bg-card text-purple-500" disabled={!currentUser || isDragging}>
                     <span className="font-bold text-lg">i</span>
                 </Button>
             </div>
         )}
     </div>
   );
-}
